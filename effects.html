@@ -326,13 +326,21 @@ function kldTrack(name) {
     e.preventDefault();
     const msg = $('a-msg');
     if (!window.crypto || !crypto.subtle) { msg.textContent = 'This browser cannot check the password here. Open the site over https.'; msg.classList.add('err'); return; }
-    if ((await FX.digest($('a-email').value, $('a-pass').value)) === FX.ADMIN_HASH) {
-      isAdmin = true; $('a-pass').value = ''; try { localStorage.setItem(FX.ADMIN_KEY, FX.ADMIN_HASH); } catch (err) {}
+    const wait = FX.failWait();
+    if (wait) { msg.textContent = 'Too many wrong tries. Wait ' + wait + ' seconds and try again.'; msg.classList.add('err'); return; }
+    const h = await FX.digest($('a-email').value, $('a-pass').value);
+    if (await FX.checkKey(h)) {
+      isAdmin = true; $('a-pass').value = ''; FX.clearFail(); try { localStorage.setItem(FX.ADMIN_KEY, h); } catch (err) {}
       msg.textContent = 'Signed in on this device.'; msg.classList.remove('err'); applyLock();
-    } else { msg.textContent = 'That email and password do not match. Check both and try again.'; msg.classList.add('err'); }
+    } else { FX.noteFail(); msg.textContent = 'That email and password do not match an approved admin. Check both and try again.'; msg.classList.add('err'); }
   });
   $('a-out').addEventListener('click', () => { isAdmin = false; try { localStorage.removeItem(FX.ADMIN_KEY); } catch (err) {} $('a-msg').textContent = 'Locked.'; applyLock(); });
-  try { if (localStorage.getItem(FX.ADMIN_KEY) === FX.ADMIN_HASH) { isAdmin = true; $('a-msg').textContent = 'Signed in on this device.'; } } catch (err) {}
+  let storedKey = null; try { storedKey = localStorage.getItem(FX.ADMIN_KEY); } catch (err) {}
+  if (FX.isAdminKey(storedKey)) {
+    isAdmin = true; $('a-msg').textContent = 'Signed in on this device.';
+    // Someone the owner has since removed is signed out.
+    if (storedKey !== FX.ADMIN_HASH) FX.checkKey(storedKey).then(r => { if (!r) { isAdmin = false; try { localStorage.removeItem(FX.ADMIN_KEY); } catch (err) {} $('a-msg').textContent = 'Your admin access has been removed.'; applyLock(); } });
+  }
   applyLock();
 
   // ---- library ----

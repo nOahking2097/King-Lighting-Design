@@ -132,7 +132,7 @@ a { color: inherit; }
 .ap-tabs button:hover { color: var(--stage-fg); }
 .ap-tabs button[aria-selected="true"] { color: var(--stage-fg); background: var(--c-panel); border-color: var(--c-edge); }
 .ap-tabs button .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sel); margin-left: 6px; vertical-align: middle; }
-.ap-pane { display: grid; gap: 10px; }
+.ap-pane, .ap-group { display: grid; gap: 10px; }
 [hidden] { display: none !important; }
 .admin-panel textarea, .admin-panel input[type="email"], .admin-panel input[type="url"], .admin-panel .pf-item input, .admin-panel .pf-item textarea { font: 13px/1.45 var(--f-mono); color: var(--stage-fg); background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 6px 8px; color-scheme: dark; width: 100%; min-height: 0; }
 .admin-panel textarea#plan-text { flex-basis: 100%; min-height: 180px; }
@@ -163,6 +163,35 @@ a { color: inherit; }
 .lesson li.done::marker { content: '✓  '; }
 .lesson .hint { font: 12.5px/1.45 var(--f-body); color: var(--sel); }
 .lesson.active { border-color: var(--sel); }
+/* Access, bookings, checklist, request access */
+.admin-panel .pf-item select { font: 13px var(--f-mono); color: var(--stage-fg); background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 6px 8px; color-scheme: dark; width: 100%; }
+.admin-panel .pf-item label { display: grid; gap: 3px; font: 11px var(--f-mono); color: var(--stage-muted); }
+.admin-panel .pf-item input[type="date"] { color-scheme: dark; }
+.ac-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 4px; padding: 8px 10px; font: 13px var(--f-body); color: var(--stage-fg); }
+.ac-row b { font-weight: 600; }
+.ac-row span { color: var(--stage-muted); font: 12px var(--f-mono); }
+.ac-row button, .ck-item button { margin-left: auto; font: 11px var(--f-mono); color: var(--stage-fg); background: transparent; border: 1px solid var(--c-edge); border-radius: 3px; padding: 2px 8px; cursor: pointer; }
+.ac-pill { font: 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--c-edge); border-radius: 3px; padding: 1px 6px; color: var(--stage-muted); }
+.ac-pill.owner { color: var(--sel); border-color: var(--sel); }
+.admin-panel textarea#ac-code { flex-basis: 100%; min-height: 54px; word-break: break-all; }
+.ac-ok { color: #7FD08A !important; }
+.bk-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.bk-sum div { background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 4px; padding: 8px 10px; display: grid; gap: 2px; }
+.bk-sum small { font: 11px var(--f-mono); color: var(--stage-muted); text-transform: uppercase; letter-spacing: .05em; }
+.bk-sum b { font: 600 17px var(--f-body); color: var(--stage-fg); }
+.bk-sum span { font: 12px var(--f-body); color: var(--stage-muted); }
+.pf-item.bk-past { opacity: .62; }
+.ck-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px; }
+.ck-item { display: flex; gap: 8px; align-items: center; background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 4px; padding: 6px 10px; font: 13px/1.4 var(--f-body); color: var(--stage-fg); }
+.ck-item label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.ck-item.done label { color: #7FD08A; text-decoration: line-through; }
+.ck-prog { font: 12px var(--f-mono); color: var(--stage-muted); }
+.req-box { display: grid; gap: 8px; padding: 12px; border-bottom: 1px solid var(--stage-line); background: #090B10; color: var(--stage-fg); font: 13px var(--f-body); }
+.req-box .req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; }
+.req-box input, .req-box textarea { font: 13px/1.45 var(--f-mono); color: var(--stage-fg); background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 6px 8px; color-scheme: dark; width: 100%; min-width: 0; }
+.req-box textarea { min-height: 64px; word-break: break-all; }
+.req-box .req-act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.req-box .err { color: #FF8A80; }
 .whatsnew { color: var(--stage-fg); font: 14px/1.55 var(--f-body); max-width: 72ch; display: grid; gap: 8px; }
 .whatsnew h3 { margin: 0; font: 700 18px var(--f-body); }
 .whatsnew p { margin: 0; color: var(--stage-muted); }
@@ -512,9 +541,25 @@ if (/^#console/.test(location.hash) || document.documentElement.classList.contai
           <a class="cbtn" id="a-visitors" href="https://kingslighting.goatcounter.com" target="_blank" rel="noopener" hidden style="text-decoration:none">Visitors</a>
           <span class="msg" id="a-msg" role="status">Visitors can watch and run cues. Sign in to edit the rig, cues and set.</span>
         </form>
+        <form class="req-box" id="req-box" hidden novalidate>
+          <b class="patch-h">Request admin access</b>
+          <span>Pick the email and password you want to sign in with. You get a request code to send to Kings Lighting Design. Once your email is approved, sign in above with that email and password. The code does not contain your password.</span>
+          <div class="req-grid">
+            <label class="sr-only" for="rq-name">Your name</label><input id="rq-name" type="text" placeholder="Your name" autocomplete="name">
+            <label class="sr-only" for="rq-email">Your email</label><input id="rq-email" type="email" placeholder="Your email" autocomplete="email">
+            <label class="sr-only" for="rq-pass">Choose a password</label><input id="rq-pass" type="password" placeholder="Choose a password (8+ characters)" autocomplete="new-password">
+            <label class="sr-only" for="rq-pass2">Type the password again</label><input id="rq-pass2" type="password" placeholder="Type it again" autocomplete="new-password">
+          </div>
+          <div class="req-act"><button type="submit" class="cbtn go">Make my request code</button><button type="button" class="cbtn" id="rq-close">Close</button><span id="rq-msg" role="status"></span></div>
+          <div id="rq-out" hidden>
+            <label class="sr-only" for="rq-code">Your request code</label><textarea id="rq-code" readonly></textarea>
+            <div class="req-act"><a class="cbtn go" id="rq-mail" style="text-decoration:none">Email it</a><button type="button" class="cbtn" id="rq-copy">Copy code</button><span>or text it to Kings Lighting Design.</span></div>
+          </div>
+        </form>
         <div class="admin-panel" id="admin-panel" hidden>
           <div class="ap-tabs" role="tablist" aria-label="Admin tools">
             <button type="button" role="tab" data-tab="show">Show</button>
+            <button type="button" role="tab" data-tab="biz">Bookings</button>
             <button type="button" role="tab" data-tab="plan">Service plan</button>
             <button type="button" role="tab" data-tab="music">Music</button>
             <button type="button" role="tab" data-tab="hw">Controllers</button>
@@ -523,6 +568,7 @@ if (/^#console/.test(location.hash) || document.documentElement.classList.contai
             <button type="button" role="tab" data-tab="paper">Paperwork</button>
             <button type="button" role="tab" data-tab="site">Website</button>
             <button type="button" role="tab" data-tab="visitors">Visitors</button>
+            <button type="button" role="tab" data-tab="access">Access</button>
             <button type="button" role="tab" data-tab="new">What's new</button>
           </div>
 
@@ -680,6 +726,65 @@ Walk-out</textarea>
             </div>
           </div>
 
+          <div class="ap-pane" data-pane="biz" role="tabpanel" hidden>
+            <div class="ap-sec"><b class="patch-h">Bookings</b><span class="ap-note">Your jobs, kept only in this browser. They are never put on the website, so visitors cannot see them. To move them to another computer, use Access → Backup.</span></div>
+            <div class="bk-sum" id="bk-sum"></div>
+            <div class="pf-list" id="bk-list"></div>
+            <div class="ap-sec">
+              <button type="button" class="cbtn go" id="bk-add">Add booking</button>
+              <button type="button" class="cbtn" id="bk-csv">Download as a spreadsheet (CSV)</button>
+              <label><input type="checkbox" id="bk-past"> show past jobs</label>
+            </div>
+            <div class="ap-sec"><b class="patch-h">Pre-show checklist</b><span class="ck-prog" id="ck-prog"></span><span class="ap-note">Tick things off before doors open. Press <b>New show</b> to clear the ticks for the next one.</span></div>
+            <div class="ck-list" id="ck-list"></div>
+            <div class="ap-sec">
+              <label class="sr-only" for="ck-new">New checklist item</label><input type="text" id="ck-new" placeholder="Add a checklist item">
+              <button type="button" class="cbtn" id="ck-add">Add</button>
+              <button type="button" class="cbtn" id="ck-reset">New show (clear ticks)</button>
+              <button type="button" class="cbtn warn" id="ck-default">Use the starting list</button>
+            </div>
+          </div>
+
+          <div class="ap-pane" data-pane="access" role="tabpanel" hidden>
+            <div class="ap-sec"><b class="patch-h">Signed in as</b><span id="ac-who"></span></div>
+            <div class="ap-group" id="ac-owner">
+              <div class="ap-sec"><b class="patch-h">Approved admins</b><span class="ap-note">Only you and the emails you approve here can sign in as admin. Each person signs in with their own email and password, and can do everything except approve or remove people. An approval reaches other computers once you publish: Show → Download show file, then upload it to GitHub as <code>show.json</code>. Emails are published hidden (for example <code>sa•••@gmail.com</code>), and passwords are never stored.</span></div>
+              <div class="pf-list" id="ac-list"></div>
+              <div class="ap-sec">
+                <b class="patch-h">Invite someone</b>
+                <span class="ap-note">Send them this link. It opens a form where they pick their email and password and get a request code to send back to you.</span>
+                <input type="text" id="ac-link" readonly aria-label="Invite link"><button type="button" class="cbtn" id="ac-link-copy">Copy link</button>
+              </div>
+              <div class="ap-sec">
+                <b class="patch-h">Approve a request</b>
+                <label class="sr-only" for="ac-code">Request code</label><textarea id="ac-code" placeholder="Paste the request code here (it starts with KLD1.)"></textarea>
+                <span class="ap-note" id="ac-preview">Nothing pasted yet.</span>
+                <button type="button" class="cbtn go" id="ac-approve" disabled>Approve</button>
+              </div>
+              <div class="ap-sec">
+                <b class="patch-h">Or add someone yourself</b>
+                <label class="sr-only" for="ac-name">Name</label><input type="text" id="ac-name" placeholder="Name" autocomplete="off">
+                <label class="sr-only" for="ac-email">Email</label><input type="email" id="ac-email" placeholder="Their email" autocomplete="off">
+                <label class="sr-only" for="ac-pass">Starter password</label><input type="text" id="ac-pass" placeholder="Starter password (8+ characters)" autocomplete="off">
+                <button type="button" class="cbtn" id="ac-add">Approve this email</button>
+                <span class="ap-note">Tell them the password in person or by text. They sign in with their email and that password.</span>
+              </div>
+            </div>
+            <div class="ap-sec">
+              <b class="patch-h">This computer</b>
+              <label for="ac-idle">Lock the console after</label>
+              <select id="ac-idle"><option value="0">never</option><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="240">4 hours</option></select>
+              <span>without use</span>
+              <span class="ap-note">Handy on a shared booth computer. After 5 wrong passwords, sign-in pauses for 30 seconds, and longer after each wrong try.</span>
+            </div>
+            <div class="ap-sec">
+              <b class="patch-h">Backup</b>
+              <button type="button" class="cbtn" id="bu-save">Download backup</button>
+              <label class="cbtn" for="bu-file" style="cursor:pointer">Restore a backup…</label><input type="file" id="bu-file" accept=".json,application/json" hidden>
+              <span class="ap-note">Your saved show, bookings, checklist, effects, MIDI and remote settings live in this browser. Download a backup now and then, and restore it on a new computer.</span>
+            </div>
+          </div>
+
           <div class="ap-pane" data-pane="new" role="tabpanel" hidden>
             <div class="whatsnew">
               <h3>Kings Lighting Console 2.0</h3>
@@ -692,6 +797,9 @@ Walk-out</textarea>
                 <li><b>Room.</b> Set seat rows, seating width, stage width and bar heights to match a real venue.</li>
                 <li><b>Paperwork.</b> Download a numbered light plot and a fixture list straight from the rig.</li>
                 <li><b>Website.</b> The booking form can email you, a new lighting estimate tool turns visitors into leads, and you can add your own portfolio and testimonials.</li>
+                <li><b>Access (2.1).</b> Approve other people's emails so they can sign in with their own password, and remove them any time. Auto-lock for shared computers, and a pause after too many wrong passwords.</li>
+                <li><b>Bookings (2.1).</b> Keep track of your jobs, what's booked and what's still owed, and tick through a pre-show checklist. Private to your computer.</li>
+                <li><b>Backup (2.1).</b> Save everything on this computer to one file and restore it on another.</li>
               </ul>
               <button type="button" class="cbtn go" id="new-ok">Got it</button>
             </div>
@@ -851,7 +959,7 @@ Walk-out</textarea>
             <section><h4>Set and stage</h4><ul><li>The <b>Set</b> bar adds scenery, furniture and actors; the <b>Set</b> tool drags them around.</li><li><b>Rotate 45°</b> turns a piece; <b>Fly in / out</b> flies scenery.</li><li><b>Curtain</b>, <b>Cyc in / out</b> and <b>Masking off</b> change the stage.</li><li>The <b>Venue</b> menu switches between the mega church and the theater.</li><li>Each cue remembers the set, flown pieces, cyc and curtain.</li></ul></section>
             <section><h4>Screens (mega church)</h4><ul><li>The <b>Screens</b> panel edits the slides on the side screens: titles, lyrics, backgrounds and a countdown.</li><li><b>IMAG camera</b> shows a close-up of the worship leader; <b>Black</b> clears the screens.</li><li>Cues remember what is on the screens.</li></ul></section>
             <section><h4>Cue list</h4><ul><li>In the church the cue list runs like a Sunday service: walk-in, songs by section, prayer, message, response, walk-out.</li><li>Each cue has a label, time, auto-follow and an operator note; admins change them in <b>Edit cue</b>.</li><li><b>Insert cue after this</b> adds point cues like 4.5.</li></ul></section>
-            <section><h4>Admin and saving</h4><ul><li>Sign in as admin to change the rig, cues and set; visitors can watch and run cues.</li><li><kbd>Ctrl+Z</kbd> undoes, <kbd>Ctrl+Shift+Z</kbd> or <kbd>Ctrl+Y</kbd> redoes.</li><li>Your show saves in this browser; <b>Reset show</b> brings back the demo.</li><li>Publish to the website: Download show file, then upload it to GitHub as <code>show.json</code>.</li></ul></section>
+            <section><h4>Admin and saving</h4><ul><li>Sign in as admin to change the rig, cues and set; visitors can watch and run cues.</li><li><kbd>Ctrl+Z</kbd> undoes, <kbd>Ctrl+Shift+Z</kbd> or <kbd>Ctrl+Y</kbd> redoes.</li><li>Your show saves in this browser; <b>Reset show</b> brings back the demo.</li><li>Publish to the website: Download show file, then upload it to GitHub as <code>show.json</code>.</li><li>Other admins: the owner approves their email in <b>Access</b> and publishes; they sign in with their own email and password.</li></ul></section>
             <section><h4>Console 2.0 tools (admin)</h4><ul><li><b>Service plan</b>: paste a Planning Center order of service to build cues and slides.</li><li><b>Music</b>: run cues from points on the waveform of a song.</li><li><b>Controllers</b>: a USB MIDI fader board, or your phone as a remote.</li><li><b>Training</b>: step-by-step lessons for volunteers.</li><li><b>Room</b>: seat rows, seating width, stage width and bar heights.</li><li><b>Paperwork</b>: light plot, fixture list and cue sheet.</li><li><b>Website</b>: banner, page text, booking-form email, estimate tool, portfolio and testimonials.</li></ul></section>
           </div>
         </details>
@@ -1501,10 +1609,10 @@ function kldTrack(name) {
   // Saved show: the rig, cues and set are kept in this browser between visits.
   const SAVE_KEY = 'kld-previs-show-v2';
   // Only the admin's browser keeps a saved show; visitors always get the published show (show.json) or the demo.
-  const ADMIN_LOCAL = (() => { try { return !!window.KLD_FX && localStorage.getItem('kld-admin-v1') === window.KLD_FX.ADMIN_HASH; } catch (e) { return false; } })();
+  const ADMIN_LOCAL = (() => { try { return !!window.KLD_FX && window.KLD_FX.isAdminKey(localStorage.getItem('kld-admin-v1')); } catch (e) { return false; } })();
   const DEFAULT_SETTINGS = { banner: '', visitorCues: true, visitorConfetti: true, visitorSound: true, autoplay: false, autoplaySec: 12, startCue: 1, visitorTags: true, text: {}, hidden: [],
     formMode: 'copy', formEmail: 'noahking110@gmail.com', quote: false, rates: { design: 45, upgrade: 160, full: 420, minimum: 1500 },
-    portfolio: [], testimonials: [], music: { name: '', marks: [] }, room: null };
+    portfolio: [], testimonials: [], music: { name: '', marks: [] }, room: null, team: [] };
   let SETTINGS = clone(DEFAULT_SETTINGS);
   // Room size (seat rows, seating width, stage width). It is built into the 3D model when the page loads.
   const ROOM_DEF = { rows: 12, width: 1, stage: 1 };
@@ -3242,7 +3350,7 @@ function kldTrack(name) {
   // ---- Admin lock (a convenience lock for a public page; the check runs in the visitor's browser) ----
   const ADMIN_HASH = '552172236d355551c44d06b7dfd19873e250a895f5fa1940dde8b2800afbb52e';
   const ADMIN_KEY = 'kld-admin-v1';
-  let isAdmin = false;
+  let isAdmin = false, isOwner = false;
   async function digest(email, pass) {
     const data = new TextEncoder().encode('kld-admin|' + email.trim().toLowerCase() + '|' + pass);
     const buf = await crypto.subtle.digest('SHA-256', data);
@@ -3259,30 +3367,46 @@ function kldTrack(name) {
     if (locked && editingText) setEditText(false);
     $('save-state').textContent = locked ? 'Sign in as admin to change and save the show' : 'Your cues, rig and set save in this browser';
     applySettings(); updUndo();
-    $('auth-h').textContent = locked ? 'Viewing only' : 'Admin';
+    $('auth-h').textContent = locked ? 'Viewing only' : isOwner ? 'Admin' : 'Admin (team)';
+    const acTab = document.querySelector('.ap-tabs [data-tab="access"]'); if (acTab) acTab.textContent = isOwner ? 'Access' : 'This computer';
+    if ($('ac-owner')) $('ac-owner').hidden = !isOwner;
     if (locked && (toolMode === 'aim' || toolMode === 'set')) setTool('move');
   }
   $('auth').addEventListener('submit', async e => {
     e.preventDefault();
     const msg = $('a-msg');
     if (!window.crypto || !crypto.subtle) { msg.textContent = 'This browser cannot check the password here. Open the site over https.'; msg.classList.add('err'); return; }
+    const wait = window.KLD_FX.failWait();
+    if (wait) { msg.textContent = 'Too many wrong tries. Wait ' + wait + ' seconds and try again.'; msg.classList.add('err'); return; }
     const h = await digest($('a-email').value, $('a-pass').value);
-    if (h === ADMIN_HASH) {
-      isAdmin = true; $('a-pass').value = '';
+    const role = await window.KLD_FX.checkKey(h);
+    if (role) {
+      isAdmin = true; isOwner = role === 'owner'; $('a-pass').value = ''; window.KLD_FX.clearFail();
       try { localStorage.setItem(ADMIN_KEY, h); } catch (err) {}
       msg.textContent = 'Signed in on this device. Press Lock console when you are done.'; msg.classList.remove('err');
+      $('req-box').hidden = true;
       applyLock(); fb('Admin mode: editing is unlocked');
     } else {
-      msg.textContent = 'That email and password do not match. Check both and try again.'; msg.classList.add('err');
+      window.KLD_FX.noteFail();
+      msg.textContent = 'That email and password do not match an approved admin. Check both and try again.'; msg.classList.add('err');
     }
   });
-  $('a-out').addEventListener('click', () => {
-    isAdmin = false;
+  function signOut(text) {
+    isAdmin = false; isOwner = false;
     try { localStorage.removeItem(ADMIN_KEY); } catch (err) {}
-    $('a-msg').textContent = 'Locked. Visitors can watch and run cues.'; $('a-msg').classList.remove('err');
-    applyLock(); fb('Console locked');
-  });
-  try { if (localStorage.getItem(ADMIN_KEY) === ADMIN_HASH) { isAdmin = true; $('a-msg').textContent = 'Signed in on this device.'; } } catch (err) {}
+    $('a-msg').textContent = text; $('a-msg').classList.remove('err');
+    applyLock();
+  }
+  $('a-out').addEventListener('click', () => { signOut('Locked. Visitors can watch and run cues.'); fb('Console locked'); });
+  {
+    let k = null; try { k = localStorage.getItem(ADMIN_KEY); } catch (err) {}
+    if (k === ADMIN_HASH) { isAdmin = true; isOwner = true; $('a-msg').textContent = 'Signed in on this device.'; }
+    else if (window.KLD_FX.isAdminKey(k)) {
+      isAdmin = true; $('a-msg').textContent = 'Signed in on this device.';
+      // A team member the owner has since removed is signed out as soon as the website says so.
+      window.KLD_FX.checkKey(k).then(r => { if (!r && isAdmin && !isOwner) { signOut('Your admin access has been removed. Ask Kings Lighting Design if you still need it.'); fb('Signed out: admin access removed'); } });
+    }
+  }
   applyLock();
   fxReady = true; buildFxPool();
 
@@ -3496,7 +3620,7 @@ function kldTrack(name) {
     rd.onload = () => {
       let d; try { d = JSON.parse(rd.result); } catch (err) { fb('That file is not a show file (it is not valid JSON)', true); return; }
       if (!d || !Array.isArray(d.fix) || !Array.isArray(d.cues) || !d.cues.length || !Array.isArray(d.set) || !d.truss) { fb('That file is not a Kings Lighting show file', true); return; }
-      remember('import'); applyShow(d);
+      remember('import'); const keepTeam = SETTINGS.team; applyShow(d); SETTINGS = Object.assign({}, SETTINGS, { team: keepTeam || [] });
       fb('Loaded ' + file.name + ': ' + cues.length + ' cues, ' + FIX.length + ' lights' + (d.venue && d.venue !== VENUE ? '. It was made for the ' + (d.venue === 'church' ? 'mega church' : 'theater') + ' venue' : '') + '. Ctrl+Z undoes it');
     };
     rd.readAsText(file);
@@ -3519,9 +3643,9 @@ function kldTrack(name) {
     if (paneHooks[name]) paneHooks[name]();
   }
   tabBtns.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
-  const seenV2 = lsGet('kld-seen-v2', false);
+  const seenV2 = lsGet('kld-seen-v21', false);
   if (!seenV2) { const nb = tabBtns.find(b => b.dataset.tab === 'new'); if (nb) nb.insertAdjacentHTML('beforeend', '<span class="dot" aria-label="new"></span>'); }
-  $('new-ok').addEventListener('click', () => { lsSet('kld-seen-v2', true); const d = document.querySelector('.ap-tabs .dot'); if (d) d.remove(); openTab('show'); });
+  $('new-ok').addEventListener('click', () => { lsSet('kld-seen-v21', true); const d = document.querySelector('.ap-tabs .dot'); if (d) d.remove(); openTab('show'); });
 
   // ---- 1. Service plan import (paste from Planning Center) ----
   const PLAN_RULES = [
@@ -4251,6 +4375,216 @@ function kldTrack(name) {
   $('tm-add').addEventListener('click', () => { setSetting('testimonials', (SETTINGS.testimonials || []).concat([{ who: '', quote: '' }])); listEditor('tm-list', 'testimonials', TM_FIELDS); const f = $('tm-list').lastElementChild; if (f) f.querySelector('textarea').focus(); });
   paneHooks.site = () => { listEditor('pf-list', 'portfolio', PF_FIELDS); listEditor('tm-list', 'testimonials', TM_FIELDS); ratesFill(); };
 
+  // ================= 2.1: approved admins, auto-lock, backup, bookings, checklist =================
+  const OWNER_EMAIL = 'noahking110@gmail.com';
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const b64 = t => btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_');
+  const unb64 = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
+  const maskEmail = e => { const [u, d] = e.split('@'); return u.slice(0, Math.min(2, Math.max(1, u.length - 1))) + '•••@' + d; };
+  const localDay = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+
+  // ---- Approved admins (owner only) ----
+  function acRender() {
+    if (!isAdmin) return;
+    $('ac-who').textContent = isOwner ? 'Owner: you approve who else can sign in' : 'Approved team member';
+    $('ac-idle').value = String(lsGet('kld-idle', 0));
+    if (!isOwner) return;
+    $('ac-link').value = location.origin + location.pathname + '#console-join';
+    const list = SETTINGS.team || [], emails = lsGet('kld-team-emails', {});
+    const box = $('ac-list');
+    box.innerHTML = '<div class="ac-row"><b>You</b><span>' + esc(maskEmail(OWNER_EMAIL)) + '</span><span class="ac-pill owner">Owner</span></div>' +
+      list.map((t, i) => '<div class="ac-row"><b>' + esc(t.n || 'No name') + '</b><span>' + esc(emails[t.k] || t.m || '') + '</span>' + (t.d ? '<span>approved ' + esc(t.d) + '</span>' : '') +
+        '<span class="ac-pill">Team</span><button type="button" data-i="' + i + '">Remove</button></div>').join('') +
+      (list.length ? '' : '<span class="ap-note">No one else is approved yet, so only you can sign in.</span>');
+    box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.i, t = list[i]; if (!t) return;
+      setSetting('team', list.filter((_, j) => j !== i), (t.n || 'They') + ' can no longer sign in once you publish the show file. Ctrl+Z undoes it');
+      acRender();
+    }));
+  }
+  function addTeam(name, email, key) {
+    if (!isOwner) return false;
+    email = email.trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) { fb('That email does not look right', true); return false; }
+    if (email === OWNER_EMAIL) { fb('That is your own email; you are already the owner', true); return false; }
+    const emails = lsGet('kld-team-emails', {});
+    const list = (SETTINGS.team || []).filter(t => t.k !== key && emails[t.k] !== email);
+    list.push({ n: (name || '').trim().slice(0, 60) || email.split('@')[0], m: maskEmail(email), k: key, d: localDay() });
+    emails[key] = email; lsSet('kld-team-emails', emails);
+    setSetting('team', list, email + ' is approved. Publish the show file (Show → Download show file) so they can sign in');
+    acRender(); return true;
+  }
+  function parseReq(txt) {
+    const m = (txt || '').match(/KLD1\.([A-Za-z0-9_=-]+)/); if (!m) return null;
+    try { const o = JSON.parse(unb64(m[1])); if (o && /^[0-9a-f]{64}$/.test(o.k) && EMAIL_RE.test(o.e || '')) return o; } catch (e) {}
+    return null;
+  }
+  $('ac-code').addEventListener('input', () => {
+    const o = parseReq($('ac-code').value), pv = $('ac-preview');
+    $('ac-approve').disabled = !o;
+    pv.classList.toggle('ac-ok', !!o);
+    pv.textContent = !$('ac-code').value.trim() ? 'Nothing pasted yet.' : o ? 'Request from ' + (o.n || 'no name') + ' (' + o.e + '). Approve only if you know this person.' : 'That is not a complete request code. Ask them to send it again.';
+  });
+  $('ac-approve').addEventListener('click', () => {
+    const o = parseReq($('ac-code').value); if (!o) return;
+    if (addTeam(o.n, o.e, o.k)) { $('ac-code').value = ''; $('ac-code').dispatchEvent(new Event('input')); }
+  });
+  $('ac-add').addEventListener('click', async () => {
+    const n = $('ac-name').value, e = $('ac-email').value.trim().toLowerCase(), pw = $('ac-pass').value;
+    if (!EMAIL_RE.test(e)) { fb('Type their email first', true); return; }
+    if (pw.length < 8) { fb('Make the starter password at least 8 characters', true); return; }
+    if (addTeam(n, e, await digest(e, pw))) { $('ac-name').value = $('ac-email').value = $('ac-pass').value = ''; }
+  });
+  $('ac-link-copy').addEventListener('click', () => {
+    try { navigator.clipboard.writeText($('ac-link').value).then(() => fb('Invite link copied'), () => { $('ac-link').select(); fb('Select the link and copy it', true); }); } catch (e) { $('ac-link').select(); }
+  });
+
+  // ---- Request access (opened from the invite link) ----
+  function joinCheck() { if (location.hash === '#console-join' && !isAdmin) $('req-box').hidden = false; }
+  window.addEventListener('hashchange', joinCheck); joinCheck();
+  $('rq-close').addEventListener('click', () => { $('req-box').hidden = true; });
+  $('req-box').addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = $('rq-msg'), say = (t, bad) => { m.textContent = t; m.classList.toggle('err', !!bad); };
+    const n = $('rq-name').value.trim(), em = $('rq-email').value.trim().toLowerCase(), p1 = $('rq-pass').value, p2 = $('rq-pass2').value;
+    if (!n) return say('Type your name', true);
+    if (!EMAIL_RE.test(em)) return say('Type your email', true);
+    if (p1.length < 8) return say('Make your password at least 8 characters', true);
+    if (p1 !== p2) return say('The two passwords do not match', true);
+    if (!window.crypto || !crypto.subtle) return say('This browser cannot do this here. Open the site over https.', true);
+    const code = 'KLD1.' + b64(JSON.stringify({ n: n.slice(0, 60), e: em, k: await digest(em, p1) }));
+    $('rq-code').value = code; $('rq-out').hidden = false; $('rq-pass').value = $('rq-pass2').value = '';
+    $('rq-mail').href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent('Console admin access: ' + n) +
+      '&body=' + encodeURIComponent('Hi, please approve my admin access for the Kings Lighting console.\n\nName: ' + n + '\nEmail: ' + em + '\n\nRequest code:\n' + code + '\n');
+    say('Your code is ready. Send it, and sign in once you hear you are approved.');
+  });
+  $('rq-copy').addEventListener('click', () => {
+    try { navigator.clipboard.writeText($('rq-code').value).then(() => { $('rq-msg').textContent = 'Code copied'; }, () => $('rq-code').select()); } catch (e) { $('rq-code').select(); }
+  });
+
+  // ---- Auto-lock on this computer ----
+  let lastUse = Date.now();
+  ['pointerdown', 'keydown', 'wheel'].forEach(ev => document.addEventListener(ev, () => { lastUse = Date.now(); }, { capture: true, passive: true }));
+  $('ac-idle').addEventListener('change', () => { lsSet('kld-idle', +$('ac-idle').value); lastUse = Date.now(); fb(+$('ac-idle').value ? 'The console locks itself after ' + $('ac-idle').selectedOptions[0].text + ' without use' : 'Auto-lock is off'); });
+  setInterval(() => {
+    const mins = +lsGet('kld-idle', 0);
+    if (isAdmin && mins > 0 && Date.now() - lastUse > mins * 60000) { if (saveDirty) saveShow(); signOut('Locked after ' + (mins >= 60 ? mins / 60 + ' hour' + (mins > 60 ? 's' : '') : mins + ' minutes') + ' without use. Sign in again to edit.'); fb('Console locked'); }
+  }, 15000);
+
+  // ---- Backup and restore everything this browser keeps ----
+  const NO_BACKUP = ['kld-admin-v1', 'kld-fail', 'kld-team'];
+  $('bu-save').addEventListener('click', () => {
+    if (!isAdmin) return;
+    if (saveDirty) saveShow();
+    const data = {};
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^kld-/.test(k) && !NO_BACKUP.includes(k)) data[k] = localStorage.getItem(k); } } catch (e) {}
+    download('kings-lighting-backup-' + localDay() + '.json', JSON.stringify({ kind: 'kld-backup', v: 1, saved: new Date().toISOString(), data }, null, 1), 'application/json');
+    fb('Backup downloaded: ' + Object.keys(data).length + ' items');
+  });
+  $('bu-file').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!file || !isAdmin) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      let d; try { d = JSON.parse(rd.result); } catch (err) { d = null; }
+      if (!d || d.kind !== 'kld-backup' || !d.data || typeof d.data !== 'object') { fb('That is not a Kings Lighting backup file', true); return; }
+      const keys = Object.keys(d.data).filter(k => /^kld-/.test(k) && !NO_BACKUP.includes(k) && typeof d.data[k] === 'string');
+      if (!confirm('Restore ' + keys.length + ' items from ' + file.name + '? This replaces the show, bookings and settings saved in this browser, then reloads the page.')) return;
+      try { keys.forEach(k => localStorage.setItem(k, d.data[k])); } catch (err) { fb('This browser would not save the backup', true); return; }
+      saveDirty = false; location.reload();
+    };
+    rd.readAsText(file);
+  });
+
+  // ---- Bookings (private to this browser) ----
+  const BK_STATUS = ['Inquiry', 'Quoted', 'Booked', 'Done', 'Paid'], BK_KIND = ['Church', 'Theater', 'School', 'Concert', 'Event', 'Other'];
+  const bkAll = () => lsGet('kld-bookings', []);
+  const usd = n => '$' + Math.round(+n || 0).toLocaleString('en-US');
+  function bkSummary() {
+    const all = bkAll(), today = localDay(), yr = today.slice(0, 4);
+    const next = all.filter(b => b.date && b.date >= today && b.status !== 'Inquiry' && b.status !== 'Quoted').sort((a, b) => a.date.localeCompare(b.date))[0];
+    const booked = all.filter(b => (b.date || '').startsWith(yr) && ['Booked', 'Done', 'Paid'].includes(b.status)).reduce((t, b) => t + (+b.amount || 0), 0);
+    const owed = all.filter(b => b.status === 'Done').reduce((t, b) => t + (+b.amount || 0), 0);
+    const open = all.filter(b => b.status === 'Inquiry' || b.status === 'Quoted').length;
+    const nice = d => { try { return new Date(d + 'T12:00').toLocaleDateString('en-US', Object.assign({ weekday: 'short', month: 'short', day: 'numeric' }, d.slice(0, 4) !== yr ? { year: 'numeric' } : {})); } catch (e) { return d; } };
+    $('bk-sum').innerHTML =
+      '<div><small>Next show</small><b>' + (next ? esc(nice(next.date)) : 'None booked') + '</b><span>' + (next ? esc([next.client, next.venue].filter(Boolean).join(' · ')) : 'Add a booking below') + '</span></div>' +
+      '<div><small>Booked in ' + yr + '</small><b>' + usd(booked) + '</b><span>Booked, done and paid jobs</span></div>' +
+      '<div><small>Waiting on payment</small><b>' + usd(owed) + '</b><span>Jobs marked Done</span></div>' +
+      '<div><small>Open leads</small><b>' + open + '</b><span>Inquiries and quotes</span></div>';
+  }
+  function bkSave(list) { lsSet('kld-bookings', list); bkSummary(); }
+  function bkRender() {
+    bkSummary();
+    const all = bkAll(), today = localDay(), past = $('bk-past').checked, box = $('bk-list');
+    box.innerHTML = '';
+    const rows = all.map((b, i) => [b, i]).sort((x, y) => (x[0].date || '9999').localeCompare(y[0].date || '9999'));
+    let hidden = 0;
+    rows.forEach(([b, i]) => {
+      const isPast = b.date && b.date < today;
+      if (isPast && b.status === 'Paid' && !past) { hidden++; return; }
+      const d = document.createElement('div'); d.className = 'pf-item' + (isPast ? ' bk-past' : '');
+      const opt = (arr, v) => arr.map(x => '<option' + (x === v ? ' selected' : '') + '>' + x + '</option>').join('');
+      d.innerHTML = '<label>Date<input type="date" data-k="date"></label><label>Client<input type="text" data-k="client" placeholder="Church, school or person"></label>' +
+        '<label>Venue<input type="text" data-k="venue" placeholder="Where"></label><label>Type<select data-k="kind">' + opt(BK_KIND, b.kind || 'Church') + '</select></label>' +
+        '<label>Status<select data-k="status">' + opt(BK_STATUS, b.status || 'Inquiry') + '</select></label><label>Amount ($)<input type="number" min="0" step="1" data-k="amount"></label>' +
+        '<textarea data-k="notes" placeholder="Notes: contact, load-in time, gear, what to bring" aria-label="Notes"></textarea><div class="pf-act"><button type="button" data-a="del">Remove</button></div>';
+      d.querySelectorAll('input[data-k], textarea[data-k]').forEach(inp => { inp.value = b[inp.dataset.k] || ''; });
+      d.querySelectorAll('[data-k]').forEach(inp => inp.addEventListener('change', () => {
+        const list = bkAll(); if (!list[i]) return;
+        list[i][inp.dataset.k] = inp.dataset.k === 'amount' ? Math.max(0, +inp.value || 0) : inp.value.trim().slice(0, 1000);
+        bkSave(list);
+      }));
+      d.querySelector('[data-a="del"]').addEventListener('click', () => {
+        const list = bkAll(); if (!list[i] || !confirm('Remove the booking' + (list[i].client ? ' for ' + list[i].client : '') + '?')) return;
+        list.splice(i, 1); bkSave(list); bkRender(); fb('Booking removed');
+      });
+      box.appendChild(d);
+    });
+    if (!rows.length) box.innerHTML = '<span class="ap-note">No bookings yet. Press Add booking to start your list.</span>';
+    else if (hidden) box.insertAdjacentHTML('beforeend', '<span class="ap-note">' + hidden + ' past paid job' + (hidden > 1 ? 's are' : ' is') + ' hidden. Tick “show past jobs” to see ' + (hidden > 1 ? 'them' : 'it') + '.</span>');
+  }
+  $('bk-add').addEventListener('click', () => {
+    const list = bkAll(); list.push({ date: '', client: '', venue: '', kind: 'Church', status: 'Inquiry', amount: 0, notes: '' });
+    bkSave(list); bkRender();
+    const inps = $('bk-list').querySelectorAll('input[data-k="date"]');
+    // The new booking has no date yet, so it sorts last.
+    if (inps.length) inps[inps.length - 1].focus();
+  });
+  $('bk-past').addEventListener('change', bkRender);
+  $('bk-csv').addEventListener('click', () => {
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const rows = bkAll().slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+    if (!rows.length) { fb('There are no bookings to download yet', true); return; }
+    download('kings-lighting-bookings.csv', [['Date', 'Client', 'Venue', 'Type', 'Status', 'Amount', 'Notes']].concat(rows.map(b => [b.date, b.client, b.venue, b.kind, b.status, b.amount, b.notes])).map(r => r.map(q).join(',')).join('\r\n'), 'text/csv');
+    fb('Bookings downloaded. They open in Excel, Numbers or Google Sheets');
+  });
+
+  // ---- Pre-show checklist ----
+  const CK_DEFAULT = ['Power on: console, dimmers and moving lights', 'Channel check: every light answers', 'Look for dead lamps or LEDs at full', 'Focus check: pulpit, centre stage, mic stands',
+    'Haze and fog fluid topped up, machines warmed up', 'Confetti and effects loaded and safe', 'Wireless DMX batteries and phone remote charged', 'House lights and walk-in look set',
+    'Screens and IMAG camera checked', 'Show file loaded and backed up', 'Talk through changes with the stage manager or worship leader', 'Cue 1 on standby'];
+  const ckGet = () => lsGet('kld-check', null) || CK_DEFAULT.map(t => ({ t, done: false }));
+  function ckRender() {
+    const list = ckGet(), box = $('ck-list'); box.innerHTML = '';
+    list.forEach((it, i) => {
+      const d = document.createElement('div'); d.className = 'ck-item' + (it.done ? ' done' : '');
+      d.innerHTML = '<label><input type="checkbox"' + (it.done ? ' checked' : '') + '> <span>' + esc(it.t) + '</span></label><button type="button" aria-label="Remove ' + esc(it.t) + '">Remove</button>';
+      d.querySelector('input').addEventListener('change', e => { const l = ckGet(); l[i].done = e.target.checked; lsSet('kld-check', l); ckRender(); });
+      d.querySelector('button').addEventListener('click', () => { const l = ckGet(); l.splice(i, 1); lsSet('kld-check', l); ckRender(); });
+      box.appendChild(d);
+    });
+    const n = list.filter(x => x.done).length;
+    $('ck-prog').textContent = list.length ? n + ' of ' + list.length + ' done' + (n === list.length ? ': ready for doors' : '') : '';
+  }
+  const ckAdd = () => { const t = $('ck-new').value.trim(); if (!t) return; const l = ckGet(); l.push({ t: t.slice(0, 160), done: false }); lsSet('kld-check', l); $('ck-new').value = ''; ckRender(); };
+  $('ck-add').addEventListener('click', ckAdd);
+  $('ck-new').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ckAdd(); } });
+  $('ck-reset').addEventListener('click', () => { const l = ckGet(); l.forEach(x => { x.done = false; }); lsSet('kld-check', l); ckRender(); fb('Checklist cleared for the next show'); });
+  $('ck-default').addEventListener('click', () => { if (!confirm('Replace your checklist with the starting list?')) return; lsSet('kld-check', null); try { localStorage.removeItem('kld-check'); } catch (e) {} ckRender(); });
+  paneHooks.biz = () => { bkRender(); ckRender(); };
+  paneHooks.access = acRender;
+
   V2 = {
     site: siteRender,
     admin() {
@@ -4260,6 +4594,8 @@ function kldTrack(name) {
       ratesFill();
       const open = (tabBtns.find(b => b.getAttribute('aria-selected') === 'true') || {}).dataset;
       if (open && open.tab === 'music') { muCueOptions(); muList(); muDraw(); }
+      if (open && open.tab === 'access') acRender();
+      if (open && open.tab === 'biz' && !$('bk-list').contains(document.activeElement)) bkRender();
       if (open && open.tab === 'site' && !$('pf-list').contains(document.activeElement) && !$('tm-list').contains(document.activeElement)) { listEditor('pf-list', 'portfolio', PF_FIELDS); listEditor('tm-list', 'testimonials', TM_FIELDS); }
     },
     sendForm, emailOn

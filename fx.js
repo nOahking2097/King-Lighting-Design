@@ -124,5 +124,39 @@
     return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
-  window.KLD_FX = { KINDS, DIRS, TARGETS, DEFAULTS, KEY, SAFE_HZ, evalFx, matches, load, save, targetLabel, formLabel, hexRgb, ADMIN_HASH, ADMIN_KEY, digest };
+  // Approved admins: the owner approves other emails; the list is published in show.json (as password checks, not readable emails).
+  const TEAM_KEY = 'kld-team';
+  function teamCache() { try { const v = JSON.parse(localStorage.getItem(TEAM_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function setTeamCache(keys) { try { localStorage.setItem(TEAM_KEY, JSON.stringify(keys)); } catch (e) {} }
+  function isAdminKey(h) { return !!h && (h === ADMIN_HASH || teamCache().includes(h)); }
+  // The published list on the website; [] when nothing is published, null when the site could not be reached.
+  async function teamFromSite() {
+    try {
+      const r = await fetch('show.json', { cache: 'no-cache' });
+      if (r.status === 404) return [];
+      if (!r.ok) return null;
+      const d = await r.json();
+      return (((d && d.settings) || {}).team || []).map(t => t && t.k).filter(k => /^[0-9a-f]{64}$/.test(k || ''));
+    } catch (e) { return null; }
+  }
+  // 'owner', 'team' or null. Offline, the list this device last saw is used.
+  async function checkKey(h) {
+    if (h === ADMIN_HASH) return 'owner';
+    const keys = await teamFromSite();
+    if (keys) setTeamCache(keys);
+    return (keys || teamCache()).includes(h) ? 'team' : null;
+  }
+  // Too many wrong passwords: wait 30 s after 5 tries, doubling each time after that.
+  const FAIL_KEY = 'kld-fail';
+  function failWait() {
+    try {
+      const f = JSON.parse(localStorage.getItem(FAIL_KEY) || 'null'); if (!f || f.n < 5) return 0;
+      return Math.max(0, Math.ceil((f.t + 30000 * Math.pow(2, Math.min(f.n - 5, 6)) - Date.now()) / 1000));
+    } catch (e) { return 0; }
+  }
+  function noteFail() { try { const f = JSON.parse(localStorage.getItem(FAIL_KEY) || 'null') || { n: 0 }; f.n++; f.t = Date.now(); localStorage.setItem(FAIL_KEY, JSON.stringify(f)); } catch (e) {} }
+  function clearFail() { try { localStorage.removeItem(FAIL_KEY); } catch (e) {} }
+
+  window.KLD_FX = { KINDS, DIRS, TARGETS, DEFAULTS, KEY, SAFE_HZ, evalFx, matches, load, save, targetLabel, formLabel, hexRgb, ADMIN_HASH, ADMIN_KEY, digest,
+    isAdminKey, checkKey, setTeamCache, failWait, noteFail, clearFail };
 })();
