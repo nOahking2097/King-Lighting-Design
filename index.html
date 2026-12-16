@@ -3143,8 +3143,9 @@ function kldTrack(name) {
     FOG_SRC.forEach(([x, z]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.4, 0.5), fogBoxMat); b.position.set(x, 0.2, z); b.rotation.y = x < 0 ? 0.5 : -0.5; b.castShadow = true; scene.add(b); const n = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.2, 10), fogBoxMat); n.rotation.z = Math.PI / 2; n.position.set(x + (x < 0 ? 0.42 : -0.42), 0.25, z); scene.add(n); });
     const busy = () => Math.abs(cycY - cycTarget) > 0.005 || !!curtAnim;
 
-    // A fixed pool of real lights is shared by the brightest fixtures, so the rig can grow without overloading the graphics card.
-    const POOL = 14, pool = [];
+    // A fixed pool of real lights stands in for the rig, so it can grow without overloading the graphics card.
+    // Lights that hit the same area share one real light and add together; nothing that is on gets dropped.
+    const POOL = 20, pool = [];
     for (let i = 0; i < POOL; i++) {
       const s = new THREE.SpotLight(0xffffff, 0, 46, 0.3, 0.3, 1.1);
       if (i < 4) { s.castShadow = true; s.shadow.mapSize.set(1024, 1024); s.shadow.bias = -0.0006; s.shadow.camera.near = 0.5; }
@@ -3420,13 +3421,26 @@ function kldTrack(name) {
       scene.updateMatrixWorld();
       { let tr = 0, tg = 0, tb = 0, tw = 0.0001; lit.forEach(L => { tr += L.r * L.d; tg += L.g * L.d; tb += L.b * L.d; tw += L.d; }); const k = Math.min(1, tw / 6); updateFog(now, [tr / tw * k, tg / tw * k, tb / tw * k]); }
       lit.sort((a, b) => b.pri - a.pri);
+      const seeds = [];
+      lit.forEach(L => {
+        const ty = TYPES[L.f.type], w = ty.power * L.d, e = new THREE.Vector3(), a = new THREE.Vector3();
+        L.o.emit.getWorldPosition(e); L.o.aim.getWorldPosition(a);
+        const dir = a.sub(e).normalize(), hit = e.clone().addScaledVector(dir, dir.y < -0.05 ? Math.min(40, -e.y / dir.y) : 15), half = rad(L.zoom / 2);
+        let best = null, bd = Infinity;
+        seeds.forEach(S => { const dd = S.hit.distanceTo(hit); if (dd < bd) { bd = dd; best = S; } });
+        // A new real light for a new area while the pool lasts; otherwise this light adds to the one already lighting the nearest area.
+        if (!best || (bd > 1.2 && seeds.length < POOL)) { seeds.push({ e, dir, hit, w, r: L.r * w, g: L.g * w, b: L.b * w, ang: half, pen: ty.pen }); return; }
+        // Widening the shared beam spreads its light over a bigger area, so the added light is scaled down to match.
+        const need = Math.min(rad(60), best.dir.angleTo(hit.sub(best.e)) + half * 0.8);
+        if (need > best.ang) { const k = Math.pow(Math.tan(best.ang) / Math.tan(need), 2); best.w *= k; best.r *= k; best.g *= k; best.b *= k; best.ang = need; best.pen = Math.max(best.pen, 0.5); }
+        const wk = w * Math.min(1, Math.pow(Math.tan(half) / Math.tan(best.ang), 2));
+        best.w += wk; best.r += L.r * wk; best.g += L.g * wk; best.b += L.b * wk;
+      });
       pool.forEach((s, i) => {
-        const L = lit[i];
-        if (!L) { s.intensity = 0; return; }
-        L.o.emit.getWorldPosition(s.position);
-        L.o.aim.getWorldPosition(s.target.position);
-        const ty = TYPES[L.f.type];
-        s.angle = rad(L.zoom / 2); s.penumbra = ty.pen; s.color.setRGB(L.r, L.g, L.b); s.intensity = ty.power * L.d;
+        const S = seeds[i];
+        if (!S) { s.intensity = 0; return; }
+        s.position.copy(S.e); s.target.position.copy(S.e).add(S.dir);
+        s.angle = S.ang; s.penumbra = S.pen; s.color.setRGB(S.r / S.w, S.g / S.w, S.b / S.w); s.intensity = S.w;
       });
       const dt = Math.min(0.1, Math.max(0, (now - (lastNow || now)) / 1000)); lastNow = now;
       if (Math.abs(cycY - cycTarget) > 0.005) cycY += (cycTarget - cycY) * (1 - Math.exp(-dt * 3.2)); else cycY = cycTarget;
