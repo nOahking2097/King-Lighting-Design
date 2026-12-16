@@ -819,7 +819,7 @@ Walk-out</textarea>
             </div>
             <div class="ap-group" id="cl-body" hidden>
               <div class="ap-sec"><span class="ap-note" id="cl-who"></span><button type="button" class="cbtn" id="cl-refresh">Refresh</button><button type="button" class="cbtn" id="cl-signout">Disconnect</button></div>
-              <div class="ap-sec"><b class="patch-h">Email alerts</b><span class="ap-note">On. When a client sends paperwork or makes an account, an email goes to <b id="cl-alert-to">noahking110@gmail.com</b> (the booking-form address in Website, if you set one). Press Send a test alert once: the first time, FormSubmit emails you an activation link to click.</span><button type="button" class="cbtn" id="cl-test">Send a test alert</button></div>
+              <div class="ap-sec"><b class="patch-h">Email alerts</b><span class="ap-note">On. When a client sends paperwork or makes an account, an email goes to <b id="cl-alert-to">noahking110@gmail.com</b> (the booking-form address in Website, if you set one). Press Send a test alert once: the first time, FormSubmit emails you an activation link to click.</span><button type="button" class="cbtn" id="cl-test">Send a test alert</button><span class="ap-note" id="cl-test-msg" role="status"></span></div>
               <div class="pf-list" id="cl-list"></div>
               <div class="ap-group cl-open" id="cl-open" hidden>
                 <b class="patch-h" id="cl-name"></b>
@@ -4936,10 +4936,18 @@ function kldTrack(name) {
   alertNote(); $('fm-to').addEventListener('change', alertNote);
   $('cl-test').addEventListener('click', async () => {
     $('cl-test').disabled = true;
+    const say = (t, bad) => { $('cl-test-msg').textContent = t; $('cl-test-msg').classList.toggle('cl-msg', true); $('cl-test-msg').classList.toggle('bad', !!bad); };
+    say('Sending…');
     try {
-      await window.KLD_NOTIFY('Test alert from your client portal', { Message: 'Email alerts for new client paperwork and new client accounts are working.' });
-      fb('Test alert sent to ' + alertTo() + '. The very first time, FormSubmit sends an activation email instead: open it and click Activate, then alerts arrive');
-    } catch (e) { fb('The test alert did not send. Check your internet and try again', true); }
+      const d = await window.KLD_NOTIFY('Test alert from your client portal', { Message: 'Email alerts for new client paperwork and new client accounts are working.' });
+      const m = String((d && d.message) || '');
+      if (/activat/i.test(m)) say('FormSubmit says: "' + m + '" Look in ' + alertTo() + ' (also Spam and Promotions) for an email from FormSubmit and click "Activate Form". Then press Send a test alert again.');
+      else say('Sent to ' + alertTo() + '. FormSubmit says: "' + (m || 'OK') + '". It can take a few minutes; check Spam and Promotions too.');
+    } catch (e) {
+      const m = String(e.message || '');
+      if (/activat/i.test(m)) say('FormSubmit says: "' + m + '" Look in ' + alertTo() + ' (also Spam and Promotions) for an email from FormSubmit and click "Activate Form". Then press Send a test alert again.', true);
+      else say('FormSubmit did not accept it. Its reply: "' + (m || 'no reply') + '"' + (/fetch|network/i.test(m) ? ' (no connection to FormSubmit)' : ''), true);
+    }
     $('cl-test').disabled = false;
   });
 
