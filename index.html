@@ -777,7 +777,7 @@ Walk-out</textarea>
           <div class="ap-pane" data-pane="access" role="tabpanel" hidden>
             <div class="ap-sec"><b class="patch-h">Signed in as</b><span id="ac-who"></span></div>
             <div class="ap-group" id="ac-owner">
-              <div class="ap-sec"><b class="patch-h">Approved admins</b><span class="ap-note">Only you and the emails you approve here can sign in as admin. Each person signs in with their own email and password, and can do everything except approve or remove people. An approval reaches other computers once you publish: Show → Download show file, then upload it to GitHub as <code>show.json</code>. Emails are published hidden (for example <code>sa•••@gmail.com</code>), and passwords are never stored.</span></div>
+              <div class="ap-sec"><b class="patch-h">Approved admins</b><span class="ap-note">Only you and the emails you approve here can sign in as admin. Each person signs in with their own email and password, and is a full admin: they can change and save the show and approve or remove other admins. The main admin can never be removed. An approval reaches other computers once you publish: Show → Download show file, then upload it to GitHub as <code>show.json</code>. Emails are published hidden (for example <code>sa•••@gmail.com</code>), and passwords are never stored.</span></div>
               <div class="pf-list" id="ac-list"></div>
               <div class="ap-sec">
                 <b class="patch-h">Invite someone</b>
@@ -989,7 +989,7 @@ Walk-out</textarea>
             <section><h4>Set and stage</h4><ul><li>The <b>Set</b> bar adds scenery, furniture and actors; the <b>Set</b> tool drags them around.</li><li><b>Rotate 45°</b> turns a piece; <b>Fly in / out</b> flies scenery.</li><li><b>Curtain</b>, <b>Cyc in / out</b> and <b>Masking off</b> change the stage.</li><li>The <b>Venue</b> menu switches between the mega church, the theater and the TV studio.</li><li>Each cue remembers the set, flown pieces, cyc and curtain.</li></ul></section>
             <section><h4>Screens (mega church and TV studio)</h4><ul><li>The <b>Screens</b> panel edits the slides on the side screens: titles, lyrics, backgrounds and a countdown.</li><li><b>IMAG camera</b> shows a close-up of the worship leader; <b>Black</b> clears the screens.</li><li>Cues remember what is on the screens.</li></ul></section>
             <section><h4>Cue list</h4><ul><li>In the church the cue list runs like a Sunday service: walk-in, songs by section, prayer, message, response, walk-out.</li><li>Each cue has a label, time, auto-follow and an operator note; admins change them in <b>Edit cue</b>.</li><li><b>Insert cue after this</b> adds point cues like 4.5.</li></ul></section>
-            <section><h4>Admin and saving</h4><ul><li>Sign in as admin to change the rig, cues and set; visitors can watch and run cues.</li><li><kbd>Ctrl+Z</kbd> undoes, <kbd>Ctrl+Shift+Z</kbd> or <kbd>Ctrl+Y</kbd> redoes.</li><li>Your show saves in this browser; <b>Reset show</b> brings back the demo.</li><li>Publish to the website: Download show file, then upload it to GitHub as <code>show.json</code>.</li><li>Other admins: the owner approves their email in <b>Access</b> and publishes; they sign in with their own email and password.</li></ul></section>
+            <section><h4>Admin and saving</h4><ul><li>Sign in as admin to change the rig, cues and set; visitors can watch and run cues.</li><li><kbd>Ctrl+Z</kbd> undoes, <kbd>Ctrl+Shift+Z</kbd> or <kbd>Ctrl+Y</kbd> redoes.</li><li>Your show saves in this browser; <b>Reset show</b> brings back the demo.</li><li>Publish to the website: Download show file, then upload it to GitHub as <code>show.json</code>.</li><li>Other admins: any admin approves their email in <b>Access</b> and publishes; they sign in with their own email and password.</li></ul></section>
             <section><h4>Console 2.0 tools (admin)</h4><ul><li><b>Service plan</b>: paste a Planning Center order of service to build cues and slides.</li><li><b>Music</b>: run cues from points on the waveform of a song.</li><li><b>Controllers</b>: a USB MIDI fader board, or your phone as a remote.</li><li><b>Training</b>: step-by-step lessons for volunteers.</li><li><b>Room</b>: seat rows, seating width, stage width and bar heights.</li><li><b>Paperwork</b>: light plot, fixture list and cue sheet.</li><li><b>Website</b>: banner, page text, booking-form email, estimate tool, portfolio and testimonials.</li></ul></section>
           </div>
         </details>
@@ -3583,9 +3583,9 @@ function kldTrack(name) {
     if (locked && editingText) setEditText(false);
     $('save-state').textContent = locked ? 'Sign in as admin to change and save the show' : 'Your cues, rig and set save in this browser';
     applySettings(); updUndo();
-    $('auth-h').textContent = locked ? 'Viewing only' : isOwner ? 'Admin' : 'Admin (team)';
-    const acTab = document.querySelector('.ap-tabs [data-tab="access"]'); if (acTab) acTab.textContent = isOwner ? 'Access' : 'This computer';
-    if ($('ac-owner')) $('ac-owner').hidden = !isOwner;
+    $('auth-h').textContent = locked ? 'Viewing only' : 'Admin';
+    const acTab = document.querySelector('.ap-tabs [data-tab="access"]'); if (acTab) acTab.textContent = 'Access';
+    if ($('ac-owner')) $('ac-owner').hidden = locked;
     if (locked && (toolMode === 'aim' || toolMode === 'set')) setTool('move');
   }
   $('auth').addEventListener('submit', async e => {
@@ -4599,19 +4599,18 @@ function kldTrack(name) {
   const maskEmail = e => { const [u, d] = e.split('@'); return u.slice(0, Math.min(2, Math.max(1, u.length - 1))) + '•••@' + d; };
   const localDay = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
-  // ---- Approved admins (owner only) ----
+  // ---- Approved admins: every admin can approve and remove others (the main admin can never be removed) ----
   function acRender() {
     if (!isAdmin) return;
-    $('ac-who').textContent = isOwner ? 'Owner: you approve who else can sign in' : 'Approved team member';
+    $('ac-who').textContent = isOwner ? 'Main admin: you and the admins you approve can approve others' : 'Admin: you can approve and remove other admins';
     $('ac-idle').value = String(lsGet('kld-idle', 0));
-    if (!isOwner) return;
     $('ac-link').value = location.origin + location.pathname + '#console-join';
     const list = SETTINGS.team || [], emails = lsGet('kld-team-emails', {});
     const box = $('ac-list');
-    box.innerHTML = '<div class="ac-row"><b>You</b><span>' + esc(maskEmail(OWNER_EMAIL)) + '</span><span class="ac-pill owner">Owner</span></div>' +
+    box.innerHTML = '<div class="ac-row"><b>' + (isOwner ? 'You' : 'Kings Lighting Design') + '</b><span>' + esc(maskEmail(OWNER_EMAIL)) + '</span><span class="ac-pill owner">Main admin</span></div>' +
       list.map((t, i) => '<div class="ac-row"><b>' + esc(t.n || 'No name') + '</b><span>' + esc(emails[t.k] || t.m || '') + '</span>' + (t.d ? '<span>approved ' + esc(t.d) + '</span>' : '') +
-        '<span class="ac-pill">Team</span><button type="button" data-i="' + i + '">Remove</button></div>').join('') +
-      (list.length ? '' : '<span class="ap-note">No one else is approved yet, so only you can sign in.</span>');
+        '<span class="ac-pill">Admin</span><button type="button" data-i="' + i + '">Remove</button></div>').join('') +
+      (list.length ? '' : '<span class="ap-note">No one else is approved yet, so only the main admin can sign in.</span>');
     box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i, t = list[i]; if (!t) return;
       setSetting('team', list.filter((_, j) => j !== i), (t.n || 'They') + ' can no longer sign in once you publish the show file. Ctrl+Z undoes it');
@@ -4619,10 +4618,10 @@ function kldTrack(name) {
     }));
   }
   function addTeam(name, email, key) {
-    if (!isOwner) return false;
+    if (!isAdmin) return false;
     email = email.trim().toLowerCase();
     if (!EMAIL_RE.test(email)) { fb('That email does not look right', true); return false; }
-    if (email === OWNER_EMAIL) { fb('That is your own email; you are already the owner', true); return false; }
+    if (email === OWNER_EMAIL) { fb('That is the main admin email; it can always sign in', true); return false; }
     const emails = lsGet('kld-team-emails', {});
     const list = (SETTINGS.team || []).filter(t => t.k !== key && emails[t.k] !== email);
     list.push({ n: (name || '').trim().slice(0, 60) || email.split('@')[0], m: maskEmail(email), k: key, d: localDay() });
