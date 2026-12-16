@@ -207,6 +207,53 @@ a { color: inherit; }
 .train-banner { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 6; background: rgba(9, 11, 16, .92); border: 1px solid var(--sel); border-radius: 4px; padding: 8px 12px; font: 13px/1.45 var(--f-body); color: var(--stage-fg); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; pointer-events: auto; }
 .train-banner b { color: var(--sel); font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
 .train-banner button { margin-left: auto; font: 11px var(--f-mono); color: var(--stage-fg); background: transparent; border: 1px solid var(--c-edge); border-radius: 3px; padding: 3px 8px; cursor: pointer; }
+/* Client portal */
+html:not(.view-clients) #clients { display: none !important; }
+.view-clients .stage, .view-clients section.band:not(#clients) { display: none !important; }
+.view-clients .nav a.nav-clients { color: var(--stage-fg); }
+.clients-page { min-height: 70vh; }
+.cp-msg { min-height: 1.6em; margin-bottom: 12px; color: var(--muted); font-size: 15px; }
+.cp-msg.bad { color: #B23A1E; }
+.cp-card { background: #FBF8F1; color: #1F1B16; border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(60, 45, 25, .1); padding: 24px 26px; display: grid; gap: 14px; align-content: start; }
+#cp-signin, #cp-pending, #cp-admin { max-width: 560px; }
+.cp-card h3 { font-size: 22px; font-weight: 600; }
+.cp-card h4 { font: 500 12px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: #6B6052; margin: 6px 0 0; }
+.cp-card p { color: #4B443A; }
+.cp-card form { background: none; border: 0; box-shadow: none; padding: 0; }
+.cp-tabs { display: flex; gap: 18px; border-bottom: 1px solid #DCD2BF; }
+.cp-tabs button { font: 500 15px var(--f-body); background: none; border: 0; border-bottom: 2px solid transparent; padding: 4px 0 8px; color: #6B6052; cursor: pointer; margin-bottom: -1px; }
+.cp-tabs button[aria-pressed="true"] { color: #1F1B16; border-bottom-color: var(--accent); }
+.cp-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.cp-row.full { grid-column: 1 / -1; }
+.cp-link { font: 500 14px var(--f-body); background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cp-home { display: grid; gap: 18px; }
+.cp-top { justify-content: space-between; color: var(--muted); }
+.cp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.cp-files { list-style: none; margin: 0; padding: 0; display: grid; }
+.cp-files li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid #DCD2BF; align-items: center; }
+.cp-files li:last-child { border-bottom: 0; }
+.cp-fn { font-weight: 500; overflow-wrap: anywhere; }
+.cp-meta { grid-column: 1; font: 12.5px var(--f-mono); color: #6B6052; }
+.cp-act { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
+.cp-act button { font: 500 13px var(--f-body); background: #fff; color: #1F1B16; border: 1px solid #BDB19C; border-radius: 2px; padding: 5px 10px; cursor: pointer; }
+.cp-act button:hover { border-color: #1F1B16; }
+.cp-empty { color: #6B6052; font-size: 14.5px; display: block !important; }
+.cp-new { font: 700 13px var(--f-hand); color: var(--accent); font-style: normal; }
+.cp-drop { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 26px 16px; border: 2px dashed #BDB19C; cursor: pointer; color: #4B443A; }
+.cp-drop b { color: #1F1B16; text-decoration: underline; text-underline-offset: 3px; }
+.cp-drop small { color: #6B6052; font-size: 13px; }
+.cp-drop.over, .cp-drop:focus-within { border-color: var(--accent); background: #fff; }
+.cp-files.dark li { border-bottom-color: var(--c-edge); }
+.cp-files.dark .cp-fn { color: var(--stage-fg); font: 13px var(--f-body); }
+.cp-files.dark .cp-meta, .cp-files.dark .cp-empty { color: var(--stage-muted); font-size: 12px; }
+.cp-files.dark .cp-act button { font: 11px var(--f-mono); color: var(--stage-fg); background: transparent; border-color: var(--c-edge); border-radius: 3px; padding: 2px 8px; }
+.cl-btns { margin-left: auto; display: flex; gap: 6px; }
+.cl-btns button { margin-left: 0 !important; }
+.cl-msg.bad { color: var(--err) !important; }
+.cl-open { border-left: 2px solid var(--sel); padding-left: 10px; }
+.cl-up { cursor: pointer; }
+.admin-panel input.cl-pass { font: 13px var(--f-mono); color: var(--stage-fg); background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 6px 8px; color-scheme: dark; }
+@media (max-width: 720px) { .cp-cols { grid-template-columns: 1fr; } }
 /* Visitor-facing: estimate and testimonials */
 .quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; }
 .quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--surface); padding: 24px; border-radius: 6px; }
@@ -525,7 +572,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <script>/* Embed mode (?embed=1): only the 3D stage and console, for showing inside another website. */
 if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) document.documentElement.classList.add('embed');
 /* The console lives on its own tab (#console) so the home page stays clean. */
-if (/^#console/.test(location.hash) || document.documentElement.classList.contains('embed')) document.documentElement.classList.add('view-console');</script>
+if (/^#console/.test(location.hash) || document.documentElement.classList.contains('embed')) document.documentElement.classList.add('view-console');
+/* Client login lives on its own tab too (#clients). */
+if (location.hash === '#clients') document.documentElement.classList.add('view-clients');</script>
 <div class="site-banner" id="site-banner" role="status" hidden></div>
 <header class="top">
   <div class="wrap">
@@ -540,6 +589,7 @@ if (/^#console/.test(location.hash) || document.documentElement.classList.contai
       <a href="#deliverables">Paperwork</a>
       <a href="#quote" hidden>Estimate</a>
       <a href="#brief">Book us</a>
+      <a href="#clients" class="nav-clients">Client login</a>
     </nav>
   </div>
 </header>
@@ -567,7 +617,7 @@ if (/^#console/.test(location.hash) || document.documentElement.classList.contai
             <button type="submit" class="cbtn" id="a-in">Admin sign in</button>
           </span>
           <button type="button" class="cbtn" id="a-out" hidden>Lock console</button>
-          <a class="cbtn" id="a-visitors" href="https://kingslighting.goatcounter.com" target="_blank" rel="noopener" hidden style="text-decoration:none">Visitors</a>
+          <button type="button" class="cbtn" id="a-visitors" hidden>Clients</button>
           <span class="msg" id="a-msg" role="status">Visitors can watch and run cues. Sign in to edit the rig, cues and set.</span>
         </form>
         <form class="req-box" id="req-box" hidden novalidate>
@@ -589,6 +639,7 @@ if (/^#console/.test(location.hash) || document.documentElement.classList.contai
           <div class="ap-tabs" role="tablist" aria-label="Admin tools">
             <button type="button" role="tab" data-tab="show">Show</button>
             <button type="button" role="tab" data-tab="biz">Bookings</button>
+            <button type="button" role="tab" data-tab="clients">Clients</button>
             <button type="button" role="tab" data-tab="plan">Service plan</button>
             <button type="button" role="tab" data-tab="music">Music</button>
             <button type="button" role="tab" data-tab="hw">Controllers</button>
@@ -752,6 +803,31 @@ Walk-out</textarea>
               <label><input type="checkbox" id="ap-auto"> auto-play the show, one cue every</label><input type="number" id="ap-sec" min="4" max="120" step="1"><span>s</span>
               <label for="ap-start">Start visitors at cue</label><select id="ap-start"></select>
               <label><input type="checkbox" id="ap-tags"> see light numbers on the stage</label>
+            </div>
+          </div>
+
+          <div class="ap-pane" data-pane="clients" role="tabpanel" hidden>
+            <div class="ap-sec"><b class="patch-h">Client portal</b><span class="ap-note">Clients sign in at <b>Client login</b> on the website with their own email and password. They see the documents you send them, and the paperwork they send you shows up here. Files can be up to 10 MB each.</span></div>
+            <span class="ap-note cl-msg" id="cl-msg" role="status"></span>
+            <div class="ap-sec" id="cl-auth" hidden>
+              <b class="patch-h">Connect</b>
+              <span class="ap-note">Sign in to the client portal. The first time, use the same email and password as your console sign-in and it is set up for you.</span>
+              <label class="sr-only" for="cl-email">Email</label><input type="email" id="cl-email" placeholder="Email" autocomplete="username">
+              <label class="sr-only" for="cl-pass">Client-portal password</label><input type="password" id="cl-pass" placeholder="Password" autocomplete="current-password" class="cl-pass">
+              <button type="button" class="cbtn go" id="cl-connect">Connect</button>
+              <button type="button" class="cbtn" id="cl-forgot">Forgot password</button>
+            </div>
+            <div class="ap-group" id="cl-body" hidden>
+              <div class="ap-sec"><span class="ap-note" id="cl-who"></span><button type="button" class="cbtn" id="cl-refresh">Refresh</button><button type="button" class="cbtn" id="cl-signout">Disconnect</button></div>
+              <div class="pf-list" id="cl-list"></div>
+              <div class="ap-group cl-open" id="cl-open" hidden>
+                <b class="patch-h" id="cl-name"></b>
+                <div class="ap-sec"><label class="cbtn cl-up">Send documents<input type="file" id="cl-file" multiple hidden></label><span class="ap-note">They can download anything you send here.</span></div>
+                <span class="ap-note">Sent to them</span><ul class="cp-files dark" id="cl-out"></ul>
+                <span class="ap-note">Paperwork from them</span><ul class="cp-files dark" id="cl-in"></ul>
+              </div>
+              <div class="ap-sec"><b class="patch-h">Invite a client</b><span class="ap-note">Send them this link. They make their own account, then it shows up above for you to approve.</span>
+                <input type="text" id="cl-link" readonly aria-label="Client login link"><button type="button" class="cbtn" id="cl-link-copy">Copy link</button></div>
             </div>
           </div>
 
@@ -1158,6 +1234,50 @@ Walk-out</textarea>
       </form>
     </div>
   </section>
+
+  <section class="band clients-page" id="clients" aria-labelledby="cp-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="cp-h">Client login</h2>
+        <p>For people we are working with. Sign in to get the documents we send you, like light plots, cue sheets and quotes, and to send us your paperwork.</p>
+      </div>
+      <p class="cp-msg" id="cp-msg" role="status" aria-live="polite"></p>
+      <div class="cp-card" id="cp-signin">
+        <div class="cp-tabs" role="group" aria-label="Sign in or create an account"><button type="button" id="cp-tab-in" aria-pressed="true">Sign in</button><button type="button" id="cp-tab-new" aria-pressed="false">Create an account</button></div>
+        <form id="cp-form" data-mode="signin" novalidate>
+          <div class="field full" id="cp-name-f" hidden><label for="cp-name">Your name</label><input type="text" id="cp-name" autocomplete="name"></div>
+          <div class="field full"><label for="cp-email">Email</label><input type="email" id="cp-email" autocomplete="username"></div>
+          <div class="field"><label for="cp-pass">Password</label><input type="password" id="cp-pass" autocomplete="current-password"></div>
+          <div class="field" id="cp-pass2-f" hidden><label for="cp-pass2">Password again</label><input type="password" id="cp-pass2" autocomplete="new-password"></div>
+          <div class="cp-row full"><button type="submit" class="btn" id="cp-go">Sign in</button><button type="button" class="cp-link" id="cp-forgot">Forgot password</button></div>
+        </form>
+      </div>
+      <div class="cp-card" id="cp-pending" hidden>
+        <h3>Thanks, <span class="cp-hi"></span>.</h3>
+        <p>Your account is made. Kings Lighting Design will approve it, usually within a day, and then your documents show up here.</p>
+        <div class="cp-row"><button type="button" class="btn" id="cp-check">Check again</button><button type="button" class="cp-link cp-out-btn">Sign out</button></div>
+      </div>
+      <div class="cp-card" id="cp-admin" hidden>
+        <p>You are signed in as an admin. Manage clients in the console: sign in there and open the <b>Clients</b> tab.</p>
+        <div class="cp-row"><a class="btn" href="#console">Open the console</a><button type="button" class="cp-link cp-out-btn">Sign out</button></div>
+      </div>
+      <div class="cp-home" id="cp-home" hidden>
+        <div class="cp-row cp-top"><span>Signed in as <b class="cp-hi"></b></span><button type="button" class="cp-link cp-out-btn">Sign out</button></div>
+        <div class="cp-cols">
+          <div class="cp-card">
+            <h3>From Kings Lighting Design</h3>
+            <ul class="cp-files" id="cp-out"></ul>
+          </div>
+          <div class="cp-card">
+            <h3>Send us paperwork</h3>
+            <label class="cp-drop" id="cp-drop"><input type="file" id="cp-file" multiple class="sr-only"><b>Choose files</b> or drop them here<small>PDFs, photos, drawings, contracts. Up to 10 MB each.</small></label>
+            <h4>You sent</h4>
+            <ul class="cp-files" id="cp-in"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <aside class="pip" id="pip" hidden aria-label="Floating 3D stage">
@@ -1187,6 +1307,7 @@ function kldTrack(name) {
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="fx.js"></script>
+<script src="portal.js"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -3597,7 +3718,7 @@ function kldTrack(name) {
     const h = await digest($('a-email').value, $('a-pass').value);
     const role = await window.KLD_FX.checkKey(h);
     if (role) {
-      isAdmin = true; isOwner = role === 'owner'; $('a-pass').value = ''; window.KLD_FX.clearFail();
+      isAdmin = true; isOwner = role === 'owner'; if (window.KLD_PORTAL) window.KLD_PORTAL.adminSignedIn($('a-email').value, $('a-pass').value); $('a-pass').value = ''; window.KLD_FX.clearFail();
       try { localStorage.setItem(ADMIN_KEY, h); } catch (err) {}
       msg.textContent = 'Signed in on this device. Press Lock console when you are done.'; msg.classList.remove('err');
       $('req-box').hidden = true;
@@ -3608,7 +3729,7 @@ function kldTrack(name) {
     }
   });
   function signOut(text) {
-    isAdmin = false; isOwner = false;
+    isAdmin = false; isOwner = false; if (window.KLD_PORTAL) window.KLD_PORTAL.adminSignedOut();
     try { localStorage.removeItem(ADMIN_KEY); } catch (err) {}
     $('a-msg').textContent = text; $('a-msg').classList.remove('err');
     applyLock();
@@ -4613,6 +4734,7 @@ function kldTrack(name) {
       (list.length ? '' : '<span class="ap-note">No one else is approved yet, so only the main admin can sign in.</span>');
     box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i, t = list[i]; if (!t) return;
+      if (window.KLD_PORTAL && emails[t.k]) window.KLD_PORTAL.setAdmin(emails[t.k], false);
       setSetting('team', list.filter((_, j) => j !== i), (t.n || 'They') + ' can no longer sign in once you publish the show file. Ctrl+Z undoes it');
       acRender();
     }));
@@ -4626,6 +4748,7 @@ function kldTrack(name) {
     const list = (SETTINGS.team || []).filter(t => t.k !== key && emails[t.k] !== email);
     list.push({ n: (name || '').trim().slice(0, 60) || email.split('@')[0], m: maskEmail(email), k: key, d: localDay() });
     emails[key] = email; lsSet('kld-team-emails', emails);
+    if (window.KLD_PORTAL) window.KLD_PORTAL.setAdmin(email, true);
     setSetting('team', list, email + ' is approved. Publish the show file (Show → Download show file) so they can sign in');
     acRender(); return true;
   }
@@ -4799,6 +4922,13 @@ function kldTrack(name) {
   $('ck-default').addEventListener('click', () => { if (!confirm('Replace your checklist with the starting list?')) return; lsSet('kld-check', null); try { localStorage.removeItem('kld-check'); } catch (e) {} ckRender(); });
   paneHooks.biz = () => { bkRender(); ckRender(); };
   paneHooks.access = acRender;
+  // ---- Clients: the client portal (portal.js) ----
+  paneHooks.clients = () => { if (window.KLD_PORTAL) window.KLD_PORTAL.openAdmin(); };
+  // The Clients button (it used to open GoatCounter) opens the Clients tab.
+  $('a-visitors').addEventListener('click', () => { if (!isAdmin) return; openTab('clients'); $('admin-panel').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
+  if (location.hash === '#console-clients') setTimeout(() => { if (isAdmin) { openTab('clients'); $('admin-panel').scrollIntoView({ block: 'start' }); } }, 400);
+  // The portal emails the studio about new client accounts and paperwork, when booking-form email is switched on.
+  window.KLD_NOTIFY = (subject, fields) => { if (emailOn()) sendForm(subject, fields).catch(() => {}); };
 
   V2 = {
     site: siteRender,
@@ -5000,6 +5130,9 @@ function kldTrack(name) {
   // ---- Home / Console tabs ----
   function isConsoleView() { return document.documentElement.classList.contains('view-console'); }
   function setView() {
+    const cl = location.hash === '#clients' && !document.documentElement.classList.contains('embed');
+    document.documentElement.classList.toggle('view-clients', cl);
+    if (cl) { window.scrollTo(0, 0); if (window.KLD_PORTAL) window.KLD_PORTAL.openClientPage(); }
     const want = /^#console/.test(location.hash) || document.documentElement.classList.contains('embed');
     const was = isConsoleView();
     document.documentElement.classList.toggle('view-console', want);
@@ -5008,7 +5141,7 @@ function kldTrack(name) {
       if (want) { window.scrollTo(0, 0); kldTrack('open-console'); if (scene3d) { scene3d.moveTo(vp); dirty = true; } }
       else if (!location.hash || location.hash === '#home' || location.hash === '#top') window.scrollTo(0, 0);
     }
-    if (!want && location.hash && !/^#(home|top)$/.test(location.hash)) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+    if (!want && !cl && location.hash && !/^#(home|top)$/.test(location.hash)) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
   }
   window.addEventListener('hashchange', setView);
   setView();

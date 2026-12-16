@@ -1,0 +1,57 @@
+rules_version = '2';
+// Kings Lighting Design · client portal security rules.
+// Paste this whole file into Firebase console → Firestore Database → Rules, then press Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    // The main admin, plus anyone the admins have added to /admins. Admin emails must be verified.
+    function isAdmin() {
+      return signedIn() && request.auth.token.email_verified == true &&
+        (myEmail() == 'noahking110@gmail.com' || exists(/databases/$(database)/documents/admins/$(myEmail())));
+    }
+
+    match /admins/{email} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /clients/{uid} {
+      function me() { return signedIn() && request.auth.uid == uid; }
+      function approvedMe() { return me() && get(/databases/$(database)/documents/clients/$(uid)).data.approved == true; }
+
+      allow read: if isAdmin() || me();
+      // A new client makes their own record, unapproved, with their own sign-in email.
+      allow create: if me() && request.resource.data.approved == false
+        && request.resource.data.email == myEmail()
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      // Clients may change their name and the "new files" count, never their approval or email.
+      allow update: if isAdmin() || (me()
+        && request.resource.data.approved == resource.data.approved
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80);
+      allow delete: if isAdmin();
+
+      match /files/{fid} {
+        allow read: if isAdmin() || approvedMe();
+        // Clients can only send paperwork in (dir "in"), up to 10 MB.
+        allow create: if isAdmin() || (approvedMe()
+          && request.resource.data.dir == 'in' && request.resource.data.by == request.auth.uid
+          && request.resource.data.size is int && request.resource.data.size <= 10485760
+          && request.resource.data.chunks is int && request.resource.data.chunks <= 12
+          && request.resource.data.seen == false);
+        allow update: if isAdmin() || (approvedMe() && resource.data.by == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']));
+        allow delete: if isAdmin() || (approvedMe() && resource.data.by == request.auth.uid);
+
+        match /chunks/{n} {
+          function fileDoc() { return get(/databases/$(database)/documents/clients/$(uid)/files/$(fid)).data; }
+          allow read: if isAdmin() || approvedMe();
+          allow create: if (isAdmin() || (approvedMe() && fileDoc().by == request.auth.uid))
+            && request.resource.data.d is bytes && request.resource.data.d.size() <= 921600;
+          allow delete: if isAdmin() || (approvedMe() && fileDoc().by == request.auth.uid);
+        }
+      }
+    }
+  }
+}
