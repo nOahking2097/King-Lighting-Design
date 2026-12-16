@@ -32,43 +32,48 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap">
 <style>
 /* Layout: a dark "stage" up top (a live 3D previs of a proscenium stage), then the studio's work set out like a show's lighting paperwork: specs in mono, prose in sans. */
 :root {
-  --bg: #EDEFF2;
-  --fg: #14171C;
-  --muted: #586070;
-  --line: #CDD2DA;
-  --surface: #E2E5EA;
-  --accent: #B8681A;
+  --bg: #F2ECE0;
+  --fg: #1F1B16;
+  --muted: #655C50;
+  --line: #CFC4B1;
+  --surface: #E8DFCF;
+  --accent: #B23A1E;
   --accent-ink: #FFFFFF;
+  --tape: rgba(226, 214, 180, .82);
+  --pencil: #B23A1E;
   --stage: #0A0C10;
   --stage-fg: #E9EBEF;
   --stage-muted: #8A91A0;
   --stage-line: #242833;
   --beam: #FFC98A;
   --gel: #2C5CFF;
-  --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-hand: "Kalam", "Comic Sans MS", cursive;
   --gutter: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0F1116; --fg: #E6E8EC; --muted: #8E95A3; --line: #262A33; --surface: #171A21;
-    --accent: #F0A24A; --accent-ink: #14171C; color-scheme: dark;
+    --bg: #17140F; --fg: #EDE5D6; --muted: #A89C88; --line: #3A3329; --surface: #211C15;
+    --accent: #E8744F; --accent-ink: #17140F; --tape: rgba(200, 186, 150, .55); --pencil: #F08A62; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0F1116; --fg: #E6E8EC; --muted: #8E95A3; --line: #262A33; --surface: #171A21;
-  --accent: #F0A24A; --accent-ink: #14171C; color-scheme: dark;
+  --bg: #17140F; --fg: #EDE5D6; --muted: #A89C88; --line: #3A3329; --surface: #211C15;
+  --accent: #E8744F; --accent-ink: #17140F; --tape: rgba(200, 186, 150, .55); --pencil: #F08A62; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16.5px; line-height: 1.65; }
+/* A faint paper grain */
+body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; font-optical-sizing: auto; }
 p { margin: 0; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -78,7 +83,7 @@ a { color: inherit; }
 /* ---------- Header ---------- */
 .top { background: var(--stage); color: var(--stage-fg); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; text-decoration: none; }
 .brand-mark { width: 22px; height: 22px; position: relative; }
 .brand-mark::before { content: ""; position: absolute; left: 50%; top: 0; width: 6px; height: 4px; transform: translateX(-50%); background: var(--stage-fg); border-radius: 1px; }
 .brand-mark::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; bottom: 0; background: linear-gradient(var(--beam), transparent); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); opacity: .9; }
@@ -89,10 +94,12 @@ a { color: inherit; }
 /* ---------- Hero / stage ---------- */
 .stage { background: var(--stage); color: var(--stage-fg); padding-bottom: 56px; }
 .hero-copy { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: end; padding-block: 40px 28px; }
-.hero-copy h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 0.98; font-weight: 800; }
-.hero-copy h1 em { font-style: normal; color: var(--beam); transition: color .4s; }
+.hero-copy h1 { font-size: clamp(2.3rem, 5.4vw, 4.2rem); line-height: 1.02; font-weight: 600; letter-spacing: -0.015em; }
+.hero-copy h1 em { font-style: italic; font-weight: 400; color: inherit; }
 .hero-copy p { color: var(--stage-muted); max-width: 46ch; font-size: 17px; }
 /* ---------- Previs console ---------- */
+/* The console is a tool, so it keeps its own technical type. */
+.console, .pip, .console-head { --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; --f-body: "Instrument Sans", system-ui, sans-serif; --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace; font-family: var(--f-body); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .console { --c-panel: #0D1016; --c-tile: #161A22; --c-edge: #262B36; --sel: #F0A24A; --go: #1E7A49; --go-edge: #2EA061; --err: #FF8A7A;
   border: 1px solid var(--stage-line); border-radius: 6px; overflow: hidden; background: var(--c-panel); font-size: 13px; }
@@ -256,13 +263,21 @@ html:not(.view-console) #console, html:not(.view-console) .pip { display: none !
 .view-console .nav a.nav-console { background: var(--beam, #F0A24A); color: #14171C; border-color: transparent; }
 .view-console .nav a.nav-home { color: var(--stage-muted); }
 html:not(.view-console) .nav a.nav-home { color: var(--stage-fg); }
-.console-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center; text-decoration: none; color: inherit; background: #0E1117; border: 1px solid var(--stage-line); border-radius: 8px; overflow: hidden; margin-top: 8px; transition: border-color .2s; }
-.console-card:hover { border-color: var(--beam, #F0A24A); }
-.console-card img { width: 100%; height: 100%; aspect-ratio: 1200 / 630; object-fit: cover; display: block; }
-.console-card .cc-text { display: grid; gap: 12px; padding: 24px 28px 24px 0; justify-items: start; }
-.console-card b { font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.15; font-weight: 800; color: var(--stage-fg); }
-.console-card .cc-text > span:not(.btn) { color: var(--stage-muted); font-size: 16px; max-width: 40ch; }
-@media (max-width: 720px) { .console-card { grid-template-columns: 1fr; gap: 0; } .console-card .cc-text { padding: 18px 18px 22px; } }
+.console-card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 44px; align-items: center; text-decoration: none; color: inherit; margin-top: 18px; }
+.console-card .cc-photo { position: relative; display: block; background: #f4efe4; padding: 10px 10px 34px; transform: rotate(-1.2deg); box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.45); transition: transform .3s; }
+.console-card:hover .cc-photo { transform: rotate(-0.4deg) translateY(-2px); }
+.console-card .cc-photo::before, .console-card .cc-photo::after { content: ""; position: absolute; width: 92px; height: 26px; background: var(--tape); top: -12px; z-index: 1; }
+.console-card .cc-photo::before { left: 18px; transform: rotate(-6deg); }
+.console-card .cc-photo::after { right: 22px; transform: rotate(5deg); }
+.console-card .cc-cap { position: absolute; left: 14px; bottom: 6px; font: 400 17px var(--f-hand); color: #3a3128; }
+.console-card img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; display: block; }
+.console-card .cc-text { display: grid; gap: 12px; justify-items: start; }
+.console-card b { font: 600 clamp(1.4rem, 2.4vw, 1.9rem)/1.15 var(--f-display); color: var(--stage-fg); }
+.console-card .cc-text > span:not(.cc-go) { color: var(--stage-muted); font-size: 16px; max-width: 40ch; }
+.console-card .cc-go { font: 500 15px var(--f-body); color: var(--beam); border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+.console-card:hover .cc-go { color: #fff; }
+.console-card .cc-note { font: 400 19px/1.25 var(--f-hand); color: var(--beam); transform: rotate(-2deg); margin-top: 6px; }
+@media (max-width: 720px) { .console-card { grid-template-columns: 1fr; gap: 26px; } .console-card .cc-photo { transform: rotate(-0.8deg); } }
 .embed .top, .embed .hero-copy, .embed section.band, .embed footer, .embed .c-help, .embed .pip, .embed .auth, .embed .admin-panel, .embed .site-banner { display: none !important; }
 .embed .viewport { min-height: clamp(420px, 78vh, 900px); }
 .embed body, .embed .stage { background: #0A0C10; }
@@ -399,90 +414,104 @@ html:not(.view-console) .nav a.nav-home { color: var(--stage-fg); }
   .c-sec { border-right: 0; border-bottom: 1px solid var(--stage-line); }
 }
 
-/* ---------- Sections ---------- */
-section.band { padding-block: 88px; border-bottom: 1px solid var(--line); }
-.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; margin-bottom: 48px; align-items: end; }
-.sec-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.05; font-weight: 800; }
-.sec-head p { color: var(--muted); max-width: 58ch; }
+/* ---------- Sections: laid out like a designer's paperwork ---------- */
+section.band { padding-block: 96px 88px; }
+section.band + section.band { border-top: 1px dashed var(--line); }
+.sec-head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 720px; }
+.sec-head h2 { font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.05; font-weight: 600; }
+.sec-head p { color: var(--muted); max-width: 60ch; font-size: 17px; }
+.note { font: 400 20px/1.25 var(--f-hand); color: var(--pencil); display: inline-block; transform: rotate(-2deg); }
 
-.services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.svc { padding: 28px 28px 32px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; }
-.svc:nth-child(odd) { border-right: 1px solid var(--line); }
-.svc:nth-child(even) { padding-left: 28px; }
-.svc svg { width: 56px; height: 56px; color: var(--accent); }
-.svc h3 { font-size: 21px; font-weight: 600; margin-bottom: 6px; }
-.svc p { color: var(--muted); }
-.svc .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-.svc .tags span { font: 12px var(--f-mono); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; color: var(--muted); }
+/* What we do: a ruled list, like a cue sheet */
+.services { display: grid; border-top: 2px solid var(--fg); counter-reset: svc; }
+.svc { display: grid; grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px 28px; padding: 24px 0 26px; border-bottom: 1px solid var(--line); counter-increment: svc; align-items: baseline; }
+.svc::before { content: counter(svc, upper-roman) "."; font: italic 400 26px var(--f-display); color: var(--accent); }
+.svc svg { display: none; }
+.svc > div { display: contents; }
+.svc h3 { font-size: 23px; font-weight: 600; line-height: 1.2; }
+.svc p { color: var(--muted); grid-column: 3; }
+.svc .tags { grid-column: 3; font: 13px var(--f-mono); color: var(--muted); }
+.svc .tags span + span::before { content: " · "; }
+.svc .tags::before { content: "Tools: "; }
 
-/* Productions */
-.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.proj { display: flex; flex-direction: column; gap: 14px; }
-.proj-img { aspect-ratio: 4 / 3; max-width: 100%; border-radius: 4px; overflow: hidden; background: var(--stage); position: relative; }
+/* Productions: prints taped to the wall */
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; padding-top: 14px; }
+.proj { display: flex; flex-direction: column; gap: 10px; position: relative; }
+.proj::before { content: ""; position: absolute; top: -13px; left: 50%; width: 104px; height: 28px; margin-left: -52px; background: var(--tape); transform: rotate(-3deg); z-index: 2; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+.proj:nth-child(even)::before { transform: rotate(4deg); margin-left: -40px; }
+.proj-img { aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; background: var(--stage); position: relative; outline: 10px solid #FBF8F1; box-shadow: 0 0 0 11px rgba(60, 45, 25, .08), 0 14px 26px rgba(60, 45, 25, .22); margin: 10px 10px 18px; transform: rotate(-1deg); }
+.proj:nth-child(even) .proj-img { transform: rotate(1.1deg); }
+.proj:nth-child(3n) .proj-img { transform: rotate(-0.5deg); }
 .proj-img canvas { width: 100%; height: 100%; display: block; }
-.proj-img .tag { position: absolute; top: 10px; left: 10px; font: 11px var(--f-mono); color: #E9EBEF; background: rgba(10, 12, 16, .7); padding: 3px 7px; border-radius: 3px; letter-spacing: .06em; }
-.proj h3 { font-size: 20px; font-weight: 600; }
-.proj .venue { font: 12px var(--f-mono); color: var(--muted); letter-spacing: .04em; margin-top: -8px; }
-.proj p { color: var(--muted); font-size: 15px; }
+.proj-img .tag { position: absolute; bottom: 10px; right: 10px; font: 700 14px var(--f-hand); color: #1F1B16; background: #F4E9A8; padding: 1px 8px; letter-spacing: .04em; transform: rotate(-3deg); }
+.proj h3 { font-size: 24px; font-weight: 600; }
+.proj .venue { font: 13px var(--f-mono); color: var(--muted); }
+.proj p { color: var(--muted); font-size: 15.5px; }
 .spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); padding-top: 10px; gap: 8px; margin: 0; }
 .spec dt { font: 11px var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .spec dd { margin: 0; font: 500 15px var(--f-mono); font-variant-numeric: tabular-nums; }
 
-/* Process */
-.process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; }
-.process li { padding: 22px 22px 4px 0; border-top: 2px solid var(--fg); display: grid; gap: 8px; align-content: start; }
-.process li:not(:nth-child(3n+1)) { padding-left: 22px; border-left: 1px solid var(--line); }
-.process .n { font: 500 13px var(--f-mono); color: var(--accent); }
-.process h3 { font-size: 18px; font-weight: 600; }
-.process p { color: var(--muted); font-size: 14.5px; }
-.process .wk { font: 12px var(--f-mono); color: var(--muted); }
+/* Process: a production calendar */
+.process { list-style: none; margin: 0; padding: 0; display: grid; border-left: 2px solid var(--fg); margin-left: 6px; }
+.process li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 28px; padding: 4px 0 30px 28px; position: relative; }
+.process li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); }
+.process li:last-child { padding-bottom: 0; }
+.process li:last-child::before { background: var(--accent); border-color: var(--accent); }
+.process .n { display: none; }
+.process .wk { grid-row: 1 / span 2; font: 500 14px var(--f-mono); color: var(--accent); padding-top: 6px; }
+.process h3 { font-size: 22px; font-weight: 600; }
+.process p { color: var(--muted); font-size: 15.5px; max-width: 58ch; }
 
-/* Deliverables table */
-.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
-.tbl-wrap table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14.5px; }
-.tbl-wrap th, .tbl-wrap td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.tbl-wrap th { font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); background: var(--surface); }
+/* Paperwork: a hookup sheet */
+.tbl-wrap { overflow-x: auto; background: #FBF8F1; border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(60, 45, 25, .1); padding: 18px 22px 8px; }
+.tbl-wrap table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; color: #1F1B16; }
+.tbl-wrap th, .tbl-wrap td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid #DCD2BF; vertical-align: top; }
+.tbl-wrap th { font: 500 11.5px var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: #6B6052; border-bottom: 3px double #1F1B16; }
 .tbl-wrap tr:last-child td { border-bottom: 0; }
 .tbl-wrap td.mono { font-size: 13.5px; }
+.tbl-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 
-/* Brief */
-.brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; }
-.brief-copy h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.05; font-weight: 800; margin-bottom: 16px; }
-.brief-copy p { color: var(--muted); max-width: 46ch; }
-.contact { margin: 28px 0 0; display: grid; gap: 10px; }
+/* Booking */
+.brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; }
+.brief-copy h2 { font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.05; font-weight: 600; margin-bottom: 16px; }
+.brief-copy p { color: var(--muted); max-width: 46ch; font-size: 17px; }
+.contact { margin: 30px 0 0; display: grid; gap: 12px; }
 .contact div { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-.contact dt { font: 11px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); width: 72px; }
+.contact dt { font: 11px var(--f-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); width: 72px; }
 .contact dd { margin: 0; font-family: var(--f-mono); user-select: all; }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--surface); padding: 24px; border-radius: 6px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; background: #FBF8F1; color: #1F1B16; padding: 28px; border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(60, 45, 25, .1); }
 .field { display: grid; gap: 6px; }
 .field.full { grid-column: 1 / -1; }
-.field label { font-size: 13px; font-weight: 500; }
-input[type="text"], input[type="email"], form select, textarea { font: inherit; font-size: 15px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; width: 100%; }
-textarea { min-height: 96px; resize: vertical; }
-.btn { font: 600 15px var(--f-body); background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 4px; padding: 12px 18px; cursor: pointer; justify-self: start; }
-.btn:hover { filter: brightness(1.06); }
-.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.field label { font-size: 13.5px; font-weight: 500; }
+input[type="text"], input[type="email"], form select, textarea { font: inherit; font-size: 15px; color: #1F1B16; background: #fff; border: 1px solid #BDB19C; border-radius: 2px; padding: 10px 12px; width: 100%; }
+input[type="text"]:focus, input[type="email"]:focus, form select:focus, textarea:focus { border-color: #1F1B16; outline: none; box-shadow: 0 0 0 2px rgba(178, 58, 30, .25); }
+textarea { min-height: 110px; resize: vertical; }
+.btn { font: 600 15px var(--f-body); background: #1F1B16; color: #F7F1E6; border: 0; border-radius: 2px; padding: 12px 20px; cursor: pointer; justify-self: start; }
+.btn:hover { background: var(--accent); color: #fff; }
+.btn.ghost { background: transparent; color: #1F1B16; border: 1px solid #BDB19C; }
 .summary { grid-column: 1 / -1; display: grid; gap: 10px; }
-.summary pre { margin: 0; white-space: pre-wrap; font: 13px/1.6 var(--f-mono); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 14px; }
+.summary pre { margin: 0; white-space: pre-wrap; font: 13px/1.6 var(--f-mono); background: #fff; border: 1px solid #DCD2BF; padding: 14px; }
 .summary .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.summary .msg { font-size: 13px; color: var(--muted); }
+.summary .msg { font-size: 13px; color: #6B6052; }
+form .form-status { color: #6B6052; }
+.quote-form { background: #FBF8F1; border-radius: 0; }
+.testimonials blockquote { background: #FBF8F1; color: #1F1B16; border-radius: 0; border-left: 3px solid var(--accent); font-family: var(--f-display); font-style: italic; }
 
-footer { padding-block: 32px; color: var(--muted); font-size: 13px; }
+footer { padding-block: 36px; color: var(--muted); font-size: 13px; border-top: 1px dashed var(--line); }
+footer .sign { font: 400 20px var(--f-hand); color: var(--fg); }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 @media (max-width: 960px) {
   .projects { grid-template-columns: 1fr 1fr; }
-  .process { grid-template-columns: 1fr 1fr; }
-  .process li:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
-  .process li:nth-child(even) { padding-left: 22px; border-left: 1px solid var(--line); }
+  .svc { grid-template-columns: 56px minmax(0, 1fr); }
+  .svc p, .svc .tags { grid-column: 2; }
 }
 @media (max-width: 720px) {
   .hero-copy, .sec-head, .brief { grid-template-columns: 1fr; gap: 16px; }
-  .services { grid-template-columns: 1fr; }
-  .svc, .svc:nth-child(even) { padding: 24px 0; border-right: 0; }
-  .projects { grid-template-columns: 1fr; }
-  .process { grid-template-columns: 1fr; }
-  .process li:nth-child(even) { padding-left: 0; border-left: 0; }
+  .svc { grid-template-columns: 40px minmax(0, 1fr); gap: 6px 14px; }
+  .projects { grid-template-columns: 1fr; gap: 48px; }
+  .process li { grid-template-columns: 1fr; padding-left: 22px; }
+  .process .wk { grid-row: auto; padding-top: 0; }
   form { grid-template-columns: 1fr; padding: 18px; }
   .nav { display: none; }
   section.band { padding-block: 64px; }
@@ -519,12 +548,12 @@ if (/^#console/.test(location.hash) || document.documentElement.classList.contai
   <div class="stage">
     <div class="wrap">
       <div class="hero-copy">
-        <h1 data-edit="hero-title">Write the cues <em>before</em> you get into the theater.</h1>
-        <p data-edit="hero-text">We model your stage, set and lighting rig in 3D and program the show offline. You arrive at tech with a cue stack that already works, and your stage time goes into refining it.</p>
+        <h1 data-edit="hero-title">Write the cues <em>before</em> you ever walk into the theater.</h1>
+        <p data-edit="hero-text">We build your stage, your set and every light in 3D, then program the show before load-in. By tech the cues already work, and the time in the room goes into making them better.</p>
       </div>
       <a class="console-card" href="#console" aria-label="Open the 3D lighting console">
-        <img src="og-image.png" alt="" width="1200" height="630" loading="lazy">
-        <span class="cc-text"><b>Try the 3D lighting console</b><span>Run the cues of a real service in a live 3D mega church, theater or TV studio: moving lights, fog, confetti, screens and more.</span><span class="btn">Open the console →</span></span>
+        <span class="cc-photo"><img src="og-image.png" alt="" width="1200" height="630" loading="lazy"><span class="cc-cap" aria-hidden="true">the console, mid-show</span></span>
+        <span class="cc-text"><b>Try the 3D lighting console</b><span>Run the cues of a real service in a live 3D mega church, theater or TV studio: moving lights, fog, confetti, screens and more.</span><span class="cc-go">Open the console →</span><span class="cc-note" aria-hidden="true">it runs right in your browser, go play with it</span></span>
       </a>
       <div class="console-head"><a href="#home" class="back-home">← Home</a><h2>3D lighting console</h2></div>
 
@@ -971,8 +1000,8 @@ Walk-out</textarea>
   <section class="band" id="services">
     <div class="wrap">
       <div class="sec-head">
-        <h2 data-edit="x-lighting-design-for-the-stage-built-in-pre">Lighting design for the stage, built in previs</h2>
-        <p data-edit="x-we-design-for-plays-musicals-opera-and-dan">We design for plays, musicals, opera and dance. The 3D model holds the venue, the set and every fixture on the plot, so the design, the paperwork and the show file all come from one source.</p>
+        <h2 data-edit="x-lighting-design-for-the-stage-built-in-pre">What we do</h2>
+        <p data-edit="x-we-design-for-plays-musicals-opera-and-dan">Lighting for plays, musicals, church services and events. Everything starts in one 3D model of the room, and the plot, the paperwork and the show file all come out of it.</p>
       </div>
       <div class="services">
         <article class="svc">
@@ -1014,7 +1043,7 @@ Walk-out</textarea>
   <section class="band" id="work">
     <div class="wrap">
       <div class="sec-head">
-        <h2 data-edit="x-recent-productions">Recent productions</h2>
+        <h2 data-edit="x-recent-productions">Recent shows</h2>
         <p data-edit="w-intro">Shows we have lit, from school musicals to church events.</p>
       </div>
       <div class="projects" id="projects">
@@ -1038,8 +1067,8 @@ Walk-out</textarea>
   <section class="band" id="process">
     <div class="wrap">
       <div class="sec-head">
-        <h2 data-edit="x-from-first-read-through-to-opening-night">From first read-through to opening night</h2>
-        <p data-edit="x-a-typical-mid-scale-play-runs-ten-to-twelv">A typical mid-scale play runs ten to twelve weeks from first meeting to opening night. We join as early as the set designer's first model box.</p>
+        <h2 data-edit="x-from-first-read-through-to-opening-night">How a show comes together</h2>
+        <p data-edit="x-a-typical-mid-scale-play-runs-ten-to-twelv">A school musical or mid-size play usually takes ten to twelve weeks from the first meeting to opening night. The earlier we get the set drawings, the better.</p>
       </div>
       <ol class="process">
         <li><span class="n">01</span><h3 data-edit="x-read-amp-concept">Read &amp; concept</h3><p data-edit="x-script-breakdown-references-and-a-lighting">Script breakdown, references and a lighting storyboard agreed with the director and set designer.</p><span class="wk">Weeks 1–2</span></li>
@@ -1056,7 +1085,7 @@ Walk-out</textarea>
     <div class="wrap">
       <div class="sec-head">
         <h2 data-edit="x-show-paperwork">Show paperwork</h2>
-        <p data-edit="x-everything-the-electrics-team-needs-to-han">Everything the electrics team needs to hang, focus and run the show, in the formats they already use.</p>
+        <p data-edit="x-everything-the-electrics-team-needs-to-han">What the electrics crew gets to hang, focus and run the show, in the formats they already use.</p>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -1071,6 +1100,7 @@ Walk-out</textarea>
           </tbody>
         </table>
       </div>
+      <div class="tbl-foot"><span class="note" aria-hidden="true">the crew gets all of this before load-in</span></div>
     </div>
   </section>
 
@@ -1100,8 +1130,8 @@ Walk-out</textarea>
   <section class="band" id="brief">
     <div class="wrap brief">
       <div class="brief-copy">
-        <h2 data-edit="x-book-us-for-your-production">Book us for your production</h2>
-        <p data-edit="x-tell-us-about-the-show-and-the-venue-we-re">Tell us about the show and the venue. We reply within two working days with our availability, a fee proposal and first thoughts on the design.</p>
+        <h2 data-edit="x-book-us-for-your-production">Tell us about your show</h2>
+        <p data-edit="x-tell-us-about-the-show-and-the-venue-we-re">A few lines about the show and the room is plenty. We'll get back to you with dates, a price and some first ideas for the lighting.</p>
         <dl class="contact">
           <div><dt>Email</dt><dd data-edit="x-noahking110-gmail-com">noahking110@gmail.com</dd></div>
           <div><dt>Phone</dt><dd data-edit="x-609-703-2604">(609) 703-2604</dd></div>
@@ -1119,7 +1149,7 @@ Walk-out</textarea>
         <div class="field full"><label for="f-notes">About the show</label>
           <textarea id="f-notes" placeholder="New two-act play on a single set: a lighthouse keeper's cottage. The director wants the weather outside to feel like a character."></textarea></div>
         <input type="text" class="hp" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn" id="brief-send">Prepare my enquiry</button>
+        <button type="submit" class="btn" id="brief-send">Send it over</button>
         <span class="form-status" id="brief-status" aria-live="polite"></span>
         <div class="summary" id="summary" hidden>
           <pre id="summary-text"></pre>
@@ -1135,7 +1165,7 @@ Walk-out</textarea>
   <div class="pip-stage" id="pip-stage"></div>
 </aside>
 <footer>
-  <div class="wrap"><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.0</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it.</span></div>
+  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.2</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it.</span></div>
 </footer>
 
 <script>
@@ -4537,7 +4567,7 @@ function kldTrack(name) {
     $('quote').hidden = !qOn; document.querySelectorAll('.nav a[href="#quote"]').forEach(a => { a.hidden = !qOn; });
     if (qOn && !$('quote-out').childElementCount) quoteShow();
     const em = emailOn();
-    $('brief-send').textContent = em ? 'Send my enquiry' : 'Prepare my enquiry';
+    $('brief-send').textContent = em ? 'Send it over' : 'Write my email';
   }
   function listEditor(boxId, key, fields, blank) {
     const box = $(boxId); box.innerHTML = '';
