@@ -20,7 +20,7 @@
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const size = n => n < 1024 ? n + ' B' : n < 1048576 ? Math.round(n / 1024) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
   const when = t => { const d = t && t.toDate ? t.toDate() : t ? new Date(t) : null; return d ? d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'just now'; };
-  const notify = (subject, fields) => { try { if (window.KLD_NOTIFY) window.KLD_NOTIFY(subject, fields); } catch (e) {} };
+  const notify = (subject, fields) => { try { const r = window.KLD_NOTIFY && window.KLD_NOTIFY(subject, fields); if (r && r.catch) r.catch(() => {}); } catch (e) {} };
 
   // ---------- Firebase, loaded only when someone opens the portal ----------
   let ready = null, fb = null, auth = null, db = null;
