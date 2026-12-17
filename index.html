@@ -180,7 +180,6 @@ a { color: inherit; }
 .ac-row button, .ck-item button { margin-left: auto; font: 11px var(--f-mono); color: var(--stage-fg); background: transparent; border: 1px solid var(--c-edge); border-radius: 3px; padding: 2px 8px; cursor: pointer; }
 .ac-pill { font: 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--c-edge); border-radius: 3px; padding: 1px 6px; color: var(--stage-muted); }
 .ac-pill.owner { color: var(--sel); border-color: var(--sel); }
-.admin-panel textarea#ac-code { flex-basis: 100%; min-height: 54px; word-break: break-all; }
 .ac-ok { color: #7FD08A !important; }
 .bk-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
 .bk-sum div { background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 4px; padding: 8px 10px; display: grid; gap: 2px; }
@@ -193,12 +192,6 @@ a { color: inherit; }
 .ck-item label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
 .ck-item.done label { color: #7FD08A; text-decoration: line-through; }
 .ck-prog { font: 12px var(--f-mono); color: var(--stage-muted); }
-.req-box { display: grid; gap: 8px; padding: 12px; border-bottom: 1px solid var(--stage-line); background: #090B10; color: var(--stage-fg); font: 13px var(--f-body); }
-.req-box .req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; }
-.req-box input, .req-box textarea { font: 13px/1.45 var(--f-mono); color: var(--stage-fg); background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 6px 8px; color-scheme: dark; width: 100%; min-width: 0; }
-.req-box textarea { min-height: 64px; word-break: break-all; }
-.req-box .req-act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.req-box .err { color: #FF8A80; }
 .whatsnew { color: var(--stage-fg); font: 14px/1.55 var(--f-body); max-width: 72ch; display: grid; gap: 8px; }
 .whatsnew h3 { margin: 0; font: 700 18px var(--f-body); }
 .whatsnew p { margin: 0; color: var(--stage-muted); }
@@ -212,6 +205,15 @@ html:not(.view-clients) #clients { display: none !important; }
 .view-clients .stage, .view-clients section.band:not(#clients) { display: none !important; }
 .view-clients .nav a.nav-clients { color: var(--stage-fg); }
 .clients-page { min-height: 70vh; }
+/* The sign-in screen: one centered card, like any proper login page. */
+.clients-page:not(.cp-wide) .wrap { max-width: 460px; }
+.clients-page:not(.cp-wide) .sec-head { display: block; text-align: center; margin-bottom: 28px; }
+.clients-page:not(.cp-wide) .sec-head p { margin-inline: auto; }
+.clients-page:not(.cp-wide) .cp-msg { text-align: center; }
+#cp-form .field { grid-column: 1 / -1; }
+.cp-show { display: flex; gap: 8px; align-items: center; font-size: 14px; color: #5B5246; }
+.cp-show input { width: auto; }
+.cp-secure { font-size: 13px; color: #6F6656; text-align: center; margin: 0; }
 .cp-msg { min-height: 1.6em; margin-bottom: 12px; color: var(--muted); font-size: 15px; }
 .cp-msg.bad { color: #B23A1E; }
 .cp-card { background: #FBF8F1; color: #1F1B16; border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(60, 45, 25, .1); padding: 24px 26px; display: grid; gap: 14px; align-content: start; }
@@ -530,8 +532,8 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; background: #FB
 .field { display: grid; gap: 6px; }
 .field.full { grid-column: 1 / -1; }
 .field label { font-size: 13.5px; font-weight: 500; }
-input[type="text"], input[type="email"], form select, textarea { font: inherit; font-size: 15px; color: #1F1B16; background: #fff; border: 1px solid #BDB19C; border-radius: 2px; padding: 10px 12px; width: 100%; }
-input[type="text"]:focus, input[type="email"]:focus, form select:focus, textarea:focus { border-color: #1F1B16; outline: none; box-shadow: 0 0 0 2px rgba(178, 58, 30, .25); }
+input[type="text"], input[type="email"], input[type="password"], form select, textarea { font: inherit; font-size: 15px; color: #1F1B16; background: #fff; border: 1px solid #BDB19C; border-radius: 2px; padding: 10px 12px; width: 100%; }
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, form select:focus, textarea:focus { border-color: #1F1B16; outline: none; box-shadow: 0 0 0 2px rgba(178, 58, 30, .25); }
 textarea { min-height: 110px; resize: vertical; }
 .btn { font: 600 15px var(--f-body); background: #1F1B16; color: #F7F1E6; border: 0; border-radius: 2px; padding: 12px 20px; cursor: pointer; justify-self: start; }
 .btn:hover { background: var(--accent); color: #fff; }
@@ -560,10 +562,22 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .process li { grid-template-columns: 1fr; padding-left: 22px; }
   .process .wk { grid-row: auto; padding-top: 0; }
   form { grid-template-columns: 1fr; padding: 18px; }
-  .nav { display: none; }
+  .top .wrap { flex-wrap: wrap; row-gap: 8px; }
+  .nav { gap: 14px; font-size: 13px; }
+  .nav a.nav-home { display: none; }
   section.band { padding-block: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* The 3D console and its tools are for admins only: visitors see just the sign-in box. */
+html:not(.is-admin):not(.admin-checking) .nav a.nav-console { display: none; }
+html:not(.is-admin) #console > :not(#auth), html:not(.is-admin) .pip { display: none !important; }
+html.admin-checking #auth #auth-fields { display: none !important; }
+html:not(.is-admin) #console { min-height: 0; padding: 28px 20px; display: block; max-width: 640px; }
+html:not(.is-admin) #auth { flex-wrap: wrap; gap: 10px; }
+html:not(.is-admin) #auth .msg { flex-basis: 100%; }
+html:not(.is-admin) .console-card { pointer-events: none; }
+html:not(.is-admin) .console-card .cc-text { display: none; }
+.admin-link { color: inherit; opacity: .7; }
 </style>
 </head>
 <body>
@@ -574,22 +588,21 @@ if (/[?&]embed=1/.test(location.search) || /^#embed$/.test(location.hash)) docum
 /* The console lives on its own tab (#console) so the home page stays clean. */
 if (/^#console/.test(location.hash) || document.documentElement.classList.contains('embed')) document.documentElement.classList.add('view-console');
 /* Client login lives on its own tab too (#clients). */
-if (location.hash === '#clients') document.documentElement.classList.add('view-clients');</script>
+if (location.hash === '#clients') document.documentElement.classList.add('view-clients');
+/* An admin signed in on this device: keep the console link while Firebase confirms the sign-in. */
+try { if (localStorage.getItem('kld-admin-v1')) document.documentElement.classList.add('admin-checking'); } catch (e) {}</script>
 <div class="site-banner" id="site-banner" role="status" hidden></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span>Kings Lighting Design</a>
     <nav class="nav" aria-label="Sections">
       <a href="#home" class="nav-home">Home</a>
-      <a href="#console" class="nav-console">3D Console</a>
-      <a href="effects.html">Effects</a>
       <a href="#services">Services</a>
-      <a href="#work">Productions</a>
-      <a href="#process">Process</a>
-      <a href="#deliverables">Paperwork</a>
+      <a href="#work">Work</a>
       <a href="#quote" hidden>Estimate</a>
       <a href="#brief">Book us</a>
       <a href="#clients" class="nav-clients">Client login</a>
+      <a href="#console" class="nav-console">Console</a>
     </nav>
   </div>
 </header>
@@ -610,30 +623,16 @@ if (location.hash === '#clients') document.documentElement.classList.add('view-c
       <a class="embed-link" href="./" target="_blank" rel="noopener">Kings Lighting Design · open the full site ↗</a>
       <div class="console locked" id="console">
         <form class="auth" id="auth" autocomplete="on" novalidate>
-          <span class="patch-h" id="auth-h">Viewing only</span>
+          <span class="patch-h" id="auth-h">Admin sign-in</span>
           <span id="auth-fields" style="display:contents">
             <label class="sr-only" for="a-email">Admin email</label><input id="a-email" type="email" autocomplete="username" placeholder="Admin email">
             <label class="sr-only" for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="current-password" placeholder="Password">
             <button type="submit" class="cbtn" id="a-in">Admin sign in</button>
+            <button type="button" class="cbtn ghost-link" id="a-forgot">Forgot password</button>
           </span>
           <button type="button" class="cbtn" id="a-out" hidden>Lock console</button>
           <button type="button" class="cbtn" id="a-visitors" hidden>Clients</button>
-          <span class="msg" id="a-msg" role="status">Visitors can watch and run cues. Sign in to edit the rig, cues and set.</span>
-        </form>
-        <form class="req-box" id="req-box" hidden novalidate>
-          <b class="patch-h">Request admin access</b>
-          <span>Pick the email and password you want to sign in with. You get a request code to send to Kings Lighting Design. Once your email is approved, sign in above with that email and password. The code does not contain your password.</span>
-          <div class="req-grid">
-            <label class="sr-only" for="rq-name">Your name</label><input id="rq-name" type="text" placeholder="Your name" autocomplete="name">
-            <label class="sr-only" for="rq-email">Your email</label><input id="rq-email" type="email" placeholder="Your email" autocomplete="email">
-            <label class="sr-only" for="rq-pass">Choose a password</label><input id="rq-pass" type="password" placeholder="Choose a password (8+ characters)" autocomplete="new-password">
-            <label class="sr-only" for="rq-pass2">Type the password again</label><input id="rq-pass2" type="password" placeholder="Type it again" autocomplete="new-password">
-          </div>
-          <div class="req-act"><button type="submit" class="cbtn go">Make my request code</button><button type="button" class="cbtn" id="rq-close">Close</button><span id="rq-msg" role="status"></span></div>
-          <div id="rq-out" hidden>
-            <label class="sr-only" for="rq-code">Your request code</label><textarea id="rq-code" readonly></textarea>
-            <div class="req-act"><a class="cbtn go" id="rq-mail" style="text-decoration:none">Email it</a><button type="button" class="cbtn" id="rq-copy">Copy code</button><span>or text it to Kings Lighting Design.</span></div>
-          </div>
+          <span class="msg" id="a-msg" role="status">The 3D console is for Kings Lighting Design admins. Sign in with your admin email and password.</span>
         </form>
         <div class="admin-panel" id="admin-panel" hidden>
           <div class="ap-tabs" role="tablist" aria-label="Admin tools">
@@ -857,23 +856,12 @@ Walk-out</textarea>
               <div class="ap-sec"><b class="patch-h">Approved admins</b><span class="ap-note">Only you and the emails you approve here can sign in as admin. Each person signs in with their own email and password, and is a full admin: they can change and save the show and approve or remove other admins. The main admin can never be removed. An approval reaches other computers once you publish: Show → Download show file, then upload it to GitHub as <code>show.json</code>. Emails are published hidden (for example <code>sa•••@gmail.com</code>), and passwords are never stored.</span></div>
               <div class="pf-list" id="ac-list"></div>
               <div class="ap-sec">
-                <b class="patch-h">Invite someone</b>
-                <span class="ap-note">Send them this link. It opens a form where they pick their email and password and get a request code to send back to you.</span>
-                <input type="text" id="ac-link" readonly aria-label="Invite link"><button type="button" class="cbtn" id="ac-link-copy">Copy link</button>
-              </div>
-              <div class="ap-sec">
-                <b class="patch-h">Approve a request</b>
-                <label class="sr-only" for="ac-code">Request code</label><textarea id="ac-code" placeholder="Paste the request code here (it starts with KLD1.)"></textarea>
-                <span class="ap-note" id="ac-preview">Nothing pasted yet.</span>
-                <button type="button" class="cbtn go" id="ac-approve" disabled>Approve</button>
-              </div>
-              <div class="ap-sec">
-                <b class="patch-h">Or add someone yourself</b>
+                <b class="patch-h">Add an admin</b>
                 <label class="sr-only" for="ac-name">Name</label><input type="text" id="ac-name" placeholder="Name" autocomplete="off">
                 <label class="sr-only" for="ac-email">Email</label><input type="email" id="ac-email" placeholder="Their email" autocomplete="off">
-                <label class="sr-only" for="ac-pass">Starter password</label><input type="text" id="ac-pass" placeholder="Starter password (8+ characters)" autocomplete="off">
-                <button type="button" class="cbtn" id="ac-add">Approve this email</button>
-                <span class="ap-note">Tell them the password in person or by text. They sign in with their email and that password.</span>
+                <button type="button" class="cbtn go" id="ac-add">Approve this email</button>
+                <span class="ap-note">Then send them this link. The first time they sign in, the password they type becomes theirs, and Firebase emails them a one-time link to confirm the address.</span>
+                <input type="text" id="ac-link" readonly aria-label="Admin sign-in link"><button type="button" class="cbtn" id="ac-link-copy">Copy link</button>
               </div>
             </div>
             <div class="ap-sec">
@@ -903,6 +891,7 @@ Walk-out</textarea>
                 <li><b>Room.</b> Set seat rows, seating width, stage width and bar heights to match a real venue.</li>
                 <li><b>Paperwork.</b> Download a numbered light plot and a fixture list straight from the rig.</li>
                 <li><b>Website.</b> The booking form can email you, a new lighting estimate tool turns visitors into leads, and you can add your own portfolio and testimonials.</li>
+                <li><b>Firebase sign-in (2.3).</b> The console and Effects page are now for admins only, and admins sign in through Firebase. Add or remove admins in Access. The phone remote now runs through Firebase too, so it no longer stalls on "waiting for the console".</li>
                 <li><b>TV studio (2.2).</b> A third venue: a late-night talk show set with a desk, guest sofa, band stage, studio cameras, an LED video wall, audience monitors and ON AIR and APPLAUSE signs, plus a 15-cue taping. Pick it in the Venue menu on the Set bar.</li>
                 <li><b>Access (2.1).</b> Approve other people's emails so they can sign in with their own password, and remove them any time. Auto-lock for shared computers, and a pause after too many wrong passwords.</li>
                 <li><b>Bookings (2.1).</b> Keep track of your jobs, what's booked and what's still owed, and tick through a pre-show checklist. Private to your computer.</li>
@@ -1250,8 +1239,10 @@ Walk-out</textarea>
           <div class="field full"><label for="cp-email">Email</label><input type="email" id="cp-email" autocomplete="username"></div>
           <div class="field"><label for="cp-pass">Password</label><input type="password" id="cp-pass" autocomplete="current-password"></div>
           <div class="field" id="cp-pass2-f" hidden><label for="cp-pass2">Password again</label><input type="password" id="cp-pass2" autocomplete="new-password"></div>
+          <label class="cp-show full"><input type="checkbox" id="cp-show"> Show password</label>
           <div class="cp-row full"><button type="submit" class="btn" id="cp-go">Sign in</button><button type="button" class="cp-link" id="cp-forgot">Forgot password</button></div>
         </form>
+        <p class="cp-secure">Secure sign-in through Google Firebase. Your documents are private to you and Kings Lighting Design.</p>
       </div>
       <div class="cp-card" id="cp-pending" hidden>
         <h3>Thanks, <span class="cp-hi"></span>.</h3>
@@ -1286,7 +1277,7 @@ Walk-out</textarea>
   <div class="pip-stage" id="pip-stage"></div>
 </aside>
 <footer>
-  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.2</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it.</span></div>
+  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.3</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it. <a href="#console" class="admin-link">Studio admin sign-in</a></span></div>
 </footer>
 
 <script>
@@ -3686,16 +3677,11 @@ function kldTrack(name) {
   $('tool-set').addEventListener('click', () => setTool('set'));
 
   // ---- Admin lock (a convenience lock for a public page; the check runs in the visitor's browser) ----
-  const ADMIN_HASH = '552172236d355551c44d06b7dfd19873e250a895f5fa1940dde8b2800afbb52e';
   const ADMIN_KEY = 'kld-admin-v1';
   let isAdmin = false, isOwner = false;
-  async function digest(email, pass) {
-    const data = new TextEncoder().encode('kld-admin|' + email.trim().toLowerCase() + '|' + pass);
-    const buf = await crypto.subtle.digest('SHA-256', data);
-    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-  }
   function applyLock() {
     const locked = !isAdmin;
+    document.documentElement.classList.toggle('is-admin', isAdmin);
     $('console').classList.toggle('locked', locked);
     document.querySelectorAll('.console .edit button, .console .edit input, .console .edit select, .console .edit-tool').forEach(el => { el.disabled = locked; });
     document.querySelectorAll('.console .edit [tabindex]').forEach(el => { el.tabIndex = locked ? -1 : 0; });
@@ -3705,29 +3691,45 @@ function kldTrack(name) {
     if (locked && editingText) setEditText(false);
     $('save-state').textContent = locked ? 'Sign in as admin to change and save the show' : 'Your cues, rig and set save in this browser';
     applySettings(); updUndo();
-    $('auth-h').textContent = locked ? 'Viewing only' : 'Admin';
+    $('auth-h').textContent = locked ? 'Admin sign-in' : 'Admin';
     const acTab = document.querySelector('.ap-tabs [data-tab="access"]'); if (acTab) acTab.textContent = 'Access';
     if ($('ac-owner')) $('ac-owner').hidden = locked;
     if (locked && (toolMode === 'aim' || toolMode === 'set')) setTool('move');
   }
+  // Admin sign-in goes through Firebase: only the main admin and the emails approved in Access get in.
+  const ADMIN_FLAG = 'firebase';
+  // Things that start up once an admin is signed in (the sign-in check finishes after the page loads).
+  const adminHooks = [];
+  function adminIn(role, quiet) {
+    isAdmin = true; isOwner = role === 'owner';
+    try { localStorage.setItem(ADMIN_KEY, ADMIN_FLAG); } catch (err) {}
+    $('a-msg').textContent = 'Signed in on this device. Press Lock console when you are done.'; $('a-msg').classList.remove('err');
+    // The saved show only loads for a signed-in admin, so load it now instead of letting edits overwrite it.
+    let hasSave = false; try { hasSave = !!localStorage.getItem(SAVE_KEY); } catch (err) {}
+    if (!ADMIN_LOCAL && hasSave && !sessionStorage.getItem('kld-show-reload')) { try { sessionStorage.setItem('kld-show-reload', '1'); } catch (err) {} location.reload(); return; }
+    applyLock(); if (!quiet) fb('Admin mode: editing is unlocked');
+    adminHooks.forEach(f => { try { f(); } catch (err) {} });
+  }
   $('auth').addEventListener('submit', async e => {
     e.preventDefault();
-    const msg = $('a-msg');
-    if (!window.crypto || !crypto.subtle) { msg.textContent = 'This browser cannot check the password here. Open the site over https.'; msg.classList.add('err'); return; }
-    const wait = window.KLD_FX.failWait();
-    if (wait) { msg.textContent = 'Too many wrong tries. Wait ' + wait + ' seconds and try again.'; msg.classList.add('err'); return; }
-    const h = await digest($('a-email').value, $('a-pass').value);
-    const role = await window.KLD_FX.checkKey(h);
-    if (role) {
-      isAdmin = true; isOwner = role === 'owner'; if (window.KLD_PORTAL) window.KLD_PORTAL.adminSignedIn($('a-email').value, $('a-pass').value); $('a-pass').value = ''; window.KLD_FX.clearFail();
-      try { localStorage.setItem(ADMIN_KEY, h); } catch (err) {}
-      msg.textContent = 'Signed in on this device. Press Lock console when you are done.'; msg.classList.remove('err');
-      $('req-box').hidden = true;
-      applyLock(); fb('Admin mode: editing is unlocked');
-    } else {
-      window.KLD_FX.noteFail();
-      msg.textContent = 'That email and password do not match an approved admin. Check both and try again.'; msg.classList.add('err');
+    const msg = $('a-msg'), email = $('a-email').value.trim(), pass = $('a-pass').value;
+    if (!email || !pass) { msg.textContent = 'Type your admin email and password.'; msg.classList.add('err'); return; }
+    if (!window.KLD_PORTAL) { msg.textContent = 'Sign-in could not load. Check your internet and reload the page.'; msg.classList.add('err'); return; }
+    $('a-in').disabled = true; msg.textContent = 'Signing in…'; msg.classList.remove('err');
+    try {
+      const role = await window.KLD_PORTAL.consoleLogin(email, pass);
+      $('a-pass').value = '';
+      adminIn(role);
+    } catch (err) {
+      msg.textContent = (err && err.text) || 'Sign-in did not work. Check your internet and try again.'; msg.classList.add('err');
     }
+    $('a-in').disabled = false;
+  });
+  $('a-forgot').addEventListener('click', async () => {
+    const msg = $('a-msg'), email = $('a-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Type your admin email first, then press Forgot password.'; msg.classList.add('err'); $('a-email').focus(); return; }
+    try { await window.KLD_PORTAL.resetPassword(email); msg.textContent = 'If that email has a login, a reset link is on its way. Check Spam too.'; msg.classList.remove('err'); }
+    catch (err) { msg.textContent = 'Could not send the reset email. Check the address and your internet.'; msg.classList.add('err'); }
   });
   function signOut(text) {
     isAdmin = false; isOwner = false; if (window.KLD_PORTAL) window.KLD_PORTAL.adminSignedOut();
@@ -3735,16 +3737,18 @@ function kldTrack(name) {
     $('a-msg').textContent = text; $('a-msg').classList.remove('err');
     applyLock();
   }
-  $('a-out').addEventListener('click', () => { signOut('Locked. Visitors can watch and run cues.'); fb('Console locked'); });
-  {
-    let k = null; try { k = localStorage.getItem(ADMIN_KEY); } catch (err) {}
-    if (k === ADMIN_HASH) { isAdmin = true; isOwner = true; $('a-msg').textContent = 'Signed in on this device.'; }
-    else if (window.KLD_FX.isAdminKey(k)) {
-      isAdmin = true; $('a-msg').textContent = 'Signed in on this device.';
-      // A team member the owner has since removed is signed out as soon as the website says so.
-      window.KLD_FX.checkKey(k).then(r => { if (!r && isAdmin && !isOwner) { signOut('Your admin access has been removed. Ask Kings Lighting Design if you still need it.'); fb('Signed out: admin access removed'); } });
-    }
-  }
+  $('a-out').addEventListener('click', () => { signOut('Locked. Sign in again to use the console.'); fb('Console locked'); });
+  // Still signed in from last time? Firebase remembers the session on this device.
+  // (Only on a device where an admin signed in before, so visitors never load the sign-in code.)
+  let had = null; try { had = localStorage.getItem(ADMIN_KEY); } catch (err) {}
+  if (window.KLD_PORTAL && had) {
+    document.documentElement.classList.add('admin-checking'); $('a-msg').textContent = 'Checking your sign-in…';
+    window.KLD_PORTAL.consoleSession().then(role => {
+      document.documentElement.classList.remove('admin-checking');
+      if (role) adminIn(role, true);
+      else if (had) { try { localStorage.removeItem(ADMIN_KEY); } catch (err) {} $('a-msg').textContent = 'Sign in with your admin email and password.'; }
+    }, () => { document.documentElement.classList.remove('admin-checking'); if (had) $('a-msg').textContent = 'Could not check your sign-in. Check your internet and reload.'; });
+  } else document.documentElement.classList.remove('admin-checking');
   applyLock();
   fxReady = true; buildFxPool();
 
@@ -4378,7 +4382,7 @@ function kldTrack(name) {
   $('midi-connect').addEventListener('click', midiConnect);
   $('midi-default').addEventListener('click', () => { midiMap = MIDI_DEFAULT(); lsSet('kld-midi', midiMap); midiRender(); fb('Default map: CC 1 to 8 are the faders, pads (notes 36 to 41) are Go, Back, Blinder, slides and Confetti'); });
   $('midi-clear').addEventListener('click', () => { midiMap = {}; lsSet('kld-midi', midiMap); midiRender(); });
-  if (lsGet('kld-midi-on', false) && navigator.requestMIDIAccess && isAdmin) midiConnect();
+  adminHooks.push(() => { if (lsGet('kld-midi-on', false) && navigator.requestMIDIAccess && !midiAccess) midiConnect(); });
 
   // ---- 5. Phone remote: through the studio's Firebase database, with ntfy.sh as the fallback ----
   let remTopic = lsGet('kld-remote', null), remES = null, remFs = null, remLast = '', remNtfyPhone = false;
@@ -4442,7 +4446,7 @@ function kldTrack(name) {
   $('rem-on').addEventListener('click', () => remOn(!remIsOn()));
   $('rem-new').addEventListener('click', () => { remTopic = newTopic(); lsSet('kld-remote', remTopic); if (remIsOn()) remOn(true); fb('New remote code. Scan the new QR code; the old link no longer works'); });
   setInterval(remStatus, 800);
-  if (lsGet('kld-remote-on', false) && isAdmin) remOn(true);
+  adminHooks.push(() => { if (lsGet('kld-remote-on', false) && !remIsOn()) remOn(true); });
 
   // ---- 2. Volunteer training ----
   const LESSONS = [
@@ -4733,8 +4737,6 @@ function kldTrack(name) {
   // ================= 2.1: approved admins, auto-lock, backup, bookings, checklist =================
   const OWNER_EMAIL = 'noahking110@gmail.com';
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const b64 = t => btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_');
-  const unb64 = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
   const maskEmail = e => { const [u, d] = e.split('@'); return u.slice(0, Math.min(2, Math.max(1, u.length - 1))) + '•••@' + d; };
   const localDay = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
@@ -4743,79 +4745,36 @@ function kldTrack(name) {
     if (!isAdmin) return;
     $('ac-who').textContent = isOwner ? 'Main admin: you and the admins you approve can approve others' : 'Admin: you can approve and remove other admins';
     $('ac-idle').value = String(lsGet('kld-idle', 0));
-    $('ac-link').value = location.origin + location.pathname + '#console-join';
-    const list = SETTINGS.team || [], emails = lsGet('kld-team-emails', {});
+    $('ac-link').value = location.origin + location.pathname + '#console';
     const box = $('ac-list');
-    box.innerHTML = '<div class="ac-row"><b>' + (isOwner ? 'You' : 'Kings Lighting Design') + '</b><span>' + esc(maskEmail(OWNER_EMAIL)) + '</span><span class="ac-pill owner">Main admin</span></div>' +
-      list.map((t, i) => '<div class="ac-row"><b>' + esc(t.n || 'No name') + '</b><span>' + esc(emails[t.k] || t.m || '') + '</span>' + (t.d ? '<span>approved ' + esc(t.d) + '</span>' : '') +
+    const owner = '<div class="ac-row"><b>' + (isOwner ? 'You' : 'Kings Lighting Design') + '</b><span>' + esc(maskEmail(OWNER_EMAIL)) + '</span><span class="ac-pill owner">Main admin</span></div>';
+    box.innerHTML = owner + '<span class="ap-note">Loading…</span>';
+    if (!window.KLD_PORTAL) return;
+    window.KLD_PORTAL.listAdmins().then(list => {
+      list = list.filter(a => a.email !== OWNER_EMAIL);
+      box.innerHTML = owner + list.map((t, i) => '<div class="ac-row"><b>' + esc(t.name || t.email.split('@')[0]) + '</b><span>' + esc(t.email) + '</span>' +
         '<span class="ac-pill">Admin</span><button type="button" data-i="' + i + '">Remove</button></div>').join('') +
-      (list.length ? '' : '<span class="ap-note">No one else is approved yet, so only the main admin can sign in.</span>');
-    box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => {
-      const i = +b.dataset.i, t = list[i]; if (!t) return;
-      if (window.KLD_PORTAL && emails[t.k]) window.KLD_PORTAL.setAdmin(emails[t.k], false);
-      setSetting('team', list.filter((_, j) => j !== i), (t.n || 'They') + ' can no longer sign in once you publish the show file. Ctrl+Z undoes it');
-      acRender();
-    }));
+        (list.length ? '' : '<span class="ap-note">No one else is approved yet, so only the main admin can sign in.</span>');
+      box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', async () => {
+        const t = list[+b.dataset.i]; if (!t) return;
+        if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again to remove'; return; }
+        try { await window.KLD_PORTAL.removeAdmin(t.email); fb((t.name || t.email) + ' can no longer sign in as admin'); }
+        catch (e) { fb('Could not remove them. Check your internet and try again', true); }
+        acRender();
+      }));
+    }, () => { box.innerHTML = owner + '<span class="ap-note">Could not load the admin list. Check your internet.</span>'; });
   }
-  function addTeam(name, email, key) {
-    if (!isAdmin) return false;
-    email = email.trim().toLowerCase();
-    if (!EMAIL_RE.test(email)) { fb('That email does not look right', true); return false; }
-    if (email === OWNER_EMAIL) { fb('That is the main admin email; it can always sign in', true); return false; }
-    const emails = lsGet('kld-team-emails', {});
-    const list = (SETTINGS.team || []).filter(t => t.k !== key && emails[t.k] !== email);
-    list.push({ n: (name || '').trim().slice(0, 60) || email.split('@')[0], m: maskEmail(email), k: key, d: localDay() });
-    emails[key] = email; lsSet('kld-team-emails', emails);
-    if (window.KLD_PORTAL) window.KLD_PORTAL.setAdmin(email, true);
-    setSetting('team', list, email + ' is approved. Publish the show file (Show → Download show file) so they can sign in');
-    acRender(); return true;
-  }
-  function parseReq(txt) {
-    const m = (txt || '').match(/KLD1\.([A-Za-z0-9_=-]+)/); if (!m) return null;
-    try { const o = JSON.parse(unb64(m[1])); if (o && /^[0-9a-f]{64}$/.test(o.k) && EMAIL_RE.test(o.e || '')) return o; } catch (e) {}
-    return null;
-  }
-  $('ac-code').addEventListener('input', () => {
-    const o = parseReq($('ac-code').value), pv = $('ac-preview');
-    $('ac-approve').disabled = !o;
-    pv.classList.toggle('ac-ok', !!o);
-    pv.textContent = !$('ac-code').value.trim() ? 'Nothing pasted yet.' : o ? 'Request from ' + (o.n || 'no name') + ' (' + o.e + '). Approve only if you know this person.' : 'That is not a complete request code. Ask them to send it again.';
-  });
-  $('ac-approve').addEventListener('click', () => {
-    const o = parseReq($('ac-code').value); if (!o) return;
-    if (addTeam(o.n, o.e, o.k)) { $('ac-code').value = ''; $('ac-code').dispatchEvent(new Event('input')); }
-  });
   $('ac-add').addEventListener('click', async () => {
-    const n = $('ac-name').value, e = $('ac-email').value.trim().toLowerCase(), pw = $('ac-pass').value;
+    if (!isAdmin) return;
+    const n = $('ac-name').value.trim(), e = $('ac-email').value.trim().toLowerCase();
     if (!EMAIL_RE.test(e)) { fb('Type their email first', true); return; }
-    if (pw.length < 8) { fb('Make the starter password at least 8 characters', true); return; }
-    if (addTeam(n, e, await digest(e, pw))) { $('ac-name').value = $('ac-email').value = $('ac-pass').value = ''; }
+    if (e === OWNER_EMAIL) { fb('That is the main admin email; it can always sign in', true); return; }
+    try { await window.KLD_PORTAL.addAdmin(e, n); $('ac-name').value = $('ac-email').value = ''; fb(e + ' is approved. Send them the sign-in link'); }
+    catch (err) { fb('Could not approve them. Check your internet and try again', true); }
+    acRender();
   });
   $('ac-link-copy').addEventListener('click', () => {
-    try { navigator.clipboard.writeText($('ac-link').value).then(() => fb('Invite link copied'), () => { $('ac-link').select(); fb('Select the link and copy it', true); }); } catch (e) { $('ac-link').select(); }
-  });
-
-  // ---- Request access (opened from the invite link) ----
-  function joinCheck() { if (location.hash === '#console-join' && !isAdmin) $('req-box').hidden = false; }
-  window.addEventListener('hashchange', joinCheck); joinCheck();
-  $('rq-close').addEventListener('click', () => { $('req-box').hidden = true; });
-  $('req-box').addEventListener('submit', async e => {
-    e.preventDefault();
-    const m = $('rq-msg'), say = (t, bad) => { m.textContent = t; m.classList.toggle('err', !!bad); };
-    const n = $('rq-name').value.trim(), em = $('rq-email').value.trim().toLowerCase(), p1 = $('rq-pass').value, p2 = $('rq-pass2').value;
-    if (!n) return say('Type your name', true);
-    if (!EMAIL_RE.test(em)) return say('Type your email', true);
-    if (p1.length < 8) return say('Make your password at least 8 characters', true);
-    if (p1 !== p2) return say('The two passwords do not match', true);
-    if (!window.crypto || !crypto.subtle) return say('This browser cannot do this here. Open the site over https.', true);
-    const code = 'KLD1.' + b64(JSON.stringify({ n: n.slice(0, 60), e: em, k: await digest(em, p1) }));
-    $('rq-code').value = code; $('rq-out').hidden = false; $('rq-pass').value = $('rq-pass2').value = '';
-    $('rq-mail').href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent('Console admin access: ' + n) +
-      '&body=' + encodeURIComponent('Hi, please approve my admin access for the Kings Lighting console.\n\nName: ' + n + '\nEmail: ' + em + '\n\nRequest code:\n' + code + '\n');
-    say('Your code is ready. Send it, and sign in once you hear you are approved.');
-  });
-  $('rq-copy').addEventListener('click', () => {
-    try { navigator.clipboard.writeText($('rq-code').value).then(() => { $('rq-msg').textContent = 'Code copied'; }, () => $('rq-code').select()); } catch (e) { $('rq-code').select(); }
+    try { navigator.clipboard.writeText($('ac-link').value).then(() => fb('Sign-in link copied'), () => { $('ac-link').select(); fb('Select the link and copy it', true); }); } catch (e) { $('ac-link').select(); }
   });
 
   // ---- Auto-lock on this computer ----
@@ -4944,7 +4903,7 @@ function kldTrack(name) {
   paneHooks.clients = () => { if (window.KLD_PORTAL) window.KLD_PORTAL.openAdmin(); };
   // The Clients button (it used to open GoatCounter) opens the Clients tab.
   $('a-visitors').addEventListener('click', () => { if (!isAdmin) return; openTab('clients'); $('admin-panel').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
-  if (location.hash === '#console-clients') setTimeout(() => { if (isAdmin) { openTab('clients'); $('admin-panel').scrollIntoView({ block: 'start' }); } }, 400);
+  adminHooks.push(() => { if (location.hash === '#console-clients') setTimeout(() => { openTab('clients'); $('admin-panel').scrollIntoView({ block: 'start' }); }, 400); });
   // The portal always emails the studio about new paperwork and new client accounts:
   // to the booking-form address when one is set, otherwise to the studio email.
   // Fixed address: Website settings live only in the admin's browser, so clients' devices could never use a custom one.
@@ -5166,12 +5125,13 @@ function kldTrack(name) {
   $('pip-up').addEventListener('click', () => { vp.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); });
   $('fs-back').addEventListener('click', back);
 
+  $('cp-show').addEventListener('change', e => { ['cp-pass', 'cp-pass2'].forEach(id => { $(id).type = e.target.checked ? 'text' : 'password'; }); });
   // ---- Home / Console tabs ----
   function isConsoleView() { return document.documentElement.classList.contains('view-console'); }
   function setView() {
     const cl = location.hash === '#clients' && !document.documentElement.classList.contains('embed');
     document.documentElement.classList.toggle('view-clients', cl);
-    if (cl) { window.scrollTo(0, 0); if (window.KLD_PORTAL) window.KLD_PORTAL.openClientPage(); }
+    if (cl) { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 0); if (window.KLD_PORTAL) window.KLD_PORTAL.openClientPage(); }
     const want = /^#console/.test(location.hash) || document.documentElement.classList.contains('embed');
     const was = isConsoleView();
     document.documentElement.classList.toggle('view-console', want);

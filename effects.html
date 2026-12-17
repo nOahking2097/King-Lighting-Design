@@ -112,17 +112,22 @@ footer { padding-block: 28px; color: var(--muted); font-size: 13px; }
   .fx-row .mono { grid-column: 1 / -1; }
   .nav { gap: 14px; }
 }
+/* Admins only: until someone signs in, only the sign-in box shows. */
+html.fx-locked main > :not(.fx-auth-band), html.fx-locked .fx-auth-band .grid > :not(#designer-wrap),
+html.fx-locked #designer, html.fx-locked #designer-wrap > :not(#auth):not(h2):not(.eyebrow) { display: none !important; }
+html.fx-locked .fx-auth-band { min-height: 60vh; }
 </style>
+<script>document.documentElement.classList.add('fx-locked');</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./">Kings Lighting Design</a>
     <nav class="nav" aria-label="Site">
-      <a href="./#top">Console</a>
-      <a href="effects.html" aria-current="page">Effects</a>
-      <a href="./#services">Services</a>
+      <a href="./">Home</a>
+      <a href="./#console">Console</a>
       <a href="./#brief">Book us</a>
+      <a href="./#clients">Client login</a>
     </nav>
   </div>
 </header>
@@ -141,7 +146,7 @@ footer { padding-block: 28px; color: var(--muted); font-size: 13px; }
     </div>
   </div>
 
-  <section class="band">
+  <section class="band fx-auth-band">
     <div class="wrap grid">
       <div id="designer-wrap" class="locked">
         <p class="eyebrow">Designer</p>
@@ -152,11 +157,12 @@ footer { padding-block: 28px; color: var(--muted); font-size: 13px; }
           <span id="auth-fields" style="display:contents">
             <label class="sr-only" for="a-email">Admin email</label><input id="a-email" type="email" autocomplete="username" placeholder="Admin email">
             <label class="sr-only" for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="current-password" placeholder="Password">
-            <button type="submit" class="btn ghost">Admin sign in</button>
+            <button type="submit" class="btn ghost" id="a-in">Admin sign in</button>
+            <button type="button" class="btn ghost" id="a-forgot">Forgot password</button>
           </span>
           <button type="button" class="btn ghost" id="a-out" hidden>Lock</button>
           <a class="btn ghost" id="a-visitors" href="./#console-clients" hidden style="text-decoration:none">Clients</a>
-          <span class="msg" id="a-msg" role="status">Anyone can try effects in the preview. Sign in to save them to the library.</span>
+          <span class="msg" id="a-msg" role="status">The effects designer is for Kings Lighting Design admins. Sign in with your admin email and password.</span>
         </form>
         <form class="designer" id="designer" novalidate>
           <div class="field full"><label for="f-name">Name</label><input type="text" id="f-name" maxlength="28"></div>
@@ -230,6 +236,7 @@ function kldTrack(name) {
 }
 </script>
 <script src="fx.js"></script>
+<script src="portal.js"></script>
 <script>
 (function () {
   const FX = window.KLD_FX;
@@ -320,26 +327,32 @@ function kldTrack(name) {
     $('designer-wrap').classList.toggle('locked', !isAdmin);
     document.querySelectorAll('.lock-me').forEach(b => { b.disabled = !isAdmin; });
     $('auth-fields').style.display = isAdmin ? 'none' : 'contents';
-    $('a-out').hidden = !isAdmin; $('a-visitors').hidden = !isAdmin; $('auth-h').textContent = isAdmin ? 'Admin' : 'Viewing only';
+    $('a-out').hidden = !isAdmin; $('a-visitors').hidden = !isAdmin; $('auth-h').textContent = isAdmin ? 'Admin' : 'Admins only';
+    document.documentElement.classList.toggle('fx-locked', !isAdmin);
   }
+  // Sign-in goes through Firebase, the same as the console.
+  const P = window.KLD_PORTAL;
+  function adminIn() { isAdmin = true; try { localStorage.setItem(FX.ADMIN_KEY, 'firebase'); } catch (err) {} $('a-msg').textContent = 'Signed in on this device.'; $('a-msg').classList.remove('err'); applyLock(); }
   $('auth').addEventListener('submit', async e => {
     e.preventDefault();
     const msg = $('a-msg');
-    if (!window.crypto || !crypto.subtle) { msg.textContent = 'This browser cannot check the password here. Open the site over https.'; msg.classList.add('err'); return; }
-    const wait = FX.failWait();
-    if (wait) { msg.textContent = 'Too many wrong tries. Wait ' + wait + ' seconds and try again.'; msg.classList.add('err'); return; }
-    const h = await FX.digest($('a-email').value, $('a-pass').value);
-    if (await FX.checkKey(h)) {
-      isAdmin = true; $('a-pass').value = ''; FX.clearFail(); try { localStorage.setItem(FX.ADMIN_KEY, h); } catch (err) {}
-      msg.textContent = 'Signed in on this device.'; msg.classList.remove('err'); applyLock();
-    } else { FX.noteFail(); msg.textContent = 'That email and password do not match an approved admin. Check both and try again.'; msg.classList.add('err'); }
+    if (!P) { msg.textContent = 'Sign-in could not load. Check your internet and reload the page.'; msg.classList.add('err'); return; }
+    $('a-in').disabled = true; msg.textContent = 'Signing in…'; msg.classList.remove('err');
+    try { await P.consoleLogin($('a-email').value, $('a-pass').value); $('a-pass').value = ''; adminIn(); }
+    catch (err) { msg.textContent = (err && err.text) || 'Sign-in did not work. Try again.'; msg.classList.add('err'); }
+    $('a-in').disabled = false;
   });
-  $('a-out').addEventListener('click', () => { isAdmin = false; try { localStorage.removeItem(FX.ADMIN_KEY); } catch (err) {} $('a-msg').textContent = 'Locked.'; applyLock(); });
-  let storedKey = null; try { storedKey = localStorage.getItem(FX.ADMIN_KEY); } catch (err) {}
-  if (FX.isAdminKey(storedKey)) {
-    isAdmin = true; $('a-msg').textContent = 'Signed in on this device.';
-    // Someone the owner has since removed is signed out.
-    if (storedKey !== FX.ADMIN_HASH) FX.checkKey(storedKey).then(r => { if (!r) { isAdmin = false; try { localStorage.removeItem(FX.ADMIN_KEY); } catch (err) {} $('a-msg').textContent = 'Your admin access has been removed.'; applyLock(); } });
+  $('a-forgot').addEventListener('click', async () => {
+    const msg = $('a-msg'), em = $('a-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = 'Type your admin email first, then press Forgot password.'; msg.classList.add('err'); return; }
+    try { await P.resetPassword(em); msg.textContent = 'If that email has a login, a reset link is on its way. Check Spam too.'; msg.classList.remove('err'); }
+    catch (err) { msg.textContent = 'Could not send the reset email.'; msg.classList.add('err'); }
+  });
+  $('a-out').addEventListener('click', () => { isAdmin = false; try { localStorage.removeItem(FX.ADMIN_KEY); } catch (err) {} if (P) P.adminSignedOut(); $('a-msg').textContent = 'Locked.'; applyLock(); });
+  if (P) {
+    $('a-msg').textContent = 'Checking your sign-in…';
+    P.consoleSession().then(role => { if (role) adminIn(); else $('a-msg').textContent = 'The effects designer is for Kings Lighting Design admins. Sign in with your admin email and password.'; },
+      () => { $('a-msg').textContent = 'Could not check your sign-in. Check your internet and reload.'; });
   }
   applyLock();
 

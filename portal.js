@@ -143,7 +143,11 @@
   // ---------- Public client page (#clients) ----------
   let clientMe = null;
   function cpSay(t, bad) { const m = $('cp-msg'); if (!m) return; m.textContent = t || ''; m.classList.toggle('bad', !!bad); }
-  function cpShow(which) { ['cp-signin', 'cp-pending', 'cp-home', 'cp-admin'].forEach(id => { if ($(id)) $(id).hidden = id !== which; }); }
+  function cpShow(which) {
+    ['cp-signin', 'cp-pending', 'cp-home', 'cp-admin'].forEach(id => { if ($(id)) $(id).hidden = id !== which; });
+    if ($('clients')) $('clients').classList.toggle('cp-wide', which === 'cp-home');  // documents get the full width
+    const sec = document.querySelector('.cp-secure'); if (sec) sec.hidden = which !== 'cp-signin';
+  }
   function cpMode(create) {
     $('cp-form').dataset.mode = create ? 'create' : 'signin';
     $('cp-name-f').hidden = !create; $('cp-pass2-f').hidden = !create;
@@ -266,21 +270,29 @@
   }
   async function adminConnect(email, pass) {
     await ensure();
-    let u = auth.currentUser;
-    if (!u || u.email.toLowerCase() !== email) {
+    let u = null, made = false;
+    // The password is always checked, even if this device already has a session for the email.
+    {
       try { u = (await auth.signInWithEmailAndPassword(email, pass)).user; }
       catch (e) {
         if (!/invalid-credential|invalid-login-credentials|user-not-found/.test(e.code || '')) throw e;
         // First time: make the portal account with the same email and password as the console sign-in.
-        try { u = (await auth.createUserWithEmailAndPassword(email, pass)).user; }
+        try { u = (await auth.createUserWithEmailAndPassword(email, pass)).user; made = true; }
         catch (e2) { if (e2.code === 'auth/email-already-in-use') throw Object.assign(new Error('pw'), { code: 'kld/other-password' }); throw e2; }
       }
+    }
+    // Only approved emails get an admin login; an account made just now for anyone else is removed again.
+    if (!(await isAdminUser(u))) {
+      if (made) { try { await u.delete(); } catch (e) {} }
+      await auth.signOut();
+      throw Object.assign(new Error('notadmin'), { code: 'kld/not-admin' });
     }
     // Admin emails must be verified once (the security rules check it), so nobody can pose as an admin's email.
     if (!u.emailVerified) {
       await u.reload(); u = auth.currentUser;
       if (!u.emailVerified) {
         if (!sessionStorage.getItem('kld-cp-verify-sent')) { await u.sendEmailVerification(); sessionStorage.setItem('kld-cp-verify-sent', '1'); }
+        await auth.signOut();  // no half-finished session stays behind
         throw Object.assign(new Error('verify'), { code: 'kld/verify' });
       }
       await u.getIdToken(true);
@@ -414,7 +426,43 @@
     };
   }
 
+  // ---------- Console sign-in: the console and Effects page are for admins only, checked by Firebase ----------
+  // Admins are the main admin plus the emails in /admins, each with a verified email.
+  const roleOf = u => u.email.toLowerCase() === OWNER ? 'owner' : 'team';
+  async function consoleLogin(email, pass) {
+    email = String(email || '').trim().toLowerCase();
+    try { await adminConnect(email, pass); return roleOf(auth.currentUser); }
+    catch (e) {
+      const c = (e && e.code) || '';
+      const text = c === 'kld/verify' ? 'One-time step: we sent a verification link to ' + email + '. Open it (check Spam too), then sign in again.'
+        : c === 'kld/not-admin' ? 'That account is not an approved admin. Ask Kings Lighting Design to add your email in Access.'
+        : c === 'kld/other-password' ? 'That email and password do not match. Try again or press "Forgot password".'
+        : adminErr(e);
+      throw Object.assign(new Error(text), { code: c, text });
+    }
+  }
+  // Is someone already signed in on this device as an admin? Resolves 'owner', 'team' or null.
+  async function consoleSession() {
+    await ensure();
+    const u = await new Promise(res => { const off = auth.onAuthStateChanged(x => { off(); res(x); }); });
+    if (!u || !u.emailVerified || !(await isAdminUser(u))) return null;
+    adminOn = true; flushAdmins();
+    return roleOf(u);
+  }
+  async function resetPassword(email) { await ensure(); await auth.sendPasswordResetEmail(String(email || '').trim()); }
+  async function listAdmins() {
+    await ensure();
+    const snap = await db.collection('admins').get();
+    return snap.docs.map(d => Object.assign({ email: d.id }, d.data()));
+  }
+  async function addAdmin(email, name) {
+    email = String(email || '').trim().toLowerCase(); await ensure();
+    await db.collection('admins').doc(email).set({ name: String(name || '').slice(0, 60), by: auth.currentUser ? auth.currentUser.email : '', at: fb.firestore.FieldValue.serverTimestamp() });
+  }
+  async function removeAdmin(email) { await ensure(); await db.collection('admins').doc(String(email).toLowerCase()).delete(); }
+
   window.KLD_PORTAL = {
+    consoleLogin, consoleSession, resetPassword, listAdmins, addAdmin, removeAdmin,
     remote,
     openClientPage: initClientPage,
     openAdmin,
