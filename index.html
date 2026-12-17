@@ -172,6 +172,35 @@ a { color: inherit; }
 .lesson li.done::marker { content: '✓  '; }
 .lesson .hint { font: 12.5px/1.45 var(--f-body); color: var(--sel); }
 .lesson.active { border-color: var(--sel); }
+.lesson.complete h4 small { color: #7FD08A; }
+.lesson .l-about { font: 12.5px/1.45 var(--f-body); color: var(--stage-muted); }
+.lesson .l-bar, .coach .co-bar { height: 4px; background: var(--c-edge); border-radius: 2px; overflow: hidden; }
+.lesson .l-bar i, .coach .co-bar i { display: block; height: 100%; background: #7FD08A; transition: width .4s; }
+/* The coach floats over the page, so the lesson is always in sight while you work. */
+.coach { position: fixed; left: 16px; bottom: 16px; z-index: 60; width: min(380px, calc(100vw - 32px)); background: #0E1117; color: var(--stage-fg, #E9EBEF);
+  border: 1px solid var(--sel, #F0A24A); border-radius: 6px; box-shadow: 0 16px 40px rgba(0, 0, 0, .5); font: 14px/1.45 var(--f-body, system-ui); }
+.coach[hidden] { display: none; }
+.coach .co-head { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px 8px; }
+.coach .co-head b { font: 600 13px var(--f-body, system-ui); color: var(--sel, #F0A24A); }
+.coach .co-head span { font: 11px var(--f-mono, monospace); color: var(--stage-muted, #8E95A3); }
+.coach .co-head button { margin-left: auto; font: 11px var(--f-mono, monospace); color: var(--stage-muted, #8E95A3); background: none; border: 1px solid var(--c-edge, #2A303C); border-radius: 3px; padding: 2px 8px; cursor: pointer; }
+.coach .co-bar { margin: 0 12px; }
+.coach .co-body { padding: 10px 12px 12px; display: grid; gap: 8px; }
+.coach p { margin: 0; }
+.coach .co-do { font-size: 15.5px; font-weight: 600; }
+.coach .co-why { color: var(--stage-muted, #8E95A3); font-size: 13px; }
+.coach .co-hint { color: var(--sel, #F0A24A); font-size: 13px; }
+.coach .co-act { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.coach .co-sp { flex: 1; }
+.coach.co-small .co-body { display: none; }
+.coach.co-tick { border-color: #7FD08A; box-shadow: 0 0 0 3px rgba(127, 208, 138, .35), 0 16px 40px rgba(0, 0, 0, .5); }
+.coach.co-tick .co-do::before { content: '✓ '; color: #7FD08A; }
+.coach.co-finished .co-do { color: #7FD08A; }
+.train-target { outline: 3px solid var(--sel, #F0A24A) !important; outline-offset: 3px; border-radius: 4px; animation: train-pulse 1.6s ease-in-out infinite; position: relative; z-index: 5; }
+.train-flash { animation: train-pulse .35s ease-in-out 4; }
+@keyframes train-pulse { 0%, 100% { outline-color: var(--sel, #F0A24A); } 50% { outline-color: rgba(240, 162, 74, .25); } }
+@media (max-width: 720px) { .coach { left: 8px; right: 8px; bottom: 8px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .train-target, .train-flash { animation: none; } }
 /* Access, bookings, checklist, request access */
 .admin-panel .pf-item select { font: 13px var(--f-mono); color: var(--stage-fg); background: var(--c-panel); border: 1px solid var(--c-edge); border-radius: 3px; padding: 6px 8px; color-scheme: dark; width: 100%; }
 .admin-panel .pf-item label { display: grid; gap: 3px; font: 11px var(--f-mono); color: var(--stage-muted); }
@@ -199,9 +228,6 @@ a { color: inherit; }
 .whatsnew p { margin: 0; color: var(--stage-muted); }
 .whatsnew ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 .ver { font: 11px var(--f-mono); color: var(--stage-muted); border: 1px solid var(--c-edge); border-radius: 3px; padding: 1px 6px; margin-left: 6px; }
-.train-banner { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 6; background: rgba(9, 11, 16, .92); border: 1px solid var(--sel); border-radius: 4px; padding: 8px 12px; font: 13px/1.45 var(--f-body); color: var(--stage-fg); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; pointer-events: auto; }
-.train-banner b { color: var(--sel); font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
-.train-banner button { margin-left: auto; font: 11px var(--f-mono); color: var(--stage-fg); background: transparent; border: 1px solid var(--c-edge); border-radius: 3px; padding: 3px 8px; cursor: pointer; }
 /* Client portal */
 html:not(.view-clients) #clients { display: none !important; }
 .view-clients .stage, .view-clients section.band:not(#clients) { display: none !important; }
@@ -741,7 +767,7 @@ Walk-out</textarea>
           </div>
 
           <div class="ap-pane" data-pane="train" role="tabpanel" hidden>
-            <div class="ap-sec"><b class="patch-h">Training</b><span class="ap-note">Short hands-on lessons for volunteers. Each step ticks itself off when you do it on the console.</span></div>
+            <div class="ap-sec"><b class="patch-h">Training</b><span class="ap-note">Hands-on lessons for volunteers, about 25 minutes in all. Start one and a coach stays on screen: it takes you to each button, explains what it is for, and ticks the step off when you do it. Start with the tour.</span><span class="ap-note" id="train-sum"></span><button type="button" class="cbtn" id="train-reset">Reset progress</button></div>
             <div class="train" id="train"></div>
           </div>
 
@@ -895,16 +921,17 @@ Walk-out</textarea>
 
           <div class="ap-pane" data-pane="new" role="tabpanel" hidden>
             <div class="whatsnew">
-              <h3>Kings Lighting Console 2.3</h3>
+              <h3>Kings Lighting Console 2.4</h3>
               <p>A big update to the console and the admin tools. Everything here is for admins only; visitors see the results.</p>
               <ul>
                 <li><b>Service plan.</b> Paste a Planning Center order of service and get a full cue list and slide deck.</li>
                 <li><b>Music.</b> Load a song, drop cue points on the waveform, and the lights and screens follow the track.</li>
                 <li><b>Controllers.</b> Run the console from a USB MIDI fader board, or from your phone as a wireless Go button.</li>
-                <li><b>Training.</b> Step-by-step lessons for volunteers that tick off as they work the console.</li>
+                <li><b>Training.</b> Seven hands-on lessons for volunteers. A coach stays on screen, takes you to each control and ticks steps off as you do them.</li>
                 <li><b>Room.</b> Set seat rows, seating width, stage width and bar heights to match a real venue.</li>
                 <li><b>Paperwork.</b> Download a numbered light plot and a fixture list straight from the rig.</li>
                 <li><b>Website.</b> The booking form can email you, a new lighting estimate tool turns visitors into leads, and you can add your own portfolio and testimonials.</li>
+                <li><b>Training coach and site assistant (2.4).</b> Training has seven hands-on lessons. A coach stays on screen, scrolls to and lights up each button or fader, explains what it is for, and ticks the step off when you do it. Visitors get an "Ask us" assistant that answers common questions and emails their messages to the studio.</li>
                 <li><b>Firebase sign-in (2.3).</b> The console and Effects page are now for admins only, and admins sign in through Firebase. Add or remove admins in Access. The phone remote now runs through Firebase too, so it no longer stalls on "waiting for the console".</li>
                 <li><b>TV studio (2.2).</b> A third venue: a late-night talk show set with a desk, guest sofa, band stage, studio cameras, an LED video wall, audience monitors and ON AIR and APPLAUSE signs, plus a 15-cue taping. Pick it in the Venue menu on the Set bar.</li>
                 <li><b>Access (2.1).</b> Approve other people's emails so they can sign in with their own password, and remove them any time. Auto-lock for shared computers, and a pause after too many wrong passwords.</li>
@@ -1290,8 +1317,27 @@ Walk-out</textarea>
   <div class="pip-bar"><span class="pip-cue" id="pip-cue"></span><span class="pip-btns"><button type="button" id="pip-back">Back</button><button type="button" class="go" id="pip-go">Go</button><button type="button" id="pip-up" title="Scroll back to the console">Console</button><button type="button" id="pip-x" title="Hide the floating stage" aria-label="Hide the floating stage">✕</button></span></div>
   <div class="pip-stage" id="pip-stage"></div>
 </aside>
+<div class="coach" id="coach" role="dialog" aria-label="Training coach" aria-live="polite" hidden>
+  <div class="co-head"><b id="co-title"></b><span id="co-count"></span><button type="button" id="co-min">Hide</button></div>
+  <div class="co-bar"><i id="co-bar"></i></div>
+  <div class="co-body">
+    <p class="co-do" id="co-do"></p>
+    <p class="co-why" id="co-why"></p>
+    <p class="co-hint" id="co-hint" hidden></p>
+    <div class="co-act">
+      <button type="button" class="cbtn go" id="co-ok">Got it ▸</button>
+      <button type="button" class="cbtn go" id="co-next" hidden>Next lesson ▸</button>
+      <button type="button" class="cbtn" id="co-show">Show me</button>
+      <button type="button" class="cbtn" id="co-hint-b">Hint</button>
+      <span class="co-sp"></span>
+      <button type="button" class="cbtn" id="co-back">◂ Back</button>
+      <button type="button" class="cbtn" id="co-skip">Skip</button>
+      <button type="button" class="cbtn warn" id="co-stop">Stop</button>
+    </div>
+  </div>
+</div>
 <footer>
-  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.3</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it. <a href="#console" class="admin-link">Studio admin sign-in</a></span></div>
+  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.4</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it. <a href="#console" class="admin-link">Studio admin sign-in</a></span></div>
 </footer>
 
 <script>
@@ -1314,6 +1360,7 @@ function kldTrack(name) {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="fx.js"></script>
 <script src="portal.js"></script>
+<script src="assistant.js" defer></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -4462,75 +4509,165 @@ function kldTrack(name) {
   setInterval(remStatus, 800);
   adminHooks.push(() => { if (lsGet('kld-remote-on', false) && !remIsOn()) remOn(true); });
 
-  // ---- 2. Volunteer training ----
+  // ---- 2. Volunteer training: hands-on lessons with a coach that stays on screen ----
+  // Each step: do (what to do), why (what it is for), hint, target (the control to point at),
+  // and check (ticks the step off by itself). A step with no check has a "Got it" button instead.
+  const visible = sel => { const el = document.querySelector(sel); return !!(el && el.offsetParent); };
+  const progChanged = s => JSON.stringify(programmer) !== s.prog;
   const LESSONS = [
-    { id: 'run', title: 'Run a service', steps: [
-      ['Press Go to run the next cue.', s => curIdx > s.cur, 'Go is the big button under the cue list.'],
-      ['Press Back to return to the previous cue.', s => curIdx < s.cur, 'Back is next to Go.'],
-      ['Jump straight to any cue by clicking it in the cue list.', s => Math.abs(curIdx - s.cur) > 1, 'Click a row two or more cues away.'],
-      ['Hold Blinder hit to flash the audience blinders.', () => blindHit, 'Press and hold the button, then let go.'],
-      ['Bring the House fader up, as you would for walk-out.', s => masters.house > Math.min(90, s.house + 20), 'Drag the House fader up.']
+    { id: 'tour', title: 'Tour of the console', mins: 3, about: 'Where everything is, and what each part does.', steps: [
+      { do: 'This is the 3D stage. It shows exactly what the lights are doing.', why: 'Drag to walk around it, scroll to zoom, double-click to reset the view.', target: '#viewport' },
+      { do: 'This is the main cue list: the whole show, one look per row.', why: 'The highlighted row is the cue that is live right now.', target: '.cuelist' },
+      { do: 'Go runs the next cue. Back returns to the one before.', why: 'During a service, Go is almost the only button you need.', target: '.go-row' },
+      { do: 'These are the faders. House is the room lights, Fog is the haze, GM is every light at once.', why: 'Faders work on top of the cue, so you can adjust live without changing the show.', target: '#faders' },
+      { do: 'Groups and presets: one click picks a set of lights, a colour or a position.', why: 'This is how looks are built quickly.', target: '#pool-groups' },
+      { do: 'The programmer: the encoders change whatever lights you have selected.', why: 'Changes here stay "in the programmer" until you Store them or press Clear.', target: '#encs' },
+      { do: 'The stage toolbar: camera, aim, set pieces, cyc, rave, confetti and more.', why: 'Hover any button to see what it does.', target: '#tool-move' }
     ] },
-    { id: 'look', title: 'Make and save a look', steps: [
-      ['Select some lights: click a group, a row in the fixture sheet or a number on the stage.', () => selection.length > 0, 'Groups are above the encoders.'],
-      ['Change them: turn the Dimmer encoder or click a colour.', () => Object.keys(programmer).length > 0, 'Drag an encoder up or down.'],
-      ['Press Store to save the look as a new cue.', s => cues.length > s.cues, 'Store is next to Go.'],
-      ['Undo it with Ctrl+Z (or the Undo button).', s => redoStack.length > s.redo, 'Everything can be undone.']
+    { id: 'run', title: 'Run a service', mins: 4, about: 'Everything a volunteer needs on a Sunday.', steps: [
+      { do: 'Press Go to run the next cue.', why: 'Wait for your cue from the stage, then press it once. The lights fade over the cue time.', hint: 'Go is the big green button under the cue list.', target: '#b-go', check: s => curIdx > s.cur },
+      { do: 'Press Go again for the following cue.', why: 'Each press moves one row down the list.', target: '#b-go', check: s => curIdx > s.cur },
+      { do: 'Press Back to return to the cue before.', why: 'Use it if you went early. It fades back smoothly.', target: '#b-back', check: s => curIdx < s.cur },
+      { do: 'Jump straight to a cue: click a row two or more rows away in the cue list.', why: 'Handy when the order changes, like an extra song or skipping a section.', target: '#cue-body', check: s => Math.abs(curIdx - s.cur) > 1 },
+      { do: 'Hold "Blinder hit" for a second, then let go.', why: 'A flash of the audience blinders for a big moment. It stops when you let go.', target: '#b-blind', check: () => blindHit },
+      { do: 'Bring the House fader up, as you would at the end of the service.', why: 'House lights let people find their way out.', target: '#fd-house', check: s => masters.house > Math.min(90, s.house + 20) },
+      { do: 'Now bring House back down.', why: 'Always bring house down before the first cue of the service.', target: '#fd-house', check: s => masters.house < s.house - 20 },
+      { do: 'Pull the GM (grand master) fader all the way down: a full blackout.', why: 'For emergencies or a dramatic moment, GM takes every light out at once.', target: '#fd-gm', check: () => masters.gm < 5 },
+      { do: 'Push GM back up to full.', why: 'If the stage ever goes dark unexpectedly, check GM first.', target: '#fd-gm', check: () => masters.gm > 95 }
     ] },
-    { id: 'screens', title: 'Screens and IMAG', church: true, steps: [
-      ['Put the IMAG camera on the side screens.', () => screenLive.mode === 'imag', 'IMAG camera is in the Screens bar.'],
-      ['Go back to slides with Next slide.', () => screenLive.mode === 'slide', 'Next ▸ is in the Screens bar.'],
-      ['Clear the screens with Black.', () => screenLive.mode === 'black', 'Black hides everything on the screens.']
+    { id: 'look', title: 'Build and save a look', mins: 5, about: 'Pick lights, change them, store a new cue.', steps: [
+      { do: 'Select some lights: click a group.', why: 'Groups are the fastest way to pick lights. You can also click numbers on the stage.', target: '#pool-groups', check: () => selection.length > 0 },
+      { do: 'Change them: drag the Dimmer encoder up or down.', why: 'Encoders change only the selected lights.', target: '#encs', check: s => progChanged(s) },
+      { do: 'Give them a colour: click a colour preset.', why: 'Presets keep colours consistent across the whole show.', target: '#pool-color', check: s => progChanged(s) },
+      { do: 'Press Store to save the look as a new cue.', why: 'It goes in after the live cue, with the fade time shown under the list.', target: '#b-store', check: s => cues.length > s.cues },
+      { do: 'Press Clear to empty the programmer.', why: 'Clear before you start the next look, so old changes do not sneak into it.', target: '#b-clear', check: () => Object.keys(programmer).length === 0 },
+      { do: 'Press Undo to take that stored cue back out.', why: 'Every change can be undone with Undo or Ctrl+Z.', target: '#b-undo', check: s => redoStack.length > s.redo }
     ] },
-    { id: 'movers', title: 'Moving lights and effects', steps: [
-      ['Select a moving light (a spot, wash or beam).', () => selection.some(id => byId[id] && TYPES[byId[id].type] && TYPES[byId[id].type].moving), 'The Spots group works.'],
-      ['Choose Aim on the stage toolbar.', () => toolMode === 'aim', 'Then click the floor to point the lights there.'],
-      ['Turn the Fog fader above 50.', () => masters.fog > 50, 'Fog makes the beams show.'],
-      ['Press Rave mode.', () => raveMode, 'Every light moves to the beat.'],
-      ['Press Rave mode again to turn it off.', () => !raveMode, 'The lights return to the cue.']
+    { id: 'cmd', title: 'Command line', mins: 3, about: 'Type commands like a grandMA operator.', steps: [
+      { do: 'Click in the CMD line and type: Fixture 1 Thru 6 At 75, then press Enter.', why: 'This selects lights 1 to 6 and sets them to 75%. It is the fastest way to work once you know your numbers.', target: '#cmd', check: s => selection.length >= 6 && progChanged(s) },
+      { do: 'Now type: Fixture 1 Thru 6 At 0, then press Enter.', why: 'The same lights, at zero.', target: '#cmd', check: s => progChanged(s) },
+      { do: 'Press Clear to throw those changes away.', why: 'Nothing was stored, so the show is unchanged.', target: '#b-clear', check: () => Object.keys(programmer).length === 0 }
+    ] },
+    { id: 'movers', title: 'Moving lights and effects', mins: 5, about: 'Positions, aiming, fog and effects.', steps: [
+      { do: 'Select a moving light group, such as Spots.', why: 'Only moving lights can pan, tilt and run position effects.', target: '#pool-groups', check: () => selection.some(id => byId[id] && TYPES[byId[id].type] && TYPES[byId[id].type].moving) },
+      { do: 'Click a position preset to point them somewhere.', why: 'Positions are saved places on stage: the pulpit, the band, the audience.', target: '#pool-pos', check: s => progChanged(s) },
+      { do: 'Choose Aim on the stage toolbar, then click the stage floor.', why: 'Aim points the selected lights at the spot you click.', target: '#tool-aim', check: () => toolMode === 'aim' },
+      { do: 'Turn the Fog fader above 50.', why: 'Haze is what makes beams visible in the air.', target: '#fd-fog', check: () => masters.fog > 50 },
+      { do: 'Start an effect: click one in the Effects pool.', why: 'Effects add movement: chases, waves, circles and colour bounces.', target: '#pool-fx', check: s => fxActive.size !== s.fx },
+      { do: 'Press Rave mode on the stage toolbar.', why: 'Every light moves to the beat. Great for the end of a youth night.', target: '#tool-rave', check: () => raveMode },
+      { do: 'Press Rave mode again to turn it off.', why: 'The lights go back to the cue.', target: '#tool-rave', check: () => !raveMode },
+      { do: 'Choose Orbit on the toolbar to get back to the normal camera.', why: 'Aim stays on until you change tools.', target: '#tool-move', check: () => toolMode === 'move' }
+    ] },
+    { id: 'stage', title: 'Stage and atmosphere', mins: 2, about: 'Cyc, curtain, confetti and the camera.', steps: [
+      { do: 'Press the Cyc button to fly the cyc (back wall) out.', why: 'The cyc is the big backdrop that colour washes light up.', target: '#tool-cyc', check: s => cycIn !== s.cyc },
+      { do: 'Press it again to bring the cyc back in.', target: '#tool-cyc', check: s => cycIn !== s.cyc },
+      { do: 'Press Curtain to shut the main curtain.', why: 'Use it for scene changes in a theater show.', target: '#tool-curtain', skip: () => !visible('#tool-curtain'), check: s => curtainOpen !== s.curtain },
+      { do: 'Press Curtain again to open it.', target: '#tool-curtain', skip: () => !visible('#tool-curtain'), check: s => curtainOpen !== s.curtain },
+      { do: 'Press Confetti for a celebration moment.', why: 'Save it for the big finish.', target: '#tool-confetti' },
+      { do: 'Press View to jump between camera angles.', why: 'See the stage from the back of the room, from the balcony and up close.', target: '#tool-view' }
+    ] },
+    { id: 'screens', title: 'Screens and IMAG', church: true, mins: 2, about: 'Slides, the live camera and black.', steps: [
+      { do: 'Put the IMAG camera on the side screens.', why: 'IMAG shows the live camera so the back rows can see faces.', target: '#scr-imag', check: () => screenLive.mode === 'imag' },
+      { do: 'Go back to slides with Next.', why: 'Next steps through the slide deck: lyrics, announcements and countdowns.', target: '#scr-next', check: () => screenLive.mode === 'slide' },
+      { do: 'Clear the screens with Black.', why: 'Black for prayer, or when nothing should be on the screens.', target: '#scr-black', check: () => screenLive.mode === 'black' }
     ] }
   ].filter(L => !L.church || SCREENS);
-  let trainProg = lsGet('kld-train', {}), trainAct = null, trainBase = null, trainStep = 0;
-  const trainSnap = () => ({ cur: curIdx, cues: cues.length, redo: redoStack.length, house: masters.house });
-  let trainBanner = null;
+  let trainProg = lsGet('kld-train', {}), trainAct = null, trainBase = null, trainStep = 0, trainLit = null, trainDoneAt = 0;
+  const trainSnap = () => ({ cur: curIdx, cues: cues.length, redo: redoStack.length, house: masters.house, prog: JSON.stringify(programmer), fx: fxActive.size, cyc: cycIn, curtain: curtainOpen });
   function trainRender() {
     const box = $('train'); box.innerHTML = '';
+    const total = LESSONS.length, finished = LESSONS.filter(L => (trainProg[L.id] || 0) >= L.steps.length).length;
+    $('train-sum').textContent = finished + ' of ' + total + ' lessons done';
     LESSONS.forEach(L => {
-      const done = Math.min(trainProg[L.id] || 0, L.steps.length), act = trainAct === L;
-      const el = document.createElement('div'); el.className = 'lesson' + (act ? ' active' : '');
-      el.innerHTML = '<h4>' + esc(L.title) + '<small>' + (done >= L.steps.length ? 'Done ✓' : done + ' / ' + L.steps.length) + '</small></h4><ol>' +
-        L.steps.map((s, i) => '<li class="' + (act ? (i < trainStep ? 'done' : i === trainStep ? 'now' : '') : (i < done ? 'done' : '')) + '">' + esc(s[0]) + '</li>').join('') + '</ol>' +
-        (act && L.steps[trainStep] ? '<span class="hint">' + esc(L.steps[trainStep][2]) + '</span>' : '') +
-        '<div class="ap-sec"><button type="button" class="cbtn' + (act ? ' warn' : ' go') + '">' + (act ? 'Stop lesson' : done >= L.steps.length ? 'Do it again' : done ? 'Start over' : 'Start lesson') + '</button></div>';
-      el.querySelector('button').addEventListener('click', () => trainStart(act ? null : L));
+      const done = Math.min(trainProg[L.id] || 0, L.steps.length), act = trainAct === L, all = done >= L.steps.length;
+      const el = document.createElement('div'); el.className = 'lesson' + (act ? ' active' : '') + (all ? ' complete' : '');
+      el.innerHTML = '<h4>' + esc(L.title) + '<small>' + (all ? 'Done ✓' : done + ' / ' + L.steps.length) + '</small></h4>' +
+        '<span class="l-about">' + esc(L.about) + ' About ' + L.mins + ' min.</span>' +
+        '<div class="l-bar"><i style="width:' + Math.round(done / L.steps.length * 100) + '%"></i></div>' +
+        '<ol>' + L.steps.map((st, i) => '<li class="' + (i < done ? 'done' : '') + '">' + esc(st.do) + '</li>').join('') + '</ol>' +
+        '<div class="ap-sec"><button type="button" class="cbtn' + (act ? ' warn' : ' go') + '">' + (act ? 'Stop lesson' : all ? 'Do it again' : done ? 'Continue' : 'Start lesson') + '</button></div>';
+      el.querySelector('button').addEventListener('click', () => act ? trainStart(null) : trainStart(L, all ? 0 : done));
       box.appendChild(el);
     });
   }
-  function trainBannerSet() {
-    if (!trainAct) { if (trainBanner) { trainBanner.remove(); trainBanner = null; } return; }
-    if (!trainBanner) {
-      trainBanner = document.createElement('div'); trainBanner.className = 'train-banner'; trainBanner.setAttribute('aria-live', 'polite');
-      $('viewport').appendChild(trainBanner);
+  // Point at the control for this step: highlight it and scroll it into view, so nobody has to hunt for it.
+  function trainPoint(scroll) {
+    if (trainLit) { trainLit.classList.remove('train-target'); trainLit = null; }
+    const st = trainAct && trainAct.steps[trainStep]; if (!st || !st.target) return;
+    let el = document.querySelector(st.target); if (!el) return;
+    el = el.closest('.fader') || el;
+    el.classList.add('train-target'); trainLit = el;
+    if (scroll) {
+      const r = el.getBoundingClientRect(), coach = $('coach').getBoundingClientRect();
+      const hidden = r.top < 70 || r.bottom > Math.min(innerHeight, coach.top) - 10;
+      if (hidden) {
+        const room = Math.min(innerHeight, coach.top) - 80;
+        window.scrollBy({ top: r.top - 80 - Math.max(0, (room - r.height) / 2), behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
     }
-    const s = trainAct.steps[trainStep];
-    trainBanner.innerHTML = '<b>' + esc(trainAct.title) + ' · ' + (trainStep + 1) + '/' + trainAct.steps.length + '</b><span>' + esc(s ? s[0] : 'Lesson complete. Well done!') + '</span><button type="button">' + (s ? 'Stop' : 'Close') + '</button>';
-    trainBanner.querySelector('button').addEventListener('click', () => trainStart(null));
   }
-  function trainStart(L) {
-    trainAct = L; trainStep = 0; trainBase = trainSnap();
-    if (L) { trainProg[L.id] = 0; lsSet('kld-train', trainProg); fb('Lesson: ' + L.title + '. Follow the steps at the bottom of the stage'); kldTrack('admin/training-' + L.id); }
-    trainRender(); trainBannerSet();
+  function trainCoach() {
+    const c = $('coach');
+    document.documentElement.classList.toggle('is-training', !!trainAct);
+    if (!trainAct) { c.hidden = true; if (trainLit) { trainLit.classList.remove('train-target'); trainLit = null; } return; }
+    c.hidden = false;
+    const L = trainAct, st = L.steps[trainStep], n = L.steps.length;
+    $('co-title').textContent = L.title;
+    $('co-count').textContent = st ? 'Step ' + (trainStep + 1) + ' of ' + n : 'Done';
+    $('co-bar').style.width = Math.round(Math.min(trainStep, n) / n * 100) + '%';
+    $('co-do').textContent = st ? st.do : 'Lesson complete. Nice work!';
+    $('co-why').textContent = st ? (st.why || '') : (LESSONS[LESSONS.indexOf(L) + 1] ? 'Next up: ' + LESSONS[LESSONS.indexOf(L) + 1].title + '.' : 'You have finished every lesson.');
+    $('co-why').hidden = !$('co-why').textContent;
+    $('co-hint').textContent = st && st.hint ? st.hint : ''; $('co-hint').hidden = true;
+    $('co-hint-b').hidden = !(st && st.hint);
+    $('co-ok').hidden = !st || !!st.check;
+    $('co-show').hidden = !st || !st.target;
+    $('co-back').disabled = trainStep === 0;
+    $('co-skip').hidden = !st;
+    $('co-next').hidden = !!st || !LESSONS[LESSONS.indexOf(L) + 1];
+    $('co-stop').textContent = st ? 'Stop' : 'Close';
+    c.classList.toggle('co-finished', !st);
   }
+  function trainGo(i, scroll) {
+    trainStep = i;
+    // Steps that do not apply here (for example the curtain in a church) are passed over.
+    while (trainAct.steps[trainStep] && trainAct.steps[trainStep].skip && trainAct.steps[trainStep].skip()) trainStep++;
+    trainBase = trainSnap();
+    trainProg[trainAct.id] = Math.max(trainProg[trainAct.id] || 0, trainStep); lsSet('kld-train', trainProg);
+    trainCoach(); trainPoint(scroll); trainRender();
+  }
+  function trainStart(L, from) {
+    trainAct = L;
+    if (!L) { trainCoach(); trainRender(); return; }
+    if (!from) { trainProg[L.id] = 0; lsSet('kld-train', trainProg); }
+    if (toolMode !== 'move' && L.id !== 'movers') setTool('move');
+    kldTrack('admin/training-' + L.id);
+    trainGo(from || 0, true);
+  }
+  $('co-ok').addEventListener('click', () => trainGo(trainStep + 1, true));
+  $('co-skip').addEventListener('click', () => trainGo(trainStep + 1, true));
+  $('co-back').addEventListener('click', () => { let i = trainStep - 1; while (i > 0 && trainAct.steps[i].skip && trainAct.steps[i].skip()) i--; trainGo(Math.max(0, i), true); });
+  $('co-show').addEventListener('click', () => { trainPoint(true); if (trainLit) { trainLit.classList.remove('train-flash'); void trainLit.offsetWidth; trainLit.classList.add('train-flash'); } });
+  $('co-hint-b').addEventListener('click', () => { $('co-hint').hidden = !$('co-hint').hidden; });
+  $('co-stop').addEventListener('click', () => trainStart(null));
+  $('co-next').addEventListener('click', () => { const nx = LESSONS[LESSONS.indexOf(trainAct) + 1]; if (nx) trainStart(nx, 0); });
+  $('co-min').addEventListener('click', () => { $('coach').classList.toggle('co-small'); $('co-min').textContent = $('coach').classList.contains('co-small') ? 'Show' : 'Hide'; });
+  $('train-reset').addEventListener('click', () => { trainProg = {}; lsSet('kld-train', trainProg); trainStart(null); fb('Training progress cleared'); });
   setInterval(() => {
     if (!trainAct || !isAdmin) return;
-    const s = trainAct.steps[trainStep]; if (!s) return;
-    let ok = false; try { ok = s[1](trainBase); } catch (e) {}
-    if (!ok) return;
-    trainStep++; trainBase = trainSnap();
-    trainProg[trainAct.id] = trainStep; lsSet('kld-train', trainProg);
-    if (trainStep >= trainAct.steps.length) { fb('Lesson complete: ' + trainAct.title); setTimeout(() => { if (trainAct && trainStep >= trainAct.steps.length) trainStart(null); }, 5000); }
-    trainRender(); trainBannerSet();
-  }, 300);
+    const st = trainAct.steps[trainStep]; if (!st || !st.check) return;
+    let ok = false; try { ok = st.check(trainBase); } catch (e) {}
+    if (!ok || Date.now() - trainDoneAt < 900) return;
+    trainDoneAt = Date.now();
+    // A short tick so the volunteer sees it worked, then on to the next step.
+    $('coach').classList.add('co-tick'); setTimeout(() => $('coach').classList.remove('co-tick'), 700);
+    const next = trainStep + 1;
+    setTimeout(() => {
+      if (!trainAct) return;
+      trainGo(next, true);
+      if (trainStep >= trainAct.steps.length) { trainProg[trainAct.id] = trainAct.steps.length; lsSet('kld-train', trainProg); fb('Lesson complete: ' + trainAct.title); trainRender(); }
+    }, 650);
+  }, 250);
   paneHooks.train = trainRender;
 
   // ---- 3. Room ----
