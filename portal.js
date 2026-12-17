@@ -458,6 +458,27 @@
   async function addAdmin(email, name) {
     email = String(email || '').trim().toLowerCase(); await ensure();
     await db.collection('admins').doc(email).set({ name: String(name || '').slice(0, 60), by: auth.currentUser ? auth.currentUser.email : '', at: fb.firestore.FieldValue.serverTimestamp() });
+    return inviteAdmin(email);
+  }
+  // Sets up the new admin's Firebase account straight away and emails them a link to choose their password.
+  // A second, short-lived Firebase app does it, so the admin doing the inviting stays signed in.
+  // Returns 'invited' (new account, email sent), 'existing' (they already have an account: same password works) or 'manual'.
+  async function inviteAdmin(email) {
+    let app2 = null;
+    try {
+      app2 = fb.initializeApp(CONFIG, 'kld-invite-' + Date.now());
+      const a2 = app2.auth();
+      const emu = window.KLD_FB_EMU; if (emu) a2.useEmulator(emu.auth);
+      const rnd = new Uint8Array(24); crypto.getRandomValues(rnd);
+      const temp = Array.from(rnd, b => b.toString(16).padStart(2, '0')).join('') + 'Aa1!';
+      try { await a2.createUserWithEmailAndPassword(email, temp); }
+      catch (e) { if (e.code === 'auth/email-already-in-use') return 'existing'; throw e; }
+      await a2.signOut();
+      const back = { url: location.origin + location.pathname.replace(/[^/]*$/, '') + '#console' };
+      try { await a2.sendPasswordResetEmail(email, back); } catch (e) { await a2.sendPasswordResetEmail(email); }
+      return 'invited';
+    } catch (e) { return 'manual'; }
+    finally { if (app2) app2.delete().catch(() => {}); }
   }
   async function removeAdmin(email) { await ensure(); await db.collection('admins').doc(String(email).toLowerCase()).delete(); }
 

@@ -893,14 +893,14 @@ Walk-out</textarea>
           <div class="ap-pane" data-pane="access" role="tabpanel" hidden>
             <div class="ap-sec"><b class="patch-h">Signed in as</b><span id="ac-who"></span></div>
             <div class="ap-group" id="ac-owner">
-              <div class="ap-sec"><b class="patch-h">Approved admins</b><span class="ap-note">Only you and the emails you approve here can sign in as admin. Each person signs in with their own email and password, and is a full admin: they can change and save the show and approve or remove other admins. The main admin can never be removed. An approval reaches other computers once you publish: Show → Download show file, then upload it to GitHub as <code>show.json</code>. Emails are published hidden (for example <code>sa•••@gmail.com</code>), and passwords are never stored.</span></div>
+              <div class="ap-sec"><b class="patch-h">Approved admins</b><span class="ap-note">Only you and the emails you approve here can sign in as admin. Each person has their own email and password and is a full admin: they can change and save the show and approve or remove other admins. The main admin can never be removed. Approvals are stored in Firebase, so they work everywhere straight away.</span></div>
               <div class="pf-list" id="ac-list"></div>
               <div class="ap-sec">
                 <b class="patch-h">Add an admin</b>
                 <label class="sr-only" for="ac-name">Name</label><input type="text" id="ac-name" placeholder="Name" autocomplete="off">
                 <label class="sr-only" for="ac-email">Email</label><input type="email" id="ac-email" placeholder="Their email" autocomplete="off">
                 <button type="button" class="cbtn go" id="ac-add">Approve this email</button>
-                <span class="ap-note">Then send them this link. The first time they sign in, the password they type becomes theirs, and Firebase emails them a one-time link to confirm the address.</span>
+                <span class="ap-note">Approving sets up their admin account automatically: Firebase emails them a link to choose their password (tell them to check spam), then they sign in at the Console. If they already have an account here, they just sign in with their usual password. You can also send them this link:</span>
                 <input type="text" id="ac-link" readonly aria-label="Admin sign-in link"><button type="button" class="cbtn" id="ac-link-copy">Copy link</button>
               </div>
             </div>
@@ -4920,7 +4920,13 @@ function kldTrack(name) {
     const n = $('ac-name').value.trim(), e = $('ac-email').value.trim().toLowerCase();
     if (!EMAIL_RE.test(e)) { fb('Type their email first', true); return; }
     if (e === OWNER_EMAIL) { fb('That is the main admin email; it can always sign in', true); return; }
-    try { await window.KLD_PORTAL.addAdmin(e, n); $('ac-name').value = $('ac-email').value = ''; fb(e + ' is approved. Send them the sign-in link'); }
+    fb('Approving ' + e + '…');
+    try {
+      const how = await window.KLD_PORTAL.addAdmin(e, n); $('ac-name').value = $('ac-email').value = '';
+      fb(how === 'invited' ? e + ' is an admin. Firebase emailed them a link to set their password, then they sign in at the Console'
+        : how === 'existing' ? e + ' is an admin. They already have an account, so they sign in at the Console with their usual password'
+        : e + ' is approved. Send them the sign-in link: they make their password the first time they sign in');
+    }
     catch (err) { fb('Could not approve them. Check your internet and try again', true); }
     acRender();
   });
