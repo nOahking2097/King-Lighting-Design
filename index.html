@@ -171,6 +171,77 @@ a { color: inherit; }
 .lesson li.done { color: #7FD08A; }
 .lesson li.done::marker { content: '✓  '; }
 .lesson .hint { font: 12.5px/1.45 var(--f-body); color: var(--sel); }
+/* ---- TV studio: production switcher, multiview and on-air graphics ---- */
+.switcher { border-top: 1px solid var(--stage-line); padding: 10px 12px 14px; display: grid; gap: 10px; background: #08090C; }
+.sw-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.sw-onair { font: 700 11px var(--f-mono); letter-spacing: .12em; padding: 3px 8px; border-radius: 3px; border: 1px solid #3a1414; color: #6b2a2a; }
+.sw-onair.on { background: #C8161B; border-color: #ff4a4a; color: #fff; box-shadow: 0 0 14px rgba(255, 40, 40, .45); }
+.sw-tc { font: 600 15px var(--f-mono); color: #E9EBEF; letter-spacing: .06em; background: #000; border: 1px solid var(--c-edge); padding: 2px 8px; border-radius: 3px; }
+.sw-tg { display: inline-flex; gap: 6px; align-items: center; font: 12px var(--f-mono); color: var(--stage-muted); cursor: pointer; }
+.sw-tg input { accent-color: var(--sel); }
+.sw-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 1000px) { .sw-body { grid-template-columns: 1fr; } }
+.mv { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid #1c1f26; border-radius: 4px; overflow: hidden; user-select: none; }
+.mv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mv-win { position: absolute; border: 2px solid #2a2e37; cursor: pointer; }
+.mv-win.pvw { border-color: #18C24B; }
+.mv-win.pgm { border-color: #FF2525; }
+.mv-win .umd { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 6px; font: 600 10.5px var(--f-mono); letter-spacing: .06em; color: #fff; background: rgba(0, 0, 0, .66); padding: 2px 4px; white-space: nowrap; overflow: hidden; text-transform: uppercase; }
+.mv-win.pgm .umd { background: #B5121A; }
+.mv-win.pvw .umd { background: #0F7A31; }
+.mv-win.big .umd { font-size: 12px; padding: 3px 6px; }
+.mv-win .mv-tag { position: absolute; left: 6px; top: 5px; font: 700 11px var(--f-mono); letter-spacing: .1em; color: #fff; text-shadow: 0 1px 2px #000; }
+.mv-win .mv-black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.mv-clock { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 600 11px var(--f-mono); color: #9aa3b5; background: rgba(0, 0, 0, .7); padding: 1px 6px; border-radius: 2px; pointer-events: none; display: none; }
+.sw-panel { display: grid; gap: 10px; }
+.sw-bus { display: grid; grid-template-columns: 44px repeat(8, minmax(0, 1fr)); gap: 4px; align-items: center; }
+.sw-bus > b { font: 700 10.5px var(--f-mono); letter-spacing: .1em; color: var(--stage-muted); }
+.sw-bus button { font: 700 12px var(--f-mono); color: #C9CED8; background: #15181F; border: 1px solid #2a2f3a; border-radius: 4px; padding: 9px 0 7px; cursor: pointer; line-height: 1.1; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .4); }
+.sw-bus button small { display: block; font: 500 8.5px var(--f-mono); letter-spacing: .02em; color: #7d8594; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
+.sw-bus.pgm button.on { background: #D21A20; border-color: #ff5252; color: #fff; box-shadow: 0 0 12px rgba(255, 40, 40, .45), inset 0 -2px 0 rgba(0, 0, 0, .25); }
+.sw-bus.pvw button.on { background: #12A13E; border-color: #3fe06c; color: #fff; box-shadow: 0 0 12px rgba(40, 220, 90, .35), inset 0 -2px 0 rgba(0, 0, 0, .25); }
+.sw-bus button.on small { color: rgba(255, 255, 255, .85); }
+.sw-trans { display: grid; grid-template-columns: 1fr 1fr 54px; gap: 8px; align-items: stretch; }
+.sw-tbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sw-tbtns button, .sw-sel button { font: 700 12px var(--f-mono); letter-spacing: .06em; color: #DDE1E8; background: #1A1E26; border: 1px solid #333947; border-radius: 4px; padding: 10px 4px; cursor: pointer; }
+.sw-tbtns #sw-cut { background: #3a1d1d; border-color: #7a3030; }
+.sw-tbtns #sw-auto { background: #3a2a12; border-color: #8a6024; }
+.sw-tbtns #sw-ftb.on { background: #000; border-color: #ff5252; color: #ff6a6a; animation: sw-blink 1s steps(2) infinite; }
+.sw-tbtns button.on, .sw-sel button.on { border-color: var(--sel); color: var(--sel); }
+.sw-tbtns #sw-auto.run { background: #D9861F; color: #120c04; }
+@keyframes sw-blink { 50% { opacity: .55; } }
+.sw-sel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; align-content: start; }
+.sw-sel select { grid-column: 1 / -1; font: 12px var(--f-mono); background: #0E1117; color: #DDE1E8; border: 1px solid #333947; border-radius: 4px; padding: 6px; }
+.sw-tbar { display: grid; justify-items: center; gap: 4px; background: #0E1117; border: 1px solid #2a2f3a; border-radius: 6px; padding: 6px 0; }
+.sw-tbar span { font: 700 9.5px var(--f-mono); color: var(--stage-muted); letter-spacing: .1em; }
+.sw-tbar input { writing-mode: vertical-lr; direction: rtl; width: 28px; height: 104px; accent-color: #E8E8E8; cursor: grab; }
+.sw-gfx { display: grid; gap: 6px; border-top: 1px solid var(--c-edge); padding-top: 10px; }
+.sw-gfx .sw-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.sw-gfx .l3-grid { display: grid; grid-template-columns: 72px 1fr 1fr; gap: 4px 6px; align-items: center; font: 11px var(--f-mono); color: var(--stage-muted); }
+.sw-gfx .l3-grid input { font: 12px var(--f-body); background: #0E1117; color: #E9EBEF; border: 1px solid #2a2f3a; border-radius: 3px; padding: 5px 7px; min-width: 0; }
+.sw-keys { font: 11px var(--f-mono); color: var(--stage-muted); }
+/* On-air look on the main view */
+.bc { position: absolute; inset: 0; pointer-events: none; z-index: 2; font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; }
+.bc[hidden] { display: none; }
+.vp-program #labels, .vp-program .vp-hint { display: none; }
+.vp-program { cursor: default; }
+.bc-black { position: absolute; inset: 0; background: #000; opacity: 0; }
+.bc-tally { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; align-items: center; font: 700 11px var(--f-mono); letter-spacing: .08em; }
+.bc-tally b { background: #D21A20; color: #fff; padding: 3px 7px; border-radius: 2px; }
+.bc-tally span { background: rgba(0, 0, 0, .6); color: #fff; padding: 3px 7px; border-radius: 2px; }
+.bc-tally i { font-style: normal; color: #18C24B; background: rgba(0, 0, 0, .6); padding: 3px 7px; border-radius: 2px; }
+.bc-live { position: absolute; right: 14px; top: 14px; display: flex; align-items: center; gap: 10px; }
+.bc-bug { font: 800 15px/1 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; color: rgba(255, 255, 255, .8); letter-spacing: .02em; text-align: right; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.bc-bug small { display: block; font: 600 8px var(--f-mono); letter-spacing: .22em; color: rgba(201, 184, 255, .9); margin-top: 3px; }
+.bc-livetag { font: 800 11px var(--f-mono); letter-spacing: .14em; color: #fff; background: #D21A20; padding: 3px 7px; border-radius: 2px; }
+.bc-safe { position: absolute; inset: 5%; border: 1px dashed rgba(255, 255, 255, .28); }
+.bc-safe::after { content: ''; position: absolute; inset: 3.5%; border: 1px solid rgba(255, 220, 90, .3); }
+.bc-safe::before { content: ''; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)) center / 1px 100% no-repeat, linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)) center / 100% 1px no-repeat; }
+.bc-l3 { position: absolute; left: 7%; bottom: 17%; display: grid; transform: translateX(-30px); opacity: 0; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .35s; max-width: 70%; }
+.bc-l3.on { transform: none; opacity: 1; }
+.bc-l3 b { font: 700 clamp(16px, 2.2vw, 26px)/1.15 "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; color: #fff; background: linear-gradient(90deg, #1b1340, #2a1d66); padding: 8px 18px 6px; border-left: 5px solid #ff4fa3; }
+.bc-l3 span { font: 600 clamp(11px, 1.2vw, 14px)/1.2 "Instrument Sans", Arial, sans-serif; color: #1b1340; background: #c9b8ff; padding: 4px 18px; letter-spacing: .06em; text-transform: uppercase; justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .bc-l3 { transition: none; } .sw-tbtns #sw-ftb.on { animation: none; } }
 .lesson.active { border-color: var(--sel); }
 .lesson.complete h4 small { color: #7FD08A; }
 .lesson .l-about { font: 12.5px/1.45 var(--f-body); color: var(--stage-muted); }
@@ -921,7 +992,7 @@ Walk-out</textarea>
 
           <div class="ap-pane" data-pane="new" role="tabpanel" hidden>
             <div class="whatsnew">
-              <h3>Kings Lighting Console 2.4</h3>
+              <h3>Kings Lighting Console 2.5</h3>
               <p>A big update to the console and the admin tools. Everything here is for admins only; visitors see the results.</p>
               <ul>
                 <li><b>Service plan.</b> Paste a Planning Center order of service and get a full cue list and slide deck.</li>
@@ -931,6 +1002,7 @@ Walk-out</textarea>
                 <li><b>Room.</b> Set seat rows, seating width, stage width and bar heights to match a real venue.</li>
                 <li><b>Paperwork.</b> Download a numbered light plot and a fixture list straight from the rig.</li>
                 <li><b>Website.</b> The booking form can email you, a new lighting estimate tool turns visitors into leads, and you can add your own portfolio and testimonials.</li>
+                <li><b>TV camera switcher (2.5).</b> In the TV studio, press Cameras for a broadcast control room: eight live cameras (host, guest, band, two-shot, jib, wide, audience and Steadicam), a multiview with preview and program tally, cut, mix, dip and wipe transitions, a T-bar, fade to black, name straps, a show logo, safe areas, timecode and an auto director that cuts the show for you. Tally lights on the studio cameras show which one is live.</li>
                 <li><b>Training coach and site assistant (2.4).</b> Training has seven hands-on lessons. A coach stays on screen, scrolls to and lights up each button or fader, explains what it is for, and ticks the step off when you do it. Visitors get an "Ask us" assistant that answers common questions and emails their messages to the studio.</li>
                 <li><b>Firebase sign-in (2.3).</b> The console and Effects page are now for admins only, and admins sign in through Firebase. Add or remove admins in Access. The phone remote now runs through Firebase too, so it no longer stalls on "waiting for the console".</li>
                 <li><b>TV studio (2.2).</b> A third venue: a late-night talk show set with a desk, guest sofa, band stage, studio cameras, an LED video wall, audience monitors and ON AIR and APPLAUSE signs, plus a 15-cue taping. Pick it in the Venue menu on the Set bar.</li>
@@ -956,11 +1028,19 @@ Walk-out</textarea>
               <button type="button" id="tool-sound" aria-pressed="false" title="Turn the crowd sound on or off">Crowd sound off</button>
               <button type="button" id="tool-confetti" title="Fire the confetti cannons">Confetti</button>
               <button type="button" id="tool-view" title="Jump the camera to the stage, the back of the house, or straight down">View: Stage</button>
+              <button type="button" id="tool-cams" aria-pressed="false" hidden title="Camera switcher: cut between eight studio cameras like a TV control room">Cameras</button>
               <button type="button" id="tool-fs" title="Fill the screen with the stage (Esc to leave)">Full screen</button>
             </div>
             <div class="vp-play" role="group" aria-label="Playback"><button type="button" id="fs-back">Back</button><button type="button" class="go" id="fs-go">Go</button></div>
             <span class="vp-cue mono" id="vp-cue">Q 1 · Preset</span>
             <div id="labels"></div>
+            <div class="bc" id="bc" hidden aria-hidden="true">
+              <div class="bc-safe" id="bc-safe" hidden></div>
+              <div class="bc-tally"><b>PGM</b><span id="bc-cam">CAM 1 · HOST</span><i id="bc-pvw">PVW CAM 2</i></div>
+              <div class="bc-live"><span class="bc-livetag">LIVE</span><span class="bc-bug" id="bc-bug">LATE NIGHT LIVE<small>WITH KINGS LIGHTING</small></span></div>
+              <div class="bc-l3" id="bc-l3"><b id="bc-l3n"></b><span id="bc-l3t"></span></div>
+              <div class="bc-black" id="bc-black"></div>
+            </div>
             <span class="vp-hint" id="vp-hint">Drag to orbit · Right-drag or Shift-drag to pan · Scroll to zoom · Double-click to reset</span>
           </div>
           <div class="sheet" aria-label="Fixture sheet">
@@ -982,6 +1062,45 @@ Walk-out</textarea>
           <button type="button" class="cbtn" id="p-bar-fly">Fly bar in / out</button>
           <button type="button" class="cbtn warn" id="p-bar-del">Remove bar</button>
           <span class="patch-count" id="p-count"></span>
+        </div>
+        <div class="switcher edit" id="switcher" role="region" aria-label="Camera switcher" hidden>
+          <div class="sw-head">
+            <span class="patch-h">Camera switcher</span>
+            <span class="sw-onair" id="sw-onair">ON AIR</span>
+            <span class="sw-tc" id="sw-tc" title="Time on air (hours:minutes:seconds:frames)">00:00:00:00</span>
+            <label class="sw-tg"><input type="checkbox" id="sw-pgmview" checked> Program on the main view</label>
+            <label class="sw-tg"><input type="checkbox" id="sw-autodir"> Auto director</label>
+            <label class="sw-tg"><input type="checkbox" id="sw-safe"> Safe areas</label>
+          </div>
+          <div class="sw-body">
+            <div class="mv" id="mv"><canvas id="mv-canvas" aria-label="Multiview: preview, program and all eight cameras"></canvas><div id="mv-wins"></div></div>
+            <div class="sw-panel">
+              <div class="sw-bus pgm" id="sw-pgm" role="group" aria-label="Program bus"><b>PGM</b></div>
+              <div class="sw-bus pvw" id="sw-pvw" role="group" aria-label="Preview bus"><b>PVW</b></div>
+              <div class="sw-trans">
+                <div class="sw-tbtns">
+                  <button type="button" id="sw-cut" title="Cut: swap preview and program instantly (C)">CUT</button>
+                  <button type="button" id="sw-auto" title="Auto: run the transition at the set rate (A)">AUTO</button>
+                  <button type="button" id="sw-ftb" title="Fade the program to black, and back">FTB</button>
+                  <button type="button" id="sw-l3" title="Put the name strap for the program camera on air">NAME</button>
+                </div>
+                <div class="sw-sel" role="group" aria-label="Transition">
+                  <button type="button" data-tr="mix" class="on">MIX</button><button type="button" data-tr="dip">DIP</button><button type="button" data-tr="wipe">WIPE</button>
+                  <select id="sw-rate" aria-label="Transition rate"><option value="10">Rate 0:10 (⅓ s)</option><option value="20">Rate 0:20</option><option value="30" selected>Rate 1:00 (1 s)</option><option value="45">Rate 1:15</option><option value="60">Rate 2:00</option></select>
+                </div>
+                <div class="sw-tbar"><span>T-BAR</span><input type="range" id="sw-tbar" min="0" max="100" value="0" aria-label="T-bar: drag to mix by hand"></div>
+              </div>
+              <div class="sw-gfx">
+                <div class="sw-row"><b class="patch-h">Graphics</b><label class="sw-tg"><input type="checkbox" id="sw-autol3" checked> Name straps on the first shot of each person</label><label class="sw-tg"><input type="checkbox" id="sw-bug" checked> Show logo</label></div>
+                <div class="l3-grid">
+                  <span>CAM 1</span><input id="l3-n0" maxlength="40" aria-label="Host name"><input id="l3-t0" maxlength="50" aria-label="Host title">
+                  <span>CAM 2</span><input id="l3-n1" maxlength="40" aria-label="Guest name"><input id="l3-t1" maxlength="50" aria-label="Guest title">
+                  <span>CAM 3</span><input id="l3-n2" maxlength="40" aria-label="Musical guest name"><input id="l3-t2" maxlength="50" aria-label="Musical guest title">
+                </div>
+              </div>
+              <span class="sw-keys">Keys: 1–8 preview · Shift+1–8 hot cut · C cut · A auto. Click a camera in the multiview to preview it, double-click to take it.</span>
+            </div>
+          </div>
         </div>
         <div class="screens edit" id="screens-bar" role="group" aria-label="Screens" hidden>
           <div class="scr-head">
@@ -1094,6 +1213,7 @@ Walk-out</textarea>
             <section><h4>Rig (admin)</h4><ul><li><b>Patch</b> adds lights to any bar: moving spots, washes, beams, profiles, Fresnels, LED PARs, blinders, strobes and lasers.</li><li><b>Add bar</b> / <b>Remove bar</b> hang or strike electrics; <b>Fly bar in / out</b> flies the bar picked in Position.</li><li>The lit cross is light <b>Cross</b>: give it any colour or level, and each cue keeps it.</li></ul></section>
             <section><h4>Effects and atmosphere</h4><ul><li><b>Rave mode</b> moves every light over the crowd on a 128 BPM beat, with fog at 100.</li><li><b>Fog</b> fader runs the fog machines; <b>Haze</b> makes beams show.</li><li><b>Confetti</b> fires the cannons; a cue can fire them too.</li><li>Hold <b>Blinder hit</b> to flash every audience blinder.</li><li><b>Crowd sound</b> plays a live crowd; the <b>Audience</b> menu makes them sit, cheer or applaud.</li><li><b>House</b> fader sets the house lights; each cue stores its house level.</li></ul></section>
             <section><h4>Set and stage</h4><ul><li>The <b>Set</b> bar adds scenery, furniture and actors; the <b>Set</b> tool drags them around.</li><li><b>Rotate 45°</b> turns a piece; <b>Fly in / out</b> flies scenery.</li><li><b>Curtain</b>, <b>Cyc in / out</b> and <b>Masking off</b> change the stage.</li><li>The <b>Venue</b> menu switches between the mega church, the theater and the TV studio.</li><li>Each cue remembers the set, flown pieces, cyc and curtain.</li></ul></section>
+            <section><h4>TV studio cameras</h4><ul><li>Press <b>Cameras</b> on the stage toolbar. The main view becomes the program feed, and the switcher opens under the stage.</li><li>Pick the next shot on the <b>PVW</b> row (or keys 1–8), then press <b>CUT</b> or <b>AUTO</b>. The <b>PGM</b> row (or Shift+1–8) cuts straight to air.</li><li>Choose <b>MIX</b>, <b>DIP</b> or <b>WIPE</b> and a rate, or drag the <b>T-bar</b> to mix by hand. <b>FTB</b> fades to black; <b>NAME</b> puts up the name strap.</li><li><b>Auto director</b> picks the shots for each segment as you run the cues.</li></ul></section>
             <section><h4>Screens (mega church and TV studio)</h4><ul><li>The <b>Screens</b> panel edits the slides on the side screens: titles, lyrics, backgrounds and a countdown.</li><li><b>IMAG camera</b> shows a close-up of the worship leader; <b>Black</b> clears the screens.</li><li>Cues remember what is on the screens.</li></ul></section>
             <section><h4>Cue list</h4><ul><li>In the church the cue list runs like a Sunday service: walk-in, songs by section, prayer, message, response, walk-out.</li><li>Each cue has a label, time, auto-follow and an operator note; admins change them in <b>Edit cue</b>.</li><li><b>Insert cue after this</b> adds point cues like 4.5.</li></ul></section>
             <section><h4>Admin and saving</h4><ul><li>Sign in as admin to change the rig, cues and set; visitors can watch and run cues.</li><li><kbd>Ctrl+Z</kbd> undoes, <kbd>Ctrl+Shift+Z</kbd> or <kbd>Ctrl+Y</kbd> redoes.</li><li>Your show saves in this browser; <b>Reset show</b> brings back the demo.</li><li>Publish to the website: Download show file, then upload it to GitHub as <code>show.json</code>.</li><li>Other admins: any admin approves their email in <b>Access</b> and publishes; they sign in with their own email and password.</li></ul></section>
@@ -1337,7 +1457,7 @@ Walk-out</textarea>
   </div>
 </div>
 <footer>
-  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.4</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it. <a href="#console" class="admin-link">Studio admin sign-in</a></span></div>
+  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.5</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it. <a href="#console" class="admin-link">Studio admin sign-in</a></span></div>
 </footer>
 
 <script>
@@ -2268,6 +2388,7 @@ function kldTrack(name) {
     if (c.fx) { fxActive = new Set(c.fx.filter(id => fxLib.some(x => x.id === id))); buildFxPool(); }
     if (c.layout) startLayout(c.layout, instant ? 0 : c.fade);
     fb('Cue ' + c.num + ' · ' + c.name + (instant || c.fade <= 0 ? '' : ' (' + c.fade + ' s)'));
+    if (TV) swCue();
     changed();
   }
   const canRun = () => isAdmin || SETTINGS.visitorCues;
@@ -2687,6 +2808,14 @@ function kldTrack(name) {
 
   // ================= 3D stage =================
   const vp = $('viewport');
+  // TV studio cameras and the switcher state: the 3D view reads it, the switcher panel drives it.
+  var CAMS = [
+    { name: 'Host', sub: 'centre pedestal, medium close-up' }, { name: 'Guest', sub: 'right pedestal, medium close-up' },
+    { name: 'Band', sub: 'left pedestal, mid shot' }, { name: 'Two-shot', sub: 'host and guest together' },
+    { name: 'Jib', sub: 'crane sweeping over the audience' }, { name: 'Wide', sub: 'from the back of the studio' },
+    { name: 'Audience', sub: 'reaction shots' }, { name: 'Steadicam', sub: 'handheld on the studio floor' }
+  ];
+  var SW = { on: false, pgm: 0, pvw: 1, view: true, trans: null, type: 'mix', rate: 30, ftb: false, ftbK: 0, auto: false, autoL3: true, l3: -1, panel: false, t0: 0 };
   let scene3d = null, toolMode = 'move', BUILT_ROOM = '';
 
   function build3D() {
@@ -2899,7 +3028,7 @@ function kldTrack(name) {
           put(B(0.36, 0.34, 0.66, m), 0, 1.42, 0.02); put(C(0.1, 0.11, 0.38, m, 16), 0, 1.42, -0.48).rotation.x = Math.PI / 2;
           put(B(0.42, 0.34, 0.04, M(0x111111, { roughness: 0.2, metalness: 0.6 })), 0, 1.42, -0.72);
           put(B(0.3, 0.2, 0.06, M(0x0a0a0a, { emissive: 0x3a5a8a, emissiveIntensity: 0.6 })), 0, 1.5, 0.38);
-          put(SP(0.03, M(0xff2020, { emissive: 0xff0000, emissiveIntensity: 2 }), 10, 8), 0.12, 1.62, -0.1);
+          { const tl = new THREE.MeshStandardMaterial({ color: 0x551010, emissive: 0x400000, emissiveIntensity: 2.2 }); put(SP(0.035, tl, 10, 8), 0.12, 1.62, -0.1); put(SP(0.028, tl, 10, 8), 0, 1.6, 0.41); g.userData.tally = tl; }
           [-1, 1].forEach(s => { const h = put(C(0.012, 0.012, 0.6, g2, 6), s * 0.22, 1.3, 0.5); h.rotation.x = 1.1; h.rotation.z = s * 0.4; });
           break;
         }
@@ -3249,13 +3378,146 @@ function kldTrack(name) {
     const imagRT = new THREE.WebGLRenderTarget(640, 360); imagRT.texture.encoding = THREE.sRGBEncoding;
     const imagCam = new THREE.PerspectiveCamera(9, 16 / 9, 0.1, 90);
     let scrKey = '', imagFrame = 0;
+    // ---- TV studio: eight live cameras for the switcher ----
+    // Pedestals 1-3 are the camera models on the floor (they pan to their shots and carry tally lights);
+    // 4 is a two-shot camera, 5 a jib over the audience, 6 the wide from the back, 7 audience reactions and 8 a Steadicam.
+    const TVC = TV ? CAMS.map(() => ({ cam: new THREE.PerspectiveCamera(30, 16 / 9, 0.1, 120), pos: new THREE.Vector3(), tgt: new THREE.Vector3(), fov: 30, ready: false })) : [];
+    const camG = { pos: new THREE.Vector3(), tgt: new THREE.Vector3(), fov: 30 };
+    const PED_HOME = [[-4.8, 4.1], [0, 4.3], [4.8, 4.1]];
+    function headOf(id, fx, fz, y) { const o = SET.find(s => s.id === id); return o && !((o.fly || 0) > 0.5) ? [o.x, y, o.z] : [fx, y, fz]; }
+    function pedFor(slot) {
+      const p = SET.filter(o => o.kind === 'tvcam').sort((a, b) => a.x - b.x);
+      if (p.length >= 3) return p[slot];
+      if (p.length === 2) return slot === 0 ? p[0] : slot === 2 ? p[1] : null;
+      return p.length === 1 && slot === 1 ? p[0] : null;
+    }
+    const frameFov = (d, h) => clamp(2 * deg(Math.atan(h / 2 / Math.max(0.5, d))), 3, 70);
+    function pedShot(slot, tg, h) {
+      const o = pedFor(slot), base = o ? [o.x, o.z] : PED_HOME[slot];
+      const dx = tg[0] - base[0], dz = tg[2] - base[1], len = Math.hypot(dx, dz) || 1;
+      camG.pos.set(base[0] + dx / len * 0.75, 1.55, base[1] + dz / len * 0.75); camG.tgt.set(tg[0], tg[1], tg[2]);
+      camG.fov = frameFov(camG.pos.distanceTo(camG.tgt), h);
+    }
+    function camGoal(i, t) {
+      const host = headOf('a1', 0, 2.4, 1.36), guest = headOf('a2', 5.4, -0.4, 1.32), band = headOf('a3', -4.3, -2.3, 1.3);
+      switch (i) {
+        case 0: pedShot(1, host, 1.3); break;
+        case 1: pedShot(2, guest, 1.3); break;
+        case 2: pedShot(0, band, 2.6); break;
+        case 3: {
+          const mx = (host[0] + guest[0]) / 2, mz = (host[2] + guest[2]) / 2, sep = Math.hypot(host[0] - guest[0], host[2] - guest[2]);
+          camG.pos.set(mx - 0.8, 1.6, mz + 5.4); camG.tgt.set(mx, 1.25, mz); camG.fov = frameFov(camG.pos.distanceTo(camG.tgt), clamp(sep * 0.62 + 1.1, 1.7, 7)); break;
+        }
+        case 4: { const a = Math.sin(t * 0.11); camG.pos.set(a * 6.5, 5.4 + 1.3 * Math.sin(t * 0.07), 8 + 1.2 * Math.cos(t * 0.11)); camG.tgt.set(a * 1.8, 1.7, -2.2); camG.fov = 46; break; }
+        case 5: camG.pos.set(0, 6.6, 17.5); camG.tgt.set(0, 2.5, -3); camG.fov = 38; break;
+        case 6: camG.pos.set(-6.4, 3.4, 5.0); camG.tgt.set(1.5 + 3 * Math.sin(t * 0.08), 0.9, 10.5); camG.fov = 30; break;
+        default: {
+          const seg = (cues[curIdx] || {}).song || '', s = /music|band|song/i.test(seg) ? band : host, a = 0.55 * Math.sin(t * 0.21);
+          camG.pos.set(s[0] + Math.sin(a) * 3.1, 1.5, s[2] + Math.cos(a) * 3.1); camG.tgt.set(s[0], s[1], s[2]); camG.fov = frameFov(3.1, 1.9);
+        }
+      }
+      return camG;
+    }
+    let camT = 0;
+    function updCams(now) {
+      const t = now / 1000, dt = Math.min(0.1, Math.max(0, t - (camT || t))); camT = t;
+      TVC.forEach((C, i) => {
+        const g = camGoal(i, t);
+        if (!C.ready || reduceMotion) { C.pos.copy(g.pos); C.tgt.copy(g.tgt); C.fov = g.fov; C.ready = true; }
+        else {
+          // Camera operators follow the action with a little lag rather than snapping to it.
+          const k = 1 - Math.exp(-dt * (i === 4 || i === 7 ? 6 : 2.6));
+          C.pos.lerp(g.pos, k); C.tgt.lerp(g.tgt, k); C.fov += (g.fov - C.fov) * k;
+        }
+        // A tiny operator drift on the pedestals and a floating handheld feel on the Steadicam.
+        const b = reduceMotion ? 0 : i === 7 ? 0.02 : i < 4 ? 0.006 : 0.003, n = (f, p) => Math.sin(t * f + i * 1.7 + p);
+        C.cam.position.set(C.pos.x + b * 2 * n(1.3, 0), C.pos.y + b * n(1.7, 1), C.pos.z);
+        C.cam.lookAt(C.tgt.x + b * 3 * n(0.9, 2), C.tgt.y + b * 3 * n(1.1, 3), C.tgt.z);
+        if (Math.abs(C.cam.fov - C.fov) > 0.001) { C.cam.fov = C.fov; C.cam.updateProjectionMatrix(); }
+      });
+      // Pedestal heads pan to their shots; tally lights show program (red) and preview (green).
+      [[1, 0], [2, 1], [0, 2]].forEach(([slot, ci]) => {
+        const o = pedFor(slot), so = o && setObj[o.id]; if (!so) return;
+        const C = TVC[ci]; so.g.rotation.y = Math.atan2(-(C.tgt.x - o.x), -(C.tgt.z - o.z));
+        const tl = so.g.userData.tally; if (!tl) return;
+        const st = SW.pgm === ci ? 2 : SW.pvw === ci ? 1 : 0;
+        if (tl.userData.st !== st) { tl.userData.st = st; tl.color.setHex([0x220808, 0x0c5a1c, 0xff2a2a][st]); tl.emissive.setHex([0x000000, 0x00ff40, 0xff0000][st]); }
+      });
+    }
+    function camsReset() {
+      TVC.forEach(C => { C.ready = false; });
+      Object.values(setObj).forEach(so => { const tl = so.g.userData.tally; if (tl) { tl.userData.st = -1; tl.color.setHex(0x551010); tl.emissive.setHex(0x400000); } });
+      dirty = true;
+    }
+    // Live transitions on the main view: the incoming camera renders into a texture that is mixed or wiped over the outgoing one.
+    const mixRT = TV ? new THREE.WebGLRenderTarget(16, 16) : null;
+    if (mixRT) mixRT.texture.encoding = THREE.sRGBEncoding;
+    const mixMat = TV ? new THREE.ShaderMaterial({
+      uniforms: { map: { value: mixRT.texture }, k: { value: 0 }, mode: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: 'uniform sampler2D map; uniform float k; uniform float mode; varying vec2 vUv;\n' +
+        'void main() { vec4 c = mode > 1.5 ? vec4(0.0, 0.0, 0.0, 1.0) : sRGBToLinear(texture2D(map, vUv));\n' +
+        ' float a = (mode > 0.5 && mode < 1.5) ? 1.0 - smoothstep(k - 0.004, k + 0.004, vUv.x) : k;\n' +
+        ' gl_FragColor = linearToOutputTexel(vec4(c.rgb, a)); }'
+    }) : null;
+    const mixScene = new THREE.Scene(), orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), dbSize = new THREE.Vector2();
+    if (mixMat) { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mixMat); q.frustumCulled = false; mixScene.add(q); }
+    const asCam = src => { camera.position.copy(src.position); camera.quaternion.copy(src.quaternion); if (camera.fov !== src.fov) { camera.fov = src.fov; camera.updateProjectionMatrix(); } };
+    function renderMain(progView) {
+      const T = progView && SW.trans;
+      if (!T) { renderer.render(scene, camera); return; }
+      const k = clamp(T.k || 0, 0, 1), B = TVC[T.to].cam;
+      if (T.type === 'dip') {
+        if (k >= 0.5) asCam(B);
+        renderer.render(scene, camera);
+        mixMat.uniforms.mode.value = 2; mixMat.uniforms.k.value = k < 0.5 ? k * 2 : (1 - k) * 2;
+      } else {
+        renderer.render(scene, camera);
+        renderer.getDrawingBufferSize(dbSize);
+        if (mixRT.width !== dbSize.x || mixRT.height !== dbSize.y) mixRT.setSize(dbSize.x, dbSize.y);
+        const keepP = camera.position.clone(), keepQ = camera.quaternion.clone(), keepF = camera.fov;
+        asCam(B);
+        renderer.setRenderTarget(mixRT); renderer.render(scene, camera); renderer.setRenderTarget(null);
+        camera.position.copy(keepP); camera.quaternion.copy(keepQ); if (camera.fov !== keepF) { camera.fov = keepF; camera.updateProjectionMatrix(); }
+        mixMat.uniforms.mode.value = T.type === 'wipe' ? 1 : 0; mixMat.uniforms.k.value = k;
+      }
+      const ac = renderer.autoClear; renderer.autoClear = false; renderer.render(mixScene, orthoCam); renderer.autoClear = ac;
+    }
+    // The multiview has its own small renderer: preview and program every other frame, two camera tiles on the frames between.
+    let mv = null;
+    function mvRender() {
+      if (!SW.on || !SW.panel) return;
+      if (mv === null) {
+        try {
+          const r = new THREE.WebGLRenderer({ canvas: $('mv-canvas'), antialias: false, preserveDrawingBuffer: true });
+          r.outputEncoding = renderer.outputEncoding; r.toneMapping = renderer.toneMapping; r.toneMappingExposure = renderer.toneMappingExposure;
+          r.shadowMap.enabled = false; r.autoClear = false; r.setPixelRatio(1); r.setClearColor(0x000000, 1);
+          mv = { r, f: 0, rr: 0, w: 0 };
+        } catch (e) { mv = false; }
+      }
+      if (!mv) return;
+      const r = mv.r, cv = r.domElement, W = Math.round(cv.clientWidth * Math.min(1.5, window.devicePixelRatio || 1)), H = Math.round(W * 9 / 16);
+      if (!W) return;
+      let full = false;
+      if (W !== mv.w) { mv.w = W; r.setSize(W, H, false); r.setScissorTest(false); r.clear(); full = true; }
+      const imagMap = scrMat.map === imagRT.texture; if (imagMap) scrMat.map = scrTex; // the second renderer cannot read the IMAG texture
+      const g = 2, hw = W / 2, hh = H / 2, tw = W / 4, th = H / 4;
+      const draw = (ci, x, y, w, h) => { r.setViewport(x, y, w, h); r.setScissor(x, y, w, h); r.setScissorTest(true); r.clear(); r.render(scene, TVC[ci].cam); };
+      mv.f++;
+      if (mv.f % 2 === 0 || full) { draw(SW.pvw, g, hh + g, hw - 2 * g, hh - 2 * g); draw(SW.pgm, hw + g, hh + g, hw - 2 * g, hh - 2 * g); }
+      if (mv.f % 2 === 1 || full) {
+        for (let j = 0; j < (full ? 8 : 2); j++) { const i = (mv.rr++) % 8; draw(i, (i % 4) * tw + g, (i < 4 ? th : 0) + g, tw - 2 * g, th - 2 * g); }
+      }
+      if (imagMap) scrMat.map = imagRT.texture;
+    }
     function updateScreens(now) {
       if (!screenMeshes.length) return;
       if (screenLive.mode === 'imag') {
         if (scrMat.map !== imagRT.texture) { scrMat.map = imagRT.texture; scrKey = 'imag'; }
         if (++imagFrame % 2) return; // the close-up camera renders every other frame
         const who = SET.find(o => o.kind === 'singer') || SET.find(o => PIECES[o.kind].actor) || { x: 0, z: 0, fly: 0 };
-        imagCam.position.set(who.x * 0.35, 5.4, CHURCH ? 15.5 : 13); imagCam.lookAt(who.x, 1.45, who.z);
+        if (TV && SW.on) { const P = TVC[SW.pgm].cam; imagCam.position.copy(P.position); imagCam.quaternion.copy(P.quaternion); if (imagCam.fov !== P.fov) { imagCam.fov = P.fov; imagCam.updateProjectionMatrix(); } }
+        else { imagCam.position.set(who.x * 0.35, 5.4, CHURCH ? 15.5 : 13); imagCam.lookAt(who.x, 1.45, who.z); if (imagCam.fov !== 9) { imagCam.fov = 9; imagCam.updateProjectionMatrix(); } }
         screenMeshes.forEach(m => { m.visible = false; });
         renderer.setRenderTarget(imagRT); renderer.render(scene, imagCam); renderer.setRenderTarget(null);
         screenMeshes.forEach(m => { m.visible = true; });
@@ -3464,6 +3726,7 @@ function kldTrack(name) {
     vp.addEventListener('contextmenu', e => e.preventDefault());
     vp.addEventListener('pointerdown', e => {
       if (e.target.closest('.vp-tools')) return;
+      if (TV && SW.on && SW.view && (toolMode === 'move' || toolMode === 'pan')) { fb('The main view is the program camera. Untick "Program on the main view" in the switcher to look around freely'); return; }
       vp.setPointerCapture(e.pointerId);
       if (e.button === 1 || e.button === 2 || (e.shiftKey && toolMode !== 'set') || toolMode === 'pan') { e.preventDefault(); pan = { x: e.clientX, y: e.clientY }; return; }
       if (toolMode === 'aim') { aiming = true; aimHere(e); return; }
@@ -3651,8 +3914,13 @@ function kldTrack(name) {
       if (curtAnim) { const k = Math.min(1, (performance.now() - curtAnim.t0) / curtAnim.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; curtV = curtAnim.from + (curtT - curtAnim.from) * e; placeCurtain(); if (k >= 1) curtAnim = null; }
       cyc.position.y = cycY;
       placeCam();
+      const progView = TV && SW.on && SW.view;
+      if (TV && SW.on) updCams(now);
+      if (progView) asCam(TVC[SW.pgm].cam);
+      else if (camera.fov !== 44) { camera.fov = 44; camera.updateProjectionMatrix(); }
       updateScreens(now);
-      renderer.render(scene, camera);
+      renderMain(progView);
+      if (TV && SW.on) mvRender();
       const w = vp.clientWidth, h = vp.clientHeight;
       Object.entries(bars).forEach(([key, b]) => {
         const T = TRUSS[key]; if (!T) return;
@@ -3677,7 +3945,7 @@ function kldTrack(name) {
       });
     }
     resize();
-    return { render, setView, screenBusy, refreshScreens: () => { scrKey = ''; dirty = true; }, crowdBusy, raveBusy, fogBusy, confBusy, fireConfetti, moveTo, isStrobing: () => strobing, addFixture, removeFixture, addBar, removeBar, flyCyc, moveCurtain, showMasking, busy, addSet, removeSet };
+    return { render, setView, camBusy: () => TV && SW.on, camsReset, screenBusy, refreshScreens: () => { scrKey = ''; dirty = true; }, crowdBusy, raveBusy, fogBusy, confBusy, fireConfetti, moveTo, isStrobing: () => strobing, addFixture, removeFixture, addBar, removeBar, flyCyc, moveCurtain, showMasking, busy, addSet, removeSet };
   }
 
   try { scene3d = build3D(); }
@@ -3748,6 +4016,7 @@ function kldTrack(name) {
     document.querySelectorAll('.console .edit [tabindex]').forEach(el => { el.tabIndex = locked ? -1 : 0; });
     $('auth-fields').hidden = !locked; $('auth-fields').style.display = locked ? 'contents' : 'none';
     $('screens-bar').hidden = locked || !SCREENS;
+    $('switcher').hidden = locked || !SW.on;
     $('a-out').hidden = locked; $('a-visitors').hidden = locked; $('admin-panel').hidden = locked; $('cue-edit').hidden = locked;
     if (locked && editingText) setEditText(false);
     $('save-state').textContent = locked ? 'Sign in as admin to change and save the show' : 'Your cues, rig and set save in this browser';
@@ -4566,14 +4835,23 @@ function kldTrack(name) {
       { do: 'Press Confetti for a celebration moment.', why: 'Save it for the big finish.', target: '#tool-confetti' },
       { do: 'Press View to jump between camera angles.', why: 'See the stage from the back of the room, from the balcony and up close.', target: '#tool-view' }
     ] },
+    { id: 'cams', title: 'Switch the TV cameras', tv: true, mins: 4, about: 'Preview, cut and mix between eight studio cameras.', steps: [
+      { do: 'Press Cameras on the stage toolbar to turn on the camera switcher.', why: 'The main view becomes the program feed: exactly what viewers at home would see.', target: '#tool-cams', check: () => SW.on },
+      { do: 'This is the multiview. Preview (green) is top left, Program (red) top right, and all eight cameras are underneath.', why: 'In a real control room the director watches this wall to choose the next shot.', target: '#mv' },
+      { do: 'Put CAM 2, the guest, on preview: click 2 in the PVW row, or press the 2 key.', why: 'Preview is where you line up the next shot without viewers seeing it.', target: '#sw-pvw', check: () => SW.pvw === 1 },
+      { do: 'Press CUT to put it on air.', why: 'A cut is instant. Most shots on a talk show change this way.', target: '#sw-cut', check: () => SW.pgm === 1 },
+      { do: 'Put CAM 5, the jib, on preview, then press AUTO for a smooth mix.', why: 'Mixes suit slower moments: walk-ons, breaks and the end of a song.', target: '#sw-auto', check: () => SW.pgm === 4 },
+      { do: 'Pick another camera on preview, then drag the T-bar all the way to mix by hand.', why: 'The T-bar lets you set the speed of the mix yourself, in time with the music.', target: '.sw-tbar', check: s => SW.pgm !== s.pgm },
+      { do: 'Turn on Auto director, then press Go to run the next cue.', why: 'The auto director picks shots to suit each segment, so one person can run the lights and the cameras.', target: '#sw-autodir', check: () => SW.auto }
+    ] },
     { id: 'screens', title: 'Screens and IMAG', church: true, mins: 2, about: 'Slides, the live camera and black.', steps: [
       { do: 'Put the IMAG camera on the side screens.', why: 'IMAG shows the live camera so the back rows can see faces.', target: '#scr-imag', check: () => screenLive.mode === 'imag' },
       { do: 'Go back to slides with Next.', why: 'Next steps through the slide deck: lyrics, announcements and countdowns.', target: '#scr-next', check: () => screenLive.mode === 'slide' },
       { do: 'Clear the screens with Black.', why: 'Black for prayer, or when nothing should be on the screens.', target: '#scr-black', check: () => screenLive.mode === 'black' }
     ] }
-  ].filter(L => !L.church || SCREENS);
+  ].filter(L => (!L.church || SCREENS) && (!L.tv || TV));
   let trainProg = lsGet('kld-train', {}), trainAct = null, trainBase = null, trainStep = 0, trainLit = null, trainDoneAt = 0;
-  const trainSnap = () => ({ cur: curIdx, cues: cues.length, redo: redoStack.length, house: masters.house, prog: JSON.stringify(programmer), fx: fxActive.size, cyc: cycIn, curtain: curtainOpen });
+  const trainSnap = () => ({ pgm: SW.pgm, cur: curIdx, cues: cues.length, redo: redoStack.length, house: masters.house, prog: JSON.stringify(programmer), fx: fxActive.size, cyc: cycIn, curtain: curtainOpen });
   function trainRender() {
     const box = $('train'); box.innerHTML = '';
     const total = LESSONS.length, finished = LESSONS.filter(L => (trainProg[L.id] || 0) >= L.steps.length).length;
@@ -4770,6 +5048,190 @@ function kldTrack(name) {
     if (download('fixture-list.csv', rows.map(r => r.map(q).join(',')).join('\r\n'), 'text/csv')) fb('Downloading fixture-list.csv (' + FIX.length + ' lights)');
   });
   paneHooks.paper = () => { $('pw-preview').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(plotSVG()); };
+
+  // ================= TV studio: camera switcher (vision mixer) =================
+  // Preview and program buses, cut / mix / dip / wipe, a T-bar, fade to black, name straps and an auto director.
+  const SW_KEY = 'kld-switcher';
+  const L3_DEF = [['Alex Kingsley', 'Host · Late Night Live'], ['Maya Torres', 'Tonight’s guest'], ['The Midnight Hour', 'Musical guest']];
+  let swL3 = lsGet(SW_KEY, null);
+  if (!Array.isArray(swL3) || swL3.length !== 3) swL3 = clone(L3_DEF);
+  let swSeen = new Set(), swL3Timer = null, swDirT = null, swTbarDir = 0, swBuilt = false, swTcLast = '';
+  const SWW = {};
+  // Shot plans per show segment: [cameras the director uses, shortest hold, longest hold (seconds), transition].
+  const DIRECT = {
+    'Pre-show': [[5, 4, 6], 5, 8, 'mix'], Open: [[4, 7, 5, 6], 2.5, 4, 'cut'], Monologue: [[0, 0, 6, 5, 0, 7], 3.5, 7, 'cut'],
+    Desk: [[0, 0, 5, 4], 4, 7, 'cut'], Interview: [[0, 1, 3, 0, 1, 6, 1, 0], 3, 6, 'cut'], Break: [[4, 5], 6, 9, 'mix'],
+    Music: [[2, 7, 4, 2, 5, 6, 7], 2, 4, 'cut'], Close: [[5, 4, 3], 5, 8, 'mix'], 'Post-show': [[5, 4], 6, 9, 'mix']
+  };
+  const DIRECT_DEF = [[5, 0, 4, 6, 7], 4, 7, 'mix'];
+  const camLabel = i => 'CAM ' + (i + 1) + ' · ' + CAMS[i].name.toUpperCase();
+  function swRender() {
+    if (!swBuilt) return;
+    document.querySelectorAll('#sw-pgm button').forEach(b => b.classList.toggle('on', +b.dataset.c === SW.pgm));
+    document.querySelectorAll('#sw-pvw button').forEach(b => b.classList.toggle('on', +b.dataset.c === SW.pvw));
+    SWW.tiles.forEach((d, i) => { d.classList.toggle('pgm', i === SW.pgm); d.classList.toggle('pvw', i === SW.pvw && i !== SW.pgm); });
+    SWW.pvw.querySelector('.umd').textContent = camLabel(SW.pvw);
+    SWW.pgm.querySelector('.umd').textContent = camLabel(SW.pgm);
+    $('bc-cam').textContent = camLabel(SW.pgm); $('bc-pvw').textContent = 'PVW ' + (SW.pvw + 1);
+    $('sw-onair').classList.toggle('on', SW.on && SW.ftbK < 1);
+    document.querySelectorAll('.sw-sel [data-tr]').forEach(b => b.classList.toggle('on', b.dataset.tr === SW.type));
+    $('sw-ftb').classList.toggle('on', SW.ftb);
+    $('sw-auto').classList.toggle('run', !!SW.trans && !SW.trans.manual);
+    $('sw-l3').classList.toggle('on', SW.l3 >= 0);
+  }
+  function swShowL3(i, ms) {
+    const s = swL3[i]; if (!s || !s[0]) return;
+    $('bc-l3n').textContent = s[0]; $('bc-l3t').textContent = s[1] || ''; $('bc-l3t').hidden = !s[1];
+    $('bc-l3').classList.add('on'); SW.l3 = i;
+    clearTimeout(swL3Timer); swL3Timer = setTimeout(swHideL3, ms || 6000); swRender();
+  }
+  function swHideL3() { $('bc-l3').classList.remove('on'); SW.l3 = -1; clearTimeout(swL3Timer); swRender(); }
+  // Name straps go up automatically the first time each person is on camera in a segment.
+  function swOnShot() {
+    if (SW.l3 >= 0 && SW.l3 !== SW.pgm) swHideL3();
+    if (!SW.autoL3 || SW.pgm > 2) return;
+    const key = SW.pgm + '|' + ((cues[curIdx] || {}).song || '');
+    if (swSeen.has(key)) return;
+    swSeen.add(key); setTimeout(() => { if (SW.on && SW.pgm === +key[0] && !SW.trans) swShowL3(SW.pgm); }, 700);
+  }
+  function swSetPvw(i) { SW.pvw = i; swRender(); dirty = true; }
+  function swFinish(to) {
+    const was = SW.pgm; SW.pgm = to; SW.pvw = was; SW.trans = null;
+    kldTrack('tv/cam-' + (to + 1)); swOnShot(); swRender(); dirty = true;
+  }
+  function swTake(to, type) {
+    if (SW.trans || to === SW.pgm || !SW.on) return;
+    if (SW.l3 >= 0) swHideL3();
+    if (type === 'cut' || reduceMotion) { swFinish(to); return; }
+    SW.trans = { to, type, t0: performance.now(), dur: SW.rate / 30 * 1000, k: 0 };
+    swRender(); dirty = true;
+  }
+  const swCut = () => swTake(SW.pvw, 'cut'), swAuto = () => swTake(SW.pvw, SW.type);
+  function swManual() {
+    if (!SW.auto) return;
+    SW.auto = false; $('sw-autodir').checked = false; clearTimeout(swDirT);
+    fb('Auto director off: you are switching the show');
+  }
+  function swDirect(first) {
+    clearTimeout(swDirT);
+    if (!SW.on || !SW.auto) return;
+    const c = cues[curIdx] || {}, plan = DIRECT[c.song] || DIRECT_DEF, tr = plan[3];
+    if (first) { const s = plan[0][0]; if (s !== SW.pgm && !SW.trans) { SW.pvw = s; swTake(s, tr); } }
+    else if (!SW.trans && SW.pvw !== SW.pgm) swTake(SW.pvw, tr);
+    const hold = (plan[1] + Math.random() * (plan[2] - plan[1])) * 1000;
+    // Like a director calling "ready camera two": the next shot goes on preview before it is taken.
+    swDirT = setTimeout(() => {
+      if (!SW.on || !SW.auto) return;
+      const p2 = (DIRECT[(cues[curIdx] || {}).song] || DIRECT_DEF)[0].filter(i => i !== SW.pgm);
+      SW.pvw = p2[Math.floor(Math.random() * p2.length)]; swRender();
+      swDirT = setTimeout(() => swDirect(false), Math.max(600, hold * 0.3));
+    }, hold * 0.7);
+  }
+  function swCue() { if (TV && SW.on && SW.auto) swDirect(true); }
+  function swStep(now) {
+    if (!SW.on) return;
+    if (SW.trans && !SW.trans.manual) { SW.trans.k = (now - SW.trans.t0) / SW.trans.dur; if (SW.trans.k >= 1) swFinish(SW.trans.to); }
+    const want = SW.ftb ? 1 : 0;
+    if (SW.ftbK !== want) {
+      const d = (now - (SW.ftbT || now)) / (SW.rate / 30 * 1000);
+      SW.ftbK = clamp(SW.ftbK + (want ? d : -d), 0, 1);
+      $('bc-black').style.opacity = SW.ftbK; SWW.pgm.querySelector('.mv-black').style.opacity = SW.ftbK;
+      if (SW.ftbK === want) swRender();
+    }
+    SW.ftbT = now;
+    const fr = Math.floor((now - SW.t0) / 1000 * 30), p = n => String(n).padStart(2, '0');
+    const tc = p(Math.floor(fr / 108000)) + ':' + p(Math.floor(fr / 1800) % 60) + ':' + p(Math.floor(fr / 30) % 60) + ':' + p(fr % 30);
+    if (tc !== swTcLast) { swTcLast = tc; $('sw-tc').textContent = tc; }
+  }
+  function swApplyView() {
+    const on = SW.on && SW.view;
+    vp.classList.toggle('vp-program', on); $('bc').hidden = !on; dirty = true;
+  }
+  function swOpen(on) {
+    if (!TV) return;
+    SW.on = on;
+    $('switcher').hidden = !on || !isAdmin;
+    $('tool-cams').setAttribute('aria-pressed', on); $('tool-cams').textContent = on ? 'Cameras on' : 'Cameras';
+    clearTimeout(swDirT);
+    if (on) {
+      swBuild(); SW.t0 = performance.now(); swSeen.clear(); SW.trans = null;
+      swRender(); swOnShot(); if (SW.auto) swDirect(true);
+      kldTrack('tv/switcher');
+      fb('Camera switcher on. The main view is now the program feed; the switcher is under the stage');
+    } else {
+      SW.trans = null; SW.ftb = false; SW.ftbK = 0; $('bc-black').style.opacity = 0; swHideL3();
+      if (scene3d) scene3d.camsReset();
+      fb('Camera switcher off. The main view is back to the free camera');
+    }
+    swApplyView();
+  }
+  function swBuild() {
+    if (swBuilt) return; swBuilt = true;
+    ['pgm', 'pvw'].forEach(bus => {
+      const row = $('sw-' + bus);
+      CAMS.forEach((c, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.dataset.c = i;
+        b.innerHTML = (i + 1) + '<small>' + esc(c.name) + '</small>'; b.title = 'CAM ' + (i + 1) + ': ' + c.name + ' (' + c.sub + ')' + (bus === 'pgm' ? '. Takes it straight to air' : '');
+        b.addEventListener('click', () => { swManual(); if (bus === 'pgm') swTake(i, 'cut'); else swSetPvw(i); });
+        row.appendChild(b);
+      });
+    });
+    const wins = $('mv-wins');
+    const mk = (cls, l, t, w, h, html) => { const d = document.createElement('div'); d.className = 'mv-win ' + cls; Object.assign(d.style, { left: l + '%', top: t + '%', width: w + '%', height: h + '%' }); d.innerHTML = html; wins.appendChild(d); return d; };
+    SWW.pvw = mk('big pvw', 0, 0, 50, 50, '<span class="mv-tag">PREVIEW</span><span class="umd"></span>');
+    SWW.pgm = mk('big pgm', 50, 0, 50, 50, '<span class="mv-tag">PROGRAM</span><span class="mv-black"></span><span class="umd"></span>');
+    SWW.pvw.title = 'Preview: double-click to take it'; SWW.pvw.addEventListener('dblclick', () => { swManual(); swAuto(); });
+    SWW.tiles = CAMS.map((c, i) => {
+      const d = mk('tile', (i % 4) * 25, 50 + (i < 4 ? 0 : 25), 25, 25, '<span class="umd">' + (i + 1) + ' · ' + esc(c.name) + '</span>');
+      d.title = 'CAM ' + (i + 1) + ': ' + c.name + ' (' + c.sub + '). Click to preview, double-click to take';
+      d.addEventListener('click', () => { swManual(); swSetPvw(i); });
+      d.addEventListener('dblclick', () => { swManual(); swTake(i, 'cut'); });
+      return d;
+    });
+    for (let i = 0; i < 3; i++) {
+      $('l3-n' + i).value = swL3[i][0]; $('l3-t' + i).value = swL3[i][1];
+      ['n', 't'].forEach((f, j) => $('l3-' + f + i).addEventListener('input', e => { swL3[i][j] = e.target.value; lsSet(SW_KEY, swL3); if (SW.l3 === i) { $('bc-l3n').textContent = swL3[i][0]; $('bc-l3t').textContent = swL3[i][1]; } }));
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { SW.panel = en.isIntersecting; }, { threshold: 0 }).observe($('mv'));
+    else SW.panel = true;
+  }
+  if (TV) {
+    $('tool-cams').hidden = false;
+    window.KLD_SW = { state: SW, preview: swSetPvw, cut: swCut, auto: swAuto };
+    $('tool-cams').addEventListener('click', () => swOpen(!SW.on));
+    $('sw-cut').addEventListener('click', () => { swManual(); swCut(); });
+    $('sw-auto').addEventListener('click', () => { swManual(); swAuto(); });
+    $('sw-ftb').addEventListener('click', () => { SW.ftb = !SW.ftb; swRender(); fb(SW.ftb ? 'Fading the program to black' : 'Fading up from black'); });
+    $('sw-l3').addEventListener('click', () => { if (SW.l3 >= 0) swHideL3(); else if (SW.pgm <= 2) swShowL3(SW.pgm, 8000); else fb('Name straps are for CAM 1 to 3: the host, the guest and the band', true); });
+    document.querySelectorAll('.sw-sel [data-tr]').forEach(b => b.addEventListener('click', () => { SW.type = b.dataset.tr; swRender(); }));
+    $('sw-rate').addEventListener('change', e => { SW.rate = +e.target.value || 30; });
+    $('sw-pgmview').addEventListener('change', e => { SW.view = e.target.checked; swApplyView(); });
+    $('sw-autodir').addEventListener('change', e => { SW.auto = e.target.checked; if (SW.auto) { swDirect(true); fb('Auto director on: it picks the shots to suit each segment of the show'); } else clearTimeout(swDirT); });
+    $('sw-safe').addEventListener('change', e => { $('bc-safe').hidden = !e.target.checked; });
+    $('sw-bug').addEventListener('change', e => { $('bc-bug').hidden = !e.target.checked; });
+    $('sw-autol3').addEventListener('change', e => { SW.autoL3 = e.target.checked; });
+    $('sw-tbar').addEventListener('input', e => {
+      if (!SW.on) return;
+      swManual();
+      const v = +e.target.value / 100, k = swTbarDir ? 1 - v : v;
+      if (!SW.trans) { if (k <= 0 || SW.pvw === SW.pgm) return; if (SW.l3 >= 0) swHideL3(); SW.trans = { to: SW.pvw, type: SW.type, manual: true, k }; }
+      if (!SW.trans.manual) return;
+      SW.trans.k = k;
+      if (k >= 1) { swFinish(SW.trans.to); swTbarDir = v >= 0.5 ? 1 : 0; }
+      else if (k <= 0) { SW.trans = null; swRender(); }
+      dirty = true;
+    });
+    document.addEventListener('keydown', e => {
+      if (!SW.on || !isAdmin || e.ctrlKey || e.metaKey || e.altKey || !isConsoleView()) return;
+      const t = e.target;
+      if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !/^(checkbox|range|radio)$/.test(t.type)) || t.isContentEditable)) return;
+      const m = /^Digit([1-8])$/.exec(e.code || '');
+      if (m) { e.preventDefault(); swManual(); const i = +m[1] - 1; if (e.shiftKey) swTake(i, 'cut'); else swSetPvw(i); return; }
+      const k = (e.key || '').toLowerCase();
+      if (k === 'c') { e.preventDefault(); swManual(); swCut(); }
+      else if (k === 'a') { e.preventDefault(); swManual(); swAuto(); }
+    });
+  }
 
   // ---- 7. Forms that email (FormSubmit) ----
   const formTo = () => (SETTINGS.formEmail || '').trim();
@@ -5303,6 +5765,7 @@ function kldTrack(name) {
   setView();
 
   function loop(now) {
+    if (TV) swStep(now);
     if (fade) stepFade(now);
     if (lay) stepLayout(now);
     if (barAnim) stepBars(now);
@@ -5313,7 +5776,7 @@ function kldTrack(name) {
       syncHouse(); changed();
     }
     if (saveDirty && now - lastSave > 1500) { lastSave = now; saveDirty = false; saveShow(); }
-    if (scene3d && (isConsoleView() || pipOn) && (dirty || fx || scene3d.busy() || scene3d.crowdBusy() || scene3d.raveBusy() || scene3d.fogBusy() || scene3d.confBusy() || scene3d.screenBusy() || scene3d.isStrobing() || (fxActive.size && !reduceMotion))) { scene3d.render(now); dirty = false; }
+    if (scene3d && (isConsoleView() || pipOn) && (dirty || fx || scene3d.busy() || scene3d.crowdBusy() || scene3d.raveBusy() || scene3d.fogBusy() || scene3d.confBusy() || scene3d.screenBusy() || scene3d.camBusy() || scene3d.isStrobing() || (fxActive.size && !reduceMotion))) { scene3d.render(now); dirty = false; }
     if (uiDirty) { renderUI(); uiDirty = false; }
     requestAnimationFrame(loop);
   }
