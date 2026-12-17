@@ -819,7 +819,7 @@ Walk-out</textarea>
             </div>
             <div class="ap-group" id="cl-body" hidden>
               <div class="ap-sec"><span class="ap-note" id="cl-who"></span><button type="button" class="cbtn" id="cl-refresh">Refresh</button><button type="button" class="cbtn" id="cl-signout">Disconnect</button></div>
-              <div class="ap-sec"><b class="patch-h">Email alerts</b><span class="ap-note">On. When a client sends paperwork or makes an account, an email goes to <b id="cl-alert-to">noahking110@gmail.com</b> (the booking-form address in Website, if you set one). Press Send a test alert once: the first time, FormSubmit emails you an activation link to click.</span><button type="button" class="cbtn" id="cl-test">Send a test alert</button><span class="ap-note" id="cl-test-msg" role="status"></span></div>
+              <div class="ap-sec"><b class="patch-h">Email alerts</b><span class="ap-note">On. When a client sends paperwork or makes an account, an email goes to <b id="cl-alert-to">noahking110@gmail.com</b>. Press Send a test alert once: the first time, FormSubmit emails you an activation link to click.</span><button type="button" class="cbtn" id="cl-test">Send a test alert</button><span class="ap-note" id="cl-test-msg" role="status"></span></div>
               <div class="pf-list" id="cl-list"></div>
               <div class="ap-group cl-open" id="cl-open" hidden>
                 <b class="patch-h" id="cl-name"></b>
@@ -4930,7 +4930,8 @@ function kldTrack(name) {
   if (location.hash === '#console-clients') setTimeout(() => { if (isAdmin) { openTab('clients'); $('admin-panel').scrollIntoView({ block: 'start' }); } }, 400);
   // The portal always emails the studio about new paperwork and new client accounts:
   // to the booking-form address when one is set, otherwise to the studio email.
-  const alertTo = () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formTo()) ? formTo() : 'noahking110@gmail.com';
+  // Fixed address: Website settings live only in the admin's browser, so clients' devices could never use a custom one.
+  const alertTo = () => 'noahking110@gmail.com';
   window.KLD_NOTIFY = (subject, fields) => sendForm(subject, Object.assign({}, fields, { _template: 'box' }), alertTo());
   const alertNote = () => { if ($('cl-alert-to')) $('cl-alert-to').textContent = alertTo(); };
   alertNote(); $('fm-to').addEventListener('change', alertNote);
