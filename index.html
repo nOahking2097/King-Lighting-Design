@@ -576,6 +576,14 @@ html:not(.is-admin) #console { min-height: 0; padding: 28px 20px; display: block
 html:not(.is-admin) #auth { flex-wrap: wrap; gap: 10px; }
 html:not(.is-admin) #auth .msg { flex-basis: 100%; }
 html:not(.is-admin) .console-card { pointer-events: none; }
+/* Inside Wix (embed): visitors get a card that links to the site, since the console itself is admin-only. */
+.embed-card { display: none; }
+.embed:not(.is-admin) .embed-card { display: grid; gap: 14px; padding: 20px; color: var(--stage-fg); text-decoration: none; background: #0A0C10; }
+.embed:not(.is-admin) .embed-card img { width: 100%; height: auto; max-height: 70vh; object-fit: cover; border-radius: 4px; }
+.embed:not(.is-admin) .embed-card > span { display: grid; gap: 6px; }
+.embed:not(.is-admin) .embed-card b { font-size: 22px; }
+.embed:not(.is-admin) .embed-card .ec-go { color: var(--beam, #F0A24A); font-weight: 600; }
+.embed:not(.is-admin) .embed-link, .embed:not(.is-admin) #console { display: none !important; }
 html:not(.is-admin) .console-card .cc-text { display: none; }
 .admin-link { color: inherit; opacity: .7; }
 </style>
@@ -621,6 +629,10 @@ try { if (localStorage.getItem('kld-admin-v1')) document.documentElement.classLi
       <div class="console-head"><a href="#home" class="back-home">← Home</a><h2>3D lighting console</h2></div>
 
       <a class="embed-link" href="./" target="_blank" rel="noopener">Kings Lighting Design · open the full site ↗</a>
+      <a class="embed-card" href="./" target="_blank" rel="noopener">
+        <img src="og-image.png" alt="The Kings Lighting Design 3D console lighting a church stage" width="1200" height="630" loading="lazy">
+        <span><b>Kings Lighting Design</b><span>Church and stage lighting design, with every show built and programmed in 3D before load-in.</span><span class="ec-go">Visit the website ↗</span></span>
+      </a>
       <div class="console locked" id="console">
         <form class="auth" id="auth" autocomplete="on" novalidate>
           <span class="patch-h" id="auth-h">Admin sign-in</span>
@@ -881,7 +893,7 @@ Walk-out</textarea>
 
           <div class="ap-pane" data-pane="new" role="tabpanel" hidden>
             <div class="whatsnew">
-              <h3>Kings Lighting Console 2.0</h3>
+              <h3>Kings Lighting Console 2.3</h3>
               <p>A big update to the console and the admin tools. Everything here is for admins only; visitors see the results.</p>
               <ul>
                 <li><b>Service plan.</b> Paste a Planning Center order of service and get a full cue list and slide deck.</li>

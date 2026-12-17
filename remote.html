@@ -75,7 +75,7 @@ button:active, button.hit { filter: brightness(1.5); transform: scale(.98); }
   }
   function send(c, el) {
     if (el) { el.classList.add('hit'); setTimeout(function () { el.classList.remove('hit'); }, 150); }
-    if (navigator.vibrate) navigator.vibrate(15);
+    if (el && navigator.vibrate) navigator.vibrate(15);  // only on a real tap
     var p = mode === 'fb'
       ? db.collection('remotes').doc(topic).collection('cmds').add({ m: c, at: firebase.firestore.FieldValue.serverTimestamp() })
       : sendNtfy(c);
@@ -87,7 +87,7 @@ button:active, button.hit { filter: brightness(1.5); transform: scale(.98); }
   }
   document.querySelectorAll('[data-c]').forEach(function (b) { b.addEventListener('click', function () { send(b.dataset.c, b); }); });
   var bl = $('blind'), held = false;
-  function hold(on) { if (held === on) return; held = on; bl.classList.toggle('on', on); send(on ? 'blind-on' : 'blind-off'); }
+  function hold(on) { if (held === on) return; held = on; bl.classList.toggle('on', on); send(on ? 'blind-on' : 'blind-off', on ? bl : null); }
   bl.addEventListener('pointerdown', function (e) { e.preventDefault(); try { bl.setPointerCapture(e.pointerId); } catch (x) {} hold(true); });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { bl.addEventListener(ev, function () { hold(false); }); });
   bl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
