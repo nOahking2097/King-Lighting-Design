@@ -683,9 +683,14 @@ form .form-status { color: #6B6052; }
 .quote-form { background: #FBF8F1; border-radius: 0; }
 .testimonials blockquote { background: #FBF8F1; color: #1F1B16; border-radius: 0; border-left: 3px solid var(--accent); font-family: var(--f-display); font-style: italic; }
 
-footer { padding-block: 36px; color: var(--muted); font-size: 13px; border-top: 1px dashed var(--line); }
+footer { padding-block: 36px 96px; color: var(--muted); font-size: 13px; border-top: 1px dashed var(--line); }
 footer .sign { font: 400 20px var(--f-hand); color: var(--fg); }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer .foot-links { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+footer .foot-links a { color: var(--fg); text-decoration: none; }
+footer .foot-links a:hover { text-decoration: underline; }
+footer .foot-links .admin-link { margin-left: auto; font-weight: 400; color: var(--muted); }
+@media (max-width: 520px) { footer .foot-links .admin-link { margin-left: 0; } }
 
 @media (max-width: 960px) {
   .projects { grid-template-columns: 1fr 1fr; }
@@ -1518,7 +1523,7 @@ Walk-out</textarea>
   </div>
 </div>
 <footer>
-  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.6</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it. <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a> · <a href="#console" class="admin-link">Studio admin sign-in</a></span></div>
+  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.6</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it.</span><nav class="foot-links" aria-label="Legal"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="#console" class="admin-link">Studio admin sign-in</a></nav></div>
 </footer>
 
 <script>
