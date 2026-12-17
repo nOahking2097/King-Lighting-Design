@@ -722,7 +722,7 @@ Walk-out</textarea>
               <b class="patch-h">Phone remote</b>
               <button type="button" class="cbtn" id="rem-on" aria-pressed="false">Turn on the phone remote</button>
               <button type="button" class="cbtn warn" id="rem-new">New remote code</button>
-              <span class="ap-note" id="rem-info">Your phone becomes a Go, Back, Blinder and slide remote for this console. Taps travel through ntfy.sh, a free relay, using a private code only you have.</span>
+              <span class="ap-note" id="rem-info">Your phone becomes a Go, Back, Blinder and slide remote for this console. Taps travel through your Firebase database (ntfy.sh is the backup), using a private code only you have.</span>
             </div>
             <div class="rem-box" id="rem-box" hidden><div id="rem-qr" class="rem-qr"></div><div><span class="ap-note">Scan with your phone, or open:</span><code id="rem-link"></code></div></div>
           </div>
@@ -4380,26 +4380,28 @@ function kldTrack(name) {
   $('midi-clear').addEventListener('click', () => { midiMap = {}; lsSet('kld-midi', midiMap); midiRender(); });
   if (lsGet('kld-midi-on', false) && navigator.requestMIDIAccess && isAdmin) midiConnect();
 
-  // ---- 5. Phone remote (through ntfy.sh) ----
-  let remTopic = lsGet('kld-remote', null), remES = null, remLast = '';
+  // ---- 5. Phone remote: through the studio's Firebase database, with ntfy.sh as the fallback ----
+  let remTopic = lsGet('kld-remote', null), remES = null, remFs = null, remLast = '', remNtfyPhone = false;
   const newTopic = () => 'kld-' + [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
   if (!remTopic) { remTopic = newTopic(); lsSet('kld-remote', remTopic); }
   const remURL = () => new URL('remote.html', location.href.split('#')[0].split('?')[0]).href + '#' + remTopic;
   function remSend(text) { try { fetch('https://ntfy.sh/' + remTopic + '-cue', { method: 'POST', body: text }).catch(() => {}); } catch (e) {} }
+  const remIsOn = () => !!(remES || remFs);
   function remStatus() {
-    if (!remES) return;
+    if (!remIsOn()) return;
     const c = cues[curIdx], n = cues[curIdx + 1];
-    const t = (c ? 'Q' + c.num + ' ' + c.name : '') + (n ? '  ▸ next: Q' + n.num + ' ' + n.name : '  ▸ end of list');
-    if (t !== remLast) { remLast = t; remSend(t); }
+    const t = !isAdmin ? 'The console is locked. Sign in as admin on the computer to use the remote.'
+      : (c ? 'Q' + c.num + ' ' + c.name : '') + (n ? '  ▸ next: Q' + n.num + ' ' + n.name : '  ▸ end of list');
+    if (t !== remLast) { remLast = t; if (remFs) remFs.status(t); if (remNtfyPhone) remSend(t); }
   }
   function remCmd(m) {
-    if (!isAdmin) return;
     const k = String(m || '').trim().toLowerCase();
+    if (k === 'hello') { remLast = ''; remStatus(); return; }
+    if (!isAdmin) return;
     if (k === 'go') go(); else if (k === 'back') back();
     else if (k === 'blind-on') blind(true); else if (k === 'blind-off') blind(false);
     else if (k === 'next' || k === 'prev') { if (SCREENS) stepSlide(k === 'next' ? 1 : -1); }
     else if (k === 'confetti') $('tool-confetti').click();
-    else if (k === 'hello') { remLast = ''; remStatus(); }
     else if (/^cue \d+(\.\d+)?$/.test(k)) gotoNum(+k.slice(4));
   }
   function remQR() {
@@ -4408,22 +4410,37 @@ function kldTrack(name) {
     if (window.QRCode) draw();
     else { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload = draw; s.onerror = () => { box.hidden = true; }; document.head.appendChild(s); }
   }
+  const REM_ON_TEXT = 'Remote is on. Open the link on your phone (keep this page open). Anyone with the link can press Go, so make a new code if you share it by mistake.';
   function remOn(on) {
     if (remES) { remES.close(); remES = null; }
+    if (remFs) { remFs.close(); remFs = null; }
+    remNtfyPhone = false;
     if (on && isAdmin) {
       try {
+        // ntfy.sh is only the fallback now: its free daily message limit runs out during a long rehearsal.
         remES = new EventSource('https://ntfy.sh/' + remTopic + '/sse');
-        remES.onmessage = ev => { let d; try { d = JSON.parse(ev.data); } catch (e) { return; } if (!d.event || d.event === 'message') remCmd(d.message); };
-        remES.onopen = () => { $('rem-info').textContent = 'Remote is on. Open the link on your phone (keep this page open). Anyone with the link can press Go, so make a new code if you share it by mistake.'; remLast = ''; remStatus(); };
-        remES.onerror = () => { $('rem-info').textContent = 'Waiting for the relay (ntfy.sh)… It reconnects by itself. The remote works on the live website.'; };
-      } catch (e) { $('rem-info').textContent = 'This browser could not connect to the relay.'; on = false; }
+        remES.onmessage = ev => { let d; try { d = JSON.parse(ev.data); } catch (e) { return; } if (!d.event || d.event === 'message') { if (d.message === 'hello') remNtfyPhone = true; remCmd(d.message); } };
+        remES.onopen = () => { if (!remFs) $('rem-info').textContent = REM_ON_TEXT; remLast = ''; remStatus(); };
+        remES.onerror = () => { if (!remFs) $('rem-info').textContent = 'Waiting for the relay (ntfy.sh)… It reconnects by itself. The remote works on the live website.'; };
+      } catch (e) { remES = null; }
+      if (window.KLD_PORTAL && window.KLD_PORTAL.remote) {
+        remFs = window.KLD_PORTAL.remote(remTopic, remCmd, (st, code) => {
+          if (st === 'ok') { $('rem-info').textContent = REM_ON_TEXT; return; }
+          $('rem-info').textContent = code === 'permission-denied'
+            ? 'The remote is using the backup relay (ntfy.sh), which has a small daily limit. To fix it for good, publish the latest firestore.rules in Firebase.'
+            : 'Could not reach Firebase. The remote is using the backup relay (ntfy.sh) for now.';
+        });
+        remLast = ''; remStatus();
+      }
+      if (!remES && !remFs) { $('rem-info').textContent = 'This browser could not connect to the relay.'; on = false; }
     }
-    $('rem-on').setAttribute('aria-pressed', !!remES); $('rem-on').textContent = remES ? 'Turn off the phone remote' : 'Turn on the phone remote';
-    $('rem-box').hidden = !remES; if (remES) { $('rem-link').textContent = remURL(); remQR(); }
-    lsSet('kld-remote-on', !!remES);
+    const live = remIsOn();
+    $('rem-on').setAttribute('aria-pressed', live); $('rem-on').textContent = live ? 'Turn off the phone remote' : 'Turn on the phone remote';
+    $('rem-box').hidden = !live; if (live) { $('rem-link').textContent = remURL(); remQR(); }
+    lsSet('kld-remote-on', live);
   }
-  $('rem-on').addEventListener('click', () => remOn(!remES));
-  $('rem-new').addEventListener('click', () => { remTopic = newTopic(); lsSet('kld-remote', remTopic); if (remES) remOn(true); fb('New remote code. Scan the new QR code; the old link no longer works'); });
+  $('rem-on').addEventListener('click', () => remOn(!remIsOn()));
+  $('rem-new').addEventListener('click', () => { remTopic = newTopic(); lsSet('kld-remote', remTopic); if (remIsOn()) remOn(true); fb('New remote code. Scan the new QR code; the old link no longer works'); });
   setInterval(remStatus, 800);
   if (lsGet('kld-remote-on', false) && isAdmin) remOn(true);
 

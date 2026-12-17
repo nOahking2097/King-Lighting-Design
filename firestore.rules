@@ -16,6 +16,23 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Phone remote: the console writes the current cue to remotes/{code}, the phone adds taps to
+    // remotes/{code}/cmds. The code is a long random secret, so only someone who has it can use it.
+    match /remotes/{code} {
+      function okCode() { return code.matches('kld-[0-9a-f]{24}'); }
+      function okMsg(max) {
+        return request.resource.data.keys().hasOnly(['m', 'at'])
+          && request.resource.data.m is string && request.resource.data.m.size() <= max
+          && request.resource.data.at == request.time;
+      }
+      allow get: if okCode();
+      allow create, update: if okCode() && okMsg(200);
+      match /cmds/{id} {
+        allow read, delete: if okCode();
+        allow create: if okCode() && okMsg(20);
+      }
+    }
+
     match /clients/{uid} {
       function me() { return signedIn() && request.auth.uid == uid; }
       function approvedMe() { return me() && get(/databases/$(database)/documents/clients/$(uid)).data.approved == true; }

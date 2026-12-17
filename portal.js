@@ -382,7 +382,40 @@
     try { await ensure(); clSay(''); await clRender(); } catch (e) { clSay(adminErr(e), true); }
   }
 
+  // ---------- Phone remote relay: remotes/{code} holds the cue text, remotes/{code}/cmds the taps ----------
+  // The code is a long random secret; firestore.rules only lets someone who knows it read or write it.
+  function remote(code, onCmd, onState) {
+    let off = null, closed = false, last = null, beat = null;
+    const ref = () => db.collection('remotes').doc(code);
+    ensure().then(() => {
+      if (closed) return;
+      let first = true;
+      off = ref().collection('cmds').orderBy('at').onSnapshot(snap => {
+        onState('ok');
+        snap.docChanges().forEach(ch => {
+          if (ch.type !== 'added') return;
+          // Taps left over from before the console was listening are cleared, not run.
+          if (!first) onCmd(String(ch.doc.data().m || ''));
+          ch.doc.ref.delete().catch(() => {});
+        });
+        first = false;
+      }, e => onState('error', e && e.code));
+      if (last != null) put(last);
+      // A heartbeat lets the phone tell a console that is open from one that was closed.
+      beat = setInterval(() => { if (last != null) put(last); }, 60000);
+    }).catch(e => onState('error', (e && e.code) || 'load'));
+    function put(m) {
+      if (!db) return;
+      ref().set({ m: String(m).slice(0, 200), at: firebase.firestore.FieldValue.serverTimestamp() }).catch(e => onState('error', e && e.code));
+    }
+    return {
+      status(m) { last = m; put(m); },
+      close() { closed = true; if (off) off(); if (beat) clearInterval(beat); if (db) ref().set({ m: 'The console turned the phone remote off.', at: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {}); }
+    };
+  }
+
   window.KLD_PORTAL = {
+    remote,
     openClientPage: initClientPage,
     openAdmin,
     // The console passes the admin's sign-in here so the Clients tab can connect without asking again (kept in memory only).

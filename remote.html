@@ -49,10 +49,41 @@ button:active, button.hit { filter: brightness(1.5); transform: scale(.98); }
     return;
   }
   var base = 'https://ntfy.sh/' + topic;
+  // Taps and cue names travel through the studio's Firebase database. If that is not set up yet,
+  // the remote falls back to ntfy.sh, a free relay with a small daily limit.
+  var FB = { apiKey: 'AIzaSyAe0pkF9upr9GCqQPUxC68GLFD7Nbbb9dg', authDomain: 'kings-lighting-design.firebaseapp.com', projectId: 'kings-lighting-design', appId: '1:693735040922:web:3f65493369cd28b43e7c23' };
+  var SDK = 'https://cdn.jsdelivr.net/npm/firebase@13.4.0/';
+  var mode = 'starting', db = null, heard = 0, watch = null;
+  function conn(t, ok) { $('conn').textContent = t; $('conn').className = ok ? 'ok' : ''; }
+  function hint() {
+    $('cue').textContent = 'The console is not answering. On the computer: open the console, sign in as admin, then Admin tools ▸ Controllers ▸ Turn on the phone remote, and keep that page open.';
+    conn('console offline', false);
+  }
+  // No word from the console for a while means it is closed, locked away or asleep.
+  // Firebase: the console checks in every minute. ntfy.sh: the console only answers "hello", so only the first answer is awaited.
+  function alive(got) {
+    clearTimeout(watch);
+    if (mode === 'fb') watch = setTimeout(hint, 150000);
+    else if (!got && !heard) watch = setTimeout(hint, 8000);
+    if (got) heard = Date.now();
+  }
+  function sendNtfy(c) {
+    return fetch(base, { method: 'POST', body: c }).then(function (r) {
+      if (r.status === 429) throw new Error('limit');
+      if (!r.ok) throw new Error('http');
+    });
+  }
   function send(c, el) {
     if (el) { el.classList.add('hit'); setTimeout(function () { el.classList.remove('hit'); }, 150); }
     if (navigator.vibrate) navigator.vibrate(15);
-    fetch(base, { method: 'POST', body: c }).then(function (r) { $('msg').textContent = r.ok ? '' : 'Not sent. Check your connection.'; }).catch(function () { $('msg').textContent = 'Not sent. Check your connection.'; });
+    var p = mode === 'fb'
+      ? db.collection('remotes').doc(topic).collection('cmds').add({ m: c, at: firebase.firestore.FieldValue.serverTimestamp() })
+      : sendNtfy(c);
+    p.then(function () { $('msg').textContent = ''; }).catch(function (e) {
+      $('msg').textContent = e && e.message === 'limit'
+        ? 'The backup relay (ntfy.sh) is over its free daily limit. Publish the latest firestore.rules in Firebase to fix this for good.'
+        : 'Not sent. Check your connection.';
+    });
   }
   document.querySelectorAll('[data-c]').forEach(function (b) { b.addEventListener('click', function () { send(b.dataset.c, b); }); });
   var bl = $('blind'), held = false;
@@ -60,15 +91,37 @@ button:active, button.hit { filter: brightness(1.5); transform: scale(.98); }
   bl.addEventListener('pointerdown', function (e) { e.preventDefault(); try { bl.setPointerCapture(e.pointerId); } catch (x) {} hold(true); });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { bl.addEventListener(ev, function () { hold(false); }); });
   bl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  // The console posts the current and next cue to <code>-cue.
-  var es;
-  function listen() {
-    try { es = new EventSource(base + '-cue/sse'); } catch (e) { $('conn').textContent = 'no connection'; return; }
-    es.onopen = function () { $('conn').textContent = 'connected'; $('conn').className = 'ok'; send('hello'); };
-    es.onerror = function () { $('conn').textContent = 'reconnecting…'; $('conn').className = ''; };
-    es.onmessage = function (ev) { try { var d = JSON.parse(ev.data); if (!d.event || d.event === 'message') $('cue').textContent = d.message; } catch (e) {} };
+
+  function showCue(t) { $('cue').textContent = t; conn('connected', true); alive(true); }
+  // Backup: the console posts the current and next cue to <code>-cue on ntfy.sh.
+  function listenNtfy() {
+    mode = 'ntfy';
+    var es;
+    try { es = new EventSource(base + '-cue/sse'); } catch (e) { conn('no connection'); return; }
+    es.onopen = function () { conn('waiting for the console…'); alive(); send('hello'); };
+    es.onerror = function () { conn('reconnecting…'); };
+    es.onmessage = function (ev) { try { var d = JSON.parse(ev.data); if (!d.event || d.event === 'message') showCue(d.message); } catch (e) {} };
   }
-  listen();
+  function load(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  (window.firebase ? Promise.resolve() : load(SDK + 'firebase-app-compat.js').then(function () { return load(SDK + 'firebase-firestore-compat.js'); }))
+    .then(function () {
+      var app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FB);
+      db = app.firestore();
+      var emu = window.KLD_FB_EMU; if (emu) db.useEmulator(emu.host, emu.port); // only set by the test setup
+      var first = true;
+      db.collection('remotes').doc(topic).onSnapshot(function (snap) {
+        if (mode !== 'fb') { mode = 'fb'; }
+        if (!snap.exists) { if (first) { first = false; hint(); } return; }
+        first = false;
+        showCue(String(snap.data().m || ''));
+      }, function (e) {
+        // Rules not published yet (or no connection to Firebase): use the backup relay.
+        if (mode !== 'ntfy') listenNtfy();
+      });
+      mode = 'fb'; conn('waiting for the console…'); alive();
+      send('hello');
+    })
+    .catch(function () { listenNtfy(); });
   var lock = null;
   function wake() { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {}); }
   document.addEventListener('visibilitychange', wake); wake();
