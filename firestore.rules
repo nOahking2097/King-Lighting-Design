@@ -1,6 +1,6 @@
 rules_version = '2';
-// Kings Lighting Design · client portal security rules.
-// Paste this whole file into Firebase console → Firestore Database → Rules, then press Publish.
+// Kings Lighting Design - client portal security rules.
+// Paste this whole file into Firebase console > Firestore Database > Rules, then press Publish.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
