@@ -480,11 +480,39 @@
     } catch (e) { return 'manual'; }
     finally { if (app2) app2.delete().catch(() => {}); }
   }
+  // ---- Show photos for the Recent shows cards: anyone can look, admins add and remove them ----
+  // Each photo is a small thumbnail in gallery/{id} and the full picture in gallery/{id}/full/img,
+  // so opening a show loads only thumbnails until someone clicks a photo.
+  async function galleryList(show) {
+    await ensure();
+    const snap = await db.collection('gallery').where('show', '==', show).get();
+    return snap.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => (a.n || 0) - (b.n || 0));
+  }
+  async function galleryFull(id) {
+    await ensure();
+    const d = await db.collection('gallery').doc(id).collection('full').doc('img').get();
+    return d.exists ? d.data().d : null;
+  }
+  async function galleryAdd(show, full, thumb, w, h, cap, n) {
+    await ensure();
+    if (!auth.currentUser) throw Object.assign(new Error('signin'), { code: 'kld/signin' });
+    const ref = db.collection('gallery').doc();
+    await ref.collection('full').doc('img').set({ d: full });
+    await ref.set({ show, th: thumb, w, h, cap: String(cap || '').slice(0, 140), n: n || Date.now(), at: fb.firestore.FieldValue.serverTimestamp(), by: auth.currentUser.email });
+    return ref.id;
+  }
+  async function galleryCaption(id, cap) { await ensure(); await db.collection('gallery').doc(id).update({ cap: String(cap || '').slice(0, 140) }); }
+  async function galleryRemove(id) {
+    await ensure();
+    await db.collection('gallery').doc(id).collection('full').doc('img').delete();
+    await db.collection('gallery').doc(id).delete();
+  }
   async function removeAdmin(email) { await ensure(); await db.collection('admins').doc(String(email).toLowerCase()).delete(); }
 
   window.KLD_PORTAL = {
     consoleLogin, consoleSession, resetPassword, listAdmins, addAdmin, removeAdmin,
     remote,
+    galleryList, galleryFull, galleryAdd, galleryCaption, galleryRemove,
     openClientPage: initClientPage,
     openAdmin,
     // The console passes the admin's sign-in here so the Clients tab can connect without asking again (kept in memory only).

@@ -595,6 +595,44 @@ section.band + section.band { border-top: 1px dashed var(--line); }
 .proj h3 { font-size: 24px; font-weight: 600; }
 .proj .venue { font: 13px var(--f-mono); color: var(--muted); }
 .proj p { color: var(--muted); font-size: 15.5px; }
+.proj[data-show] .proj-img { cursor: zoom-in; }
+.proj-photos { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--f-mono); letter-spacing: .04em; color: var(--accent); background: none; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.proj-photos:hover { background: var(--accent); color: var(--accent-ink); }
+.proj-photos svg { width: 16px; height: 16px; }
+/* Show photo gallery */
+.gal { position: fixed; inset: 0; z-index: 70; background: rgba(8, 9, 12, .86); display: grid; place-items: center; padding: 20px; }
+.gal[hidden] { display: none; }
+.gal-box { width: min(1100px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; background: var(--bg); color: var(--fg); border-radius: 10px; padding: 20px 22px 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
+.gal-top { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.gal-top h3 { font-size: clamp(22px, 3vw, 30px); }
+.gal-top span { font: 13px var(--f-mono); color: var(--muted); }
+.gal-x, .gal-vx { margin-left: auto; background: none; border: 0; font-size: 30px; line-height: 1; color: inherit; cursor: pointer; padding: 0 6px; }
+.gal-admin { display: none; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 12px; margin-bottom: 14px; border: 1px dashed var(--line); border-radius: 8px; font-size: 14px; color: var(--muted); }
+.is-admin .gal-admin { display: flex; }
+.gal-add { display: inline-flex; align-items: center; gap: 6px; font: 600 14px var(--f-body); color: var(--accent-ink); background: var(--accent); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+.gal-add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.gal-th { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--surface); }
+.gal-th > button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gal-th img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.gal-th:hover img { transform: scale(1.03); }
+.gal-th .gal-c { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 12.5px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); pointer-events: none; }
+.gal-th .gal-tools { display: none; position: absolute; top: 6px; right: 6px; gap: 4px; }
+.is-admin .gal-th .gal-tools { display: flex; }
+.gal-tools button { font: 600 11px var(--f-mono); background: rgba(0, 0, 0, .72); color: #fff; border: 1px solid rgba(255, 255, 255, .3); border-radius: 4px; padding: 3px 7px; cursor: pointer; }
+.gal-tools button.sure { background: #B23A1E; }
+.gal-empty { text-align: center; padding: 40px 10px; color: var(--muted); }
+.gal-view { position: fixed; inset: 0; z-index: 71; background: #050507; display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; touch-action: pan-y; }
+.gal-view[hidden] { display: none; }
+.gal-view figure { margin: 0; height: 100dvh; display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; padding: 50px 0 16px; min-width: 0; }
+.gal-view img { max-width: 100%; max-height: calc(100dvh - 120px); object-fit: contain; display: block; }
+.gal-view figcaption { color: #ddd; font-size: 15px; padding-top: 10px; text-align: center; }
+.gal-view > button.nav { height: 100%; background: none; border: 0; color: #fff; font-size: 48px; cursor: pointer; opacity: .7; }
+.gal-view > button.nav:hover { opacity: 1; }
+.gal-view .gal-vx { position: absolute; top: 10px; right: 12px; color: #fff; }
+.gal-view .gal-pos { position: absolute; top: 18px; left: 18px; font: 13px var(--f-mono); color: #aaa; }
+.gal-view .gal-load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #aaa; font: 13px var(--f-mono); }
+@media (max-width: 600px) { .gal { padding: 0; } .gal-box { border-radius: 0; max-height: 100dvh; height: 100dvh; padding: 16px; } .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; } .gal-view { grid-template-columns: 40px 1fr 40px; } }
 .spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); padding-top: 10px; gap: 8px; margin: 0; }
 .spec dt { font: 11px var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .spec dd { margin: 0; font: 500 15px var(--f-mono); font-variant-numeric: tabular-nums; }
@@ -992,7 +1030,7 @@ Walk-out</textarea>
 
           <div class="ap-pane" data-pane="new" role="tabpanel" hidden>
             <div class="whatsnew">
-              <h3>Kings Lighting Console 2.5</h3>
+              <h3>Kings Lighting Console 2.6</h3>
               <p>A big update to the console and the admin tools. Everything here is for admins only; visitors see the results.</p>
               <ul>
                 <li><b>Service plan.</b> Paste a Planning Center order of service and get a full cue list and slide deck.</li>
@@ -1002,6 +1040,7 @@ Walk-out</textarea>
                 <li><b>Room.</b> Set seat rows, seating width, stage width and bar heights to match a real venue.</li>
                 <li><b>Paperwork.</b> Download a numbered light plot and a fixture list straight from the rig.</li>
                 <li><b>Website.</b> The booking form can email you, a new lighting estimate tool turns visitors into leads, and you can add your own portfolio and testimonials.</li>
+                <li><b>Church cameras and show photos (2.6).</b> The camera switcher now works in the mega church too, set up like a church live stream: leader, worship team, band, guitar, jib, wide, congregation and handheld cameras, with the side screens showing the program. On the website, each show in Recent shows has a See photos button; admins add, caption and delete photos right there.</li>
                 <li><b>TV camera switcher (2.5).</b> In the TV studio, press Cameras for a broadcast control room: eight live cameras (host, guest, band, two-shot, jib, wide, audience and Steadicam), a multiview with preview and program tally, cut, mix, dip and wipe transitions, a T-bar, fade to black, name straps, a show logo, safe areas, timecode and an auto director that cuts the show for you. Tally lights on the studio cameras show which one is live.</li>
                 <li><b>Training coach and site assistant (2.4).</b> Training has seven hands-on lessons. A coach stays on screen, scrolls to and lights up each button or fader, explains what it is for, and ticks the step off when you do it. Visitors get an "Ask us" assistant that answers common questions and emails their messages to the studio.</li>
                 <li><b>Firebase sign-in (2.3).</b> The console and Effects page are now for admins only, and admins sign in through Firebase. Add or remove admins in Access. The phone remote now runs through Firebase too, so it no longer stalls on "waiting for the console".</li>
@@ -1028,7 +1067,7 @@ Walk-out</textarea>
               <button type="button" id="tool-sound" aria-pressed="false" title="Turn the crowd sound on or off">Crowd sound off</button>
               <button type="button" id="tool-confetti" title="Fire the confetti cannons">Confetti</button>
               <button type="button" id="tool-view" title="Jump the camera to the stage, the back of the house, or straight down">View: Stage</button>
-              <button type="button" id="tool-cams" aria-pressed="false" hidden title="Camera switcher: cut between eight studio cameras like a TV control room">Cameras</button>
+              <button type="button" id="tool-cams" aria-pressed="false" hidden title="Camera switcher: cut between eight live cameras like a TV control room or church live stream">Cameras</button>
               <button type="button" id="tool-fs" title="Fill the screen with the stage (Esc to leave)">Full screen</button>
             </div>
             <div class="vp-play" role="group" aria-label="Playback"><button type="button" id="fs-back">Back</button><button type="button" class="go" id="fs-go">Go</button></div>
@@ -1213,7 +1252,7 @@ Walk-out</textarea>
             <section><h4>Rig (admin)</h4><ul><li><b>Patch</b> adds lights to any bar: moving spots, washes, beams, profiles, Fresnels, LED PARs, blinders, strobes and lasers.</li><li><b>Add bar</b> / <b>Remove bar</b> hang or strike electrics; <b>Fly bar in / out</b> flies the bar picked in Position.</li><li>The lit cross is light <b>Cross</b>: give it any colour or level, and each cue keeps it.</li></ul></section>
             <section><h4>Effects and atmosphere</h4><ul><li><b>Rave mode</b> moves every light over the crowd on a 128 BPM beat, with fog at 100.</li><li><b>Fog</b> fader runs the fog machines; <b>Haze</b> makes beams show.</li><li><b>Confetti</b> fires the cannons; a cue can fire them too.</li><li>Hold <b>Blinder hit</b> to flash every audience blinder.</li><li><b>Crowd sound</b> plays a live crowd; the <b>Audience</b> menu makes them sit, cheer or applaud.</li><li><b>House</b> fader sets the house lights; each cue stores its house level.</li></ul></section>
             <section><h4>Set and stage</h4><ul><li>The <b>Set</b> bar adds scenery, furniture and actors; the <b>Set</b> tool drags them around.</li><li><b>Rotate 45°</b> turns a piece; <b>Fly in / out</b> flies scenery.</li><li><b>Curtain</b>, <b>Cyc in / out</b> and <b>Masking off</b> change the stage.</li><li>The <b>Venue</b> menu switches between the mega church, the theater and the TV studio.</li><li>Each cue remembers the set, flown pieces, cyc and curtain.</li></ul></section>
-            <section><h4>TV studio cameras</h4><ul><li>Press <b>Cameras</b> on the stage toolbar. The main view becomes the program feed, and the switcher opens under the stage.</li><li>Pick the next shot on the <b>PVW</b> row (or keys 1–8), then press <b>CUT</b> or <b>AUTO</b>. The <b>PGM</b> row (or Shift+1–8) cuts straight to air.</li><li>Choose <b>MIX</b>, <b>DIP</b> or <b>WIPE</b> and a rate, or drag the <b>T-bar</b> to mix by hand. <b>FTB</b> fades to black; <b>NAME</b> puts up the name strap.</li><li><b>Auto director</b> picks the shots for each segment as you run the cues.</li></ul></section>
+            <section><h4>Cameras (TV studio and mega church)</h4><ul><li>Press <b>Cameras</b> on the stage toolbar. The main view becomes the program feed, and the switcher opens under the stage.</li><li>Pick the next shot on the <b>PVW</b> row (or keys 1–8), then press <b>CUT</b> or <b>AUTO</b>. The <b>PGM</b> row (or Shift+1–8) cuts straight to air.</li><li>Choose <b>MIX</b>, <b>DIP</b> or <b>WIPE</b> and a rate, or drag the <b>T-bar</b> to mix by hand. <b>FTB</b> fades to black; <b>NAME</b> puts up the name strap.</li><li><b>Auto director</b> picks the shots for each segment as you run the cues.</li></ul></section>
             <section><h4>Screens (mega church and TV studio)</h4><ul><li>The <b>Screens</b> panel edits the slides on the side screens: titles, lyrics, backgrounds and a countdown.</li><li><b>IMAG camera</b> shows a close-up of the worship leader; <b>Black</b> clears the screens.</li><li>Cues remember what is on the screens.</li></ul></section>
             <section><h4>Cue list</h4><ul><li>In the church the cue list runs like a Sunday service: walk-in, songs by section, prayer, message, response, walk-out.</li><li>Each cue has a label, time, auto-follow and an operator note; admins change them in <b>Edit cue</b>.</li><li><b>Insert cue after this</b> adds point cues like 4.5.</li></ul></section>
             <section><h4>Admin and saving</h4><ul><li>Sign in as admin to change the rig, cues and set; visitors can watch and run cues.</li><li><kbd>Ctrl+Z</kbd> undoes, <kbd>Ctrl+Shift+Z</kbd> or <kbd>Ctrl+Y</kbd> redoes.</li><li>Your show saves in this browser; <b>Reset show</b> brings back the demo.</li><li>Publish to the website: Download show file, then upload it to GitHub as <code>show.json</code>.</li><li>Other admins: any admin approves their email in <b>Access</b> and publishes; they sign in with their own email and password.</li></ul></section>
@@ -1274,17 +1313,19 @@ Walk-out</textarea>
         <p data-edit="w-intro">Shows we have lit, from school musicals to church events.</p>
       </div>
       <div class="projects" id="projects">
-        <article class="proj">
+        <article class="proj" data-show="frozen">
           <div class="proj-img wide"><img src="frozen.jpg" alt="Frozen, the Broadway musical" width="738" height="345" loading="lazy"><span class="tag">MUSICAL</span></div>
           <h3 data-edit="w-frozen">Frozen</h3>
           <span class="venue" data-edit="w-frozen-venue">Egg Harbor Township High School · 2026</span>
           <p data-edit="w-frozen-text">Lighting design for Egg Harbor Township High School's production of Frozen.</p>
+          <button type="button" class="proj-photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>See photos</button>
         </article>
-        <article class="proj">
+        <article class="proj" data-show="nts">
           <div class="proj-img logo"><img src="night-to-shine.jpg" alt="Night to Shine, Tim Tebow Foundation logo" width="405" height="405" loading="lazy"><span class="tag">CHURCH</span></div>
           <h3 data-edit="w-nts">Night to Shine</h3>
           <span class="venue" data-edit="w-nts-venue">Fresh Start Church</span>
           <p data-edit="w-nts-text">Lighting for Night to Shine at Fresh Start Church.</p>
+          <button type="button" class="proj-photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>See photos</button>
         </article>
       </div>
       <div class="testimonials" id="testimonials" hidden></div>
@@ -1437,6 +1478,21 @@ Walk-out</textarea>
   <div class="pip-bar"><span class="pip-cue" id="pip-cue"></span><span class="pip-btns"><button type="button" id="pip-back">Back</button><button type="button" class="go" id="pip-go">Go</button><button type="button" id="pip-up" title="Scroll back to the console">Console</button><button type="button" id="pip-x" title="Hide the floating stage" aria-label="Hide the floating stage">✕</button></span></div>
   <div class="pip-stage" id="pip-stage"></div>
 </aside>
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="gal-h" hidden>
+  <div class="gal-box">
+    <div class="gal-top"><h3 id="gal-h">Photos</h3><span id="gal-count"></span><button type="button" class="gal-x" id="gal-x" aria-label="Close photos">×</button></div>
+    <div class="gal-admin"><label class="gal-add">+ Add photos<input type="file" id="gal-file" accept="image/*" multiple></label><span id="gal-msg">Admins only: pick photos from your phone or computer. They are resized and published here for everyone.</span></div>
+    <div class="gal-grid" id="gal-grid"></div>
+    <p class="gal-empty" id="gal-empty" hidden>Photos from this show are coming soon.</p>
+  </div>
+  <div class="gal-view" id="gal-view" hidden>
+    <button type="button" class="nav" id="gal-prev" aria-label="Previous photo">‹</button>
+    <figure><img id="gal-img" alt=""><figcaption id="gal-cap"></figcaption></figure>
+    <button type="button" class="nav" id="gal-next" aria-label="Next photo">›</button>
+    <button type="button" class="gal-vx" id="gal-vx" aria-label="Back to all photos">×</button>
+    <span class="gal-pos" id="gal-pos"></span><span class="gal-load" id="gal-load" hidden>Loading…</span>
+  </div>
+</div>
 <div class="coach" id="coach" role="dialog" aria-label="Training coach" aria-live="polite" hidden>
   <div class="co-head"><b id="co-title"></b><span id="co-count"></span><button type="button" id="co-min">Hide</button></div>
   <div class="co-bar"><i id="co-bar"></i></div>
@@ -1457,7 +1513,7 @@ Walk-out</textarea>
   </div>
 </div>
 <footer>
-  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.5</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it. <a href="#console" class="admin-link">Studio admin sign-in</a></span></div>
+  <div class="wrap"><span class="sign" aria-hidden="true">see you at tech!</span><span data-edit="footer-line">Kings Lighting Design · Lighting design and previsualization for theater, opera and dance</span><span class="mono">110 Winnepeg Ave., Egg Harbor Township, NJ 08234 · Console 2.6</span><span style="flex-basis:100%">This site counts anonymous visits and the controls visitors use, without cookies, to improve it. <a href="#console" class="admin-link">Studio admin sign-in</a></span></div>
 </footer>
 
 <script>
@@ -2388,7 +2444,7 @@ function kldTrack(name) {
     if (c.fx) { fxActive = new Set(c.fx.filter(id => fxLib.some(x => x.id === id))); buildFxPool(); }
     if (c.layout) startLayout(c.layout, instant ? 0 : c.fade);
     fb('Cue ' + c.num + ' · ' + c.name + (instant || c.fade <= 0 ? '' : ' (' + c.fade + ' s)'));
-    if (TV) swCue();
+    if (CAMV) swCue();
     changed();
   }
   const canRun = () => isAdmin || SETTINGS.visitorCues;
@@ -2809,7 +2865,13 @@ function kldTrack(name) {
   // ================= 3D stage =================
   const vp = $('viewport');
   // TV studio cameras and the switcher state: the 3D view reads it, the switcher panel drives it.
-  var CAMS = [
+  var CAMV = TV || CHURCH;
+  var CAMS = CHURCH ? [
+    { name: 'Leader', sub: 'long lens from the front-of-house riser' }, { name: 'Team', sub: 'stage-left side camera' },
+    { name: 'Band', sub: 'drums, keys and choir' }, { name: 'Guitar', sub: 'stage-right side camera' },
+    { name: 'Jib', sub: 'crane sweeping over the congregation' }, { name: 'Wide', sub: 'from the back of the room' },
+    { name: 'People', sub: 'the congregation, from the stage' }, { name: 'Handheld', sub: 'roaming camera on the thrust' }
+  ] : [
     { name: 'Host', sub: 'centre pedestal, medium close-up' }, { name: 'Guest', sub: 'right pedestal, medium close-up' },
     { name: 'Band', sub: 'left pedestal, mid shot' }, { name: 'Two-shot', sub: 'host and guest together' },
     { name: 'Jib', sub: 'crane sweeping over the audience' }, { name: 'Wide', sub: 'from the back of the studio' },
@@ -3381,7 +3443,7 @@ function kldTrack(name) {
     // ---- TV studio: eight live cameras for the switcher ----
     // Pedestals 1-3 are the camera models on the floor (they pan to their shots and carry tally lights);
     // 4 is a two-shot camera, 5 a jib over the audience, 6 the wide from the back, 7 audience reactions and 8 a Steadicam.
-    const TVC = TV ? CAMS.map(() => ({ cam: new THREE.PerspectiveCamera(30, 16 / 9, 0.1, 120), pos: new THREE.Vector3(), tgt: new THREE.Vector3(), fov: 30, ready: false })) : [];
+    const TVC = CAMV ? CAMS.map(() => ({ cam: new THREE.PerspectiveCamera(30, 16 / 9, 0.1, 120), pos: new THREE.Vector3(), tgt: new THREE.Vector3(), fov: 30, ready: false })) : [];
     const camG = { pos: new THREE.Vector3(), tgt: new THREE.Vector3(), fov: 30 };
     const PED_HOME = [[-4.8, 4.1], [0, 4.3], [4.8, 4.1]];
     function headOf(id, fx, fz, y) { const o = SET.find(s => s.id === id); return o && !((o.fly || 0) > 0.5) ? [o.x, y, o.z] : [fx, y, fz]; }
@@ -3398,7 +3460,23 @@ function kldTrack(name) {
       camG.pos.set(base[0] + dx / len * 0.75, 1.55, base[1] + dz / len * 0.75); camG.tgt.set(tg[0], tg[1], tg[2]);
       camG.fov = frameFov(camG.pos.distanceTo(camG.tgt), h);
     }
+    function churchGoal(i, t) {
+      const lead = headOf('a2', 0, 2.2, 1.36), left = headOf('a1', -3.4, 1.2, 1.3), right = headOf('a3', 3.4, 1.2, 1.3);
+      const aim = (x, y, z, tg, h) => { camG.pos.set(x, y, z); camG.tgt.set(tg[0], tg[1], tg[2]); camG.fov = frameFov(camG.pos.distanceTo(camG.tgt), h); };
+      switch (i) {
+        case 0: aim(0, 3.2, 15.5, lead, 1.3); break;
+        case 1: aim(-8.5, 1.7, 7, left, 1.5); break;
+        case 2: aim(6, 2.1, 6, [-1.5, 1.2, -4.5], 6); break;
+        case 3: aim(8.5, 1.7, 7, right, 1.5); break;
+        case 4: { const a = Math.sin(t * 0.1); camG.pos.set(a * 9, 6.5 + 1.5 * Math.sin(t * 0.07), 12 + 1.5 * Math.cos(t * 0.1)); camG.tgt.set(a * 2.5, 2, -2); camG.fov = 48; break; }
+        case 5: camG.pos.set(0, 8, 27); camG.tgt.set(0, 3.5, -3); camG.fov = 40; break;
+        case 6: camG.pos.set(5.5, 3, 6.5); camG.tgt.set(-3 + 4 * Math.sin(t * 0.07), 0, 20); camG.fov = 44; break;
+        default: { const a = 0.6 * Math.sin(t * 0.19); camG.pos.set(lead[0] + Math.sin(a) * 2.8, 1.5, lead[2] + Math.cos(a) * 2.8); camG.tgt.set(lead[0], lead[1], lead[2]); camG.fov = frameFov(2.8, 1.8); }
+      }
+      return camG;
+    }
     function camGoal(i, t) {
+      if (CHURCH) return churchGoal(i, t);
       const host = headOf('a1', 0, 2.4, 1.36), guest = headOf('a2', 5.4, -0.4, 1.32), band = headOf('a3', -4.3, -2.3, 1.3);
       switch (i) {
         case 0: pedShot(1, host, 1.3); break;
@@ -3436,7 +3514,7 @@ function kldTrack(name) {
         if (Math.abs(C.cam.fov - C.fov) > 0.001) { C.cam.fov = C.fov; C.cam.updateProjectionMatrix(); }
       });
       // Pedestal heads pan to their shots; tally lights show program (red) and preview (green).
-      [[1, 0], [2, 1], [0, 2]].forEach(([slot, ci]) => {
+      if (TV) [[1, 0], [2, 1], [0, 2]].forEach(([slot, ci]) => {
         const o = pedFor(slot), so = o && setObj[o.id]; if (!so) return;
         const C = TVC[ci]; so.g.rotation.y = Math.atan2(-(C.tgt.x - o.x), -(C.tgt.z - o.z));
         const tl = so.g.userData.tally; if (!tl) return;
@@ -3450,9 +3528,9 @@ function kldTrack(name) {
       dirty = true;
     }
     // Live transitions on the main view: the incoming camera renders into a texture that is mixed or wiped over the outgoing one.
-    const mixRT = TV ? new THREE.WebGLRenderTarget(16, 16) : null;
+    const mixRT = CAMV ? new THREE.WebGLRenderTarget(16, 16) : null;
     if (mixRT) mixRT.texture.encoding = THREE.sRGBEncoding;
-    const mixMat = TV ? new THREE.ShaderMaterial({
+    const mixMat = CAMV ? new THREE.ShaderMaterial({
       uniforms: { map: { value: mixRT.texture }, k: { value: 0 }, mode: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
       vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader: 'uniform sampler2D map; uniform float k; uniform float mode; varying vec2 vUv;\n' +
@@ -3516,7 +3594,7 @@ function kldTrack(name) {
         if (scrMat.map !== imagRT.texture) { scrMat.map = imagRT.texture; scrKey = 'imag'; }
         if (++imagFrame % 2) return; // the close-up camera renders every other frame
         const who = SET.find(o => o.kind === 'singer') || SET.find(o => PIECES[o.kind].actor) || { x: 0, z: 0, fly: 0 };
-        if (TV && SW.on) { const P = TVC[SW.pgm].cam; imagCam.position.copy(P.position); imagCam.quaternion.copy(P.quaternion); if (imagCam.fov !== P.fov) { imagCam.fov = P.fov; imagCam.updateProjectionMatrix(); } }
+        if (CAMV && SW.on) { const P = TVC[SW.pgm].cam; imagCam.position.copy(P.position); imagCam.quaternion.copy(P.quaternion); if (imagCam.fov !== P.fov) { imagCam.fov = P.fov; imagCam.updateProjectionMatrix(); } }
         else { imagCam.position.set(who.x * 0.35, 5.4, CHURCH ? 15.5 : 13); imagCam.lookAt(who.x, 1.45, who.z); if (imagCam.fov !== 9) { imagCam.fov = 9; imagCam.updateProjectionMatrix(); } }
         screenMeshes.forEach(m => { m.visible = false; });
         renderer.setRenderTarget(imagRT); renderer.render(scene, imagCam); renderer.setRenderTarget(null);
@@ -3726,7 +3804,7 @@ function kldTrack(name) {
     vp.addEventListener('contextmenu', e => e.preventDefault());
     vp.addEventListener('pointerdown', e => {
       if (e.target.closest('.vp-tools')) return;
-      if (TV && SW.on && SW.view && (toolMode === 'move' || toolMode === 'pan')) { fb('The main view is the program camera. Untick "Program on the main view" in the switcher to look around freely'); return; }
+      if (CAMV && SW.on && SW.view && (toolMode === 'move' || toolMode === 'pan')) { fb('The main view is the program camera. Untick "Program on the main view" in the switcher to look around freely'); return; }
       vp.setPointerCapture(e.pointerId);
       if (e.button === 1 || e.button === 2 || (e.shiftKey && toolMode !== 'set') || toolMode === 'pan') { e.preventDefault(); pan = { x: e.clientX, y: e.clientY }; return; }
       if (toolMode === 'aim') { aiming = true; aimHere(e); return; }
@@ -3914,13 +3992,13 @@ function kldTrack(name) {
       if (curtAnim) { const k = Math.min(1, (performance.now() - curtAnim.t0) / curtAnim.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; curtV = curtAnim.from + (curtT - curtAnim.from) * e; placeCurtain(); if (k >= 1) curtAnim = null; }
       cyc.position.y = cycY;
       placeCam();
-      const progView = TV && SW.on && SW.view;
-      if (TV && SW.on) updCams(now);
+      const progView = CAMV && SW.on && SW.view;
+      if (CAMV && SW.on) updCams(now);
       if (progView) asCam(TVC[SW.pgm].cam);
       else if (camera.fov !== 44) { camera.fov = 44; camera.updateProjectionMatrix(); }
       updateScreens(now);
       renderMain(progView);
-      if (TV && SW.on) mvRender();
+      if (CAMV && SW.on) mvRender();
       const w = vp.clientWidth, h = vp.clientHeight;
       Object.entries(bars).forEach(([key, b]) => {
         const T = TRUSS[key]; if (!T) return;
@@ -3945,7 +4023,7 @@ function kldTrack(name) {
       });
     }
     resize();
-    return { render, setView, camBusy: () => TV && SW.on, camsReset, screenBusy, refreshScreens: () => { scrKey = ''; dirty = true; }, crowdBusy, raveBusy, fogBusy, confBusy, fireConfetti, moveTo, isStrobing: () => strobing, addFixture, removeFixture, addBar, removeBar, flyCyc, moveCurtain, showMasking, busy, addSet, removeSet };
+    return { render, setView, camBusy: () => CAMV && SW.on, camsReset, screenBusy, refreshScreens: () => { scrKey = ''; dirty = true; }, crowdBusy, raveBusy, fogBusy, confBusy, fireConfetti, moveTo, isStrobing: () => strobing, addFixture, removeFixture, addBar, removeBar, flyCyc, moveCurtain, showMasking, busy, addSet, removeSet };
   }
 
   try { scene3d = build3D(); }
@@ -4835,10 +4913,10 @@ function kldTrack(name) {
       { do: 'Press Confetti for a celebration moment.', why: 'Save it for the big finish.', target: '#tool-confetti' },
       { do: 'Press View to jump between camera angles.', why: 'See the stage from the back of the room, from the balcony and up close.', target: '#tool-view' }
     ] },
-    { id: 'cams', title: 'Switch the TV cameras', tv: true, mins: 4, about: 'Preview, cut and mix between eight studio cameras.', steps: [
+    { id: 'cams', title: 'Switch the cameras', cams: true, mins: 4, about: 'Preview, cut and mix between eight studio cameras.', steps: [
       { do: 'Press Cameras on the stage toolbar to turn on the camera switcher.', why: 'The main view becomes the program feed: exactly what viewers at home would see.', target: '#tool-cams', check: () => SW.on },
       { do: 'This is the multiview. Preview (green) is top left, Program (red) top right, and all eight cameras are underneath.', why: 'In a real control room the director watches this wall to choose the next shot.', target: '#mv' },
-      { do: 'Put CAM 2, the guest, on preview: click 2 in the PVW row, or press the 2 key.', why: 'Preview is where you line up the next shot without viewers seeing it.', target: '#sw-pvw', check: () => SW.pvw === 1 },
+      { do: 'Put CAM 2 on preview: click 2 in the PVW row, or press the 2 key.', why: 'Preview is where you line up the next shot without viewers seeing it.', target: '#sw-pvw', check: () => SW.pvw === 1 },
       { do: 'Press CUT to put it on air.', why: 'A cut is instant. Most shots on a talk show change this way.', target: '#sw-cut', check: () => SW.pgm === 1 },
       { do: 'Put CAM 5, the jib, on preview, then press AUTO for a smooth mix.', why: 'Mixes suit slower moments: walk-ons, breaks and the end of a song.', target: '#sw-auto', check: () => SW.pgm === 4 },
       { do: 'Pick another camera on preview, then drag the T-bar all the way to mix by hand.', why: 'The T-bar lets you set the speed of the mix yourself, in time with the music.', target: '.sw-tbar', check: s => SW.pgm !== s.pgm },
@@ -4849,7 +4927,7 @@ function kldTrack(name) {
       { do: 'Go back to slides with Next.', why: 'Next steps through the slide deck: lyrics, announcements and countdowns.', target: '#scr-next', check: () => screenLive.mode === 'slide' },
       { do: 'Clear the screens with Black.', why: 'Black for prayer, or when nothing should be on the screens.', target: '#scr-black', check: () => screenLive.mode === 'black' }
     ] }
-  ].filter(L => (!L.church || SCREENS) && (!L.tv || TV));
+  ].filter(L => (!L.church || SCREENS) && (!L.cams || CAMV));
   let trainProg = lsGet('kld-train', {}), trainAct = null, trainBase = null, trainStep = 0, trainLit = null, trainDoneAt = 0;
   const trainSnap = () => ({ pgm: SW.pgm, cur: curIdx, cues: cues.length, redo: redoStack.length, house: masters.house, prog: JSON.stringify(programmer), fx: fxActive.size, cyc: cycIn, curtain: curtainOpen });
   function trainRender() {
@@ -5051,8 +5129,8 @@ function kldTrack(name) {
 
   // ================= TV studio: camera switcher (vision mixer) =================
   // Preview and program buses, cut / mix / dip / wipe, a T-bar, fade to black, name straps and an auto director.
-  const SW_KEY = 'kld-switcher';
-  const L3_DEF = [['Alex Kingsley', 'Host · Late Night Live'], ['Maya Torres', 'Tonight’s guest'], ['The Midnight Hour', 'Musical guest']];
+  const SW_KEY = 'kld-switcher' + (CHURCH ? '-church' : '');
+  const L3_DEF = CHURCH ? [['Pastor Sam Rivera', 'Lead pastor'], ['Jordan Lee', 'Worship leader'], ['The worship band', 'Sunday morning']] : [['Alex Kingsley', 'Host · Late Night Live'], ['Maya Torres', 'Tonight’s guest'], ['The Midnight Hour', 'Musical guest']];
   let swL3 = lsGet(SW_KEY, null);
   if (!Array.isArray(swL3) || swL3.length !== 3) swL3 = clone(L3_DEF);
   let swSeen = new Set(), swL3Timer = null, swDirT = null, swTbarDir = 0, swBuilt = false, swTcLast = '';
@@ -5063,7 +5141,18 @@ function kldTrack(name) {
     Desk: [[0, 0, 5, 4], 4, 7, 'cut'], Interview: [[0, 1, 3, 0, 1, 6, 1, 0], 3, 6, 'cut'], Break: [[4, 5], 6, 9, 'mix'],
     Music: [[2, 7, 4, 2, 5, 6, 7], 2, 4, 'cut'], Close: [[5, 4, 3], 5, 8, 'mix'], 'Post-show': [[5, 4], 6, 9, 'mix']
   };
+  if (CHURCH) {
+    // Church live stream: slower, softer cutting; songs mix on the beat, the message stays on the pastor.
+    Object.keys(DIRECT).forEach(k => delete DIRECT[k]);
+    Object.assign(DIRECT, {
+      'Pre-service': [[5, 4, 6], 6, 9, 'mix'], Opening: [[0, 5, 0, 6], 4, 7, 'cut'], Prayer: [[0, 5, 0], 7, 10, 'mix'],
+      Announcements: [[0, 5, 6, 0], 5, 8, 'cut'], Offering: [[5, 4, 2, 6], 5, 8, 'mix'], Message: [[0, 0, 5, 0, 6, 0], 6, 10, 'cut'],
+      Response: [[0, 4, 5], 7, 11, 'mix'], 'Post-service': [[5, 4], 6, 9, 'mix']
+    });
+  }
+  const MUSIC_PLAN = CHURCH ? [[0, 1, 2, 7, 4, 3, 0, 6], 3, 5.5, 'mix'] : null;
   const DIRECT_DEF = [[5, 0, 4, 6, 7], 4, 7, 'mix'];
+  const planFor = song => DIRECT[song] || (MUSIC_PLAN && /song|closing|worship|music/i.test(song || '') ? MUSIC_PLAN : DIRECT_DEF);
   const camLabel = i => 'CAM ' + (i + 1) + ' · ' + CAMS[i].name.toUpperCase();
   function swRender() {
     if (!swBuilt) return;
@@ -5115,19 +5204,19 @@ function kldTrack(name) {
   function swDirect(first) {
     clearTimeout(swDirT);
     if (!SW.on || !SW.auto) return;
-    const c = cues[curIdx] || {}, plan = DIRECT[c.song] || DIRECT_DEF, tr = plan[3];
+    const c = cues[curIdx] || {}, plan = planFor(c.song), tr = plan[3];
     if (first) { const s = plan[0][0]; if (s !== SW.pgm && !SW.trans) { SW.pvw = s; swTake(s, tr); } }
     else if (!SW.trans && SW.pvw !== SW.pgm) swTake(SW.pvw, tr);
     const hold = (plan[1] + Math.random() * (plan[2] - plan[1])) * 1000;
     // Like a director calling "ready camera two": the next shot goes on preview before it is taken.
     swDirT = setTimeout(() => {
       if (!SW.on || !SW.auto) return;
-      const p2 = (DIRECT[(cues[curIdx] || {}).song] || DIRECT_DEF)[0].filter(i => i !== SW.pgm);
+      const p2 = planFor((cues[curIdx] || {}).song)[0].filter(i => i !== SW.pgm);
       SW.pvw = p2[Math.floor(Math.random() * p2.length)]; swRender();
       swDirT = setTimeout(() => swDirect(false), Math.max(600, hold * 0.3));
     }, hold * 0.7);
   }
-  function swCue() { if (TV && SW.on && SW.auto) swDirect(true); }
+  function swCue() { if (CAMV && SW.on && SW.auto) swDirect(true); }
   function swStep(now) {
     if (!SW.on) return;
     if (SW.trans && !SW.trans.manual) { SW.trans.k = (now - SW.trans.t0) / SW.trans.dur; if (SW.trans.k >= 1) swFinish(SW.trans.to); }
@@ -5148,7 +5237,7 @@ function kldTrack(name) {
     vp.classList.toggle('vp-program', on); $('bc').hidden = !on; dirty = true;
   }
   function swOpen(on) {
-    if (!TV) return;
+    if (!CAMV) return;
     SW.on = on;
     $('switcher').hidden = !on || !isAdmin;
     $('tool-cams').setAttribute('aria-pressed', on); $('tool-cams').textContent = on ? 'Cameras on' : 'Cameras';
@@ -5195,14 +5284,15 @@ function kldTrack(name) {
     if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { SW.panel = en.isIntersecting; }, { threshold: 0 }).observe($('mv'));
     else SW.panel = true;
   }
-  if (TV) {
+  if (CAMV) {
+    if (CHURCH) $('bc-bug').innerHTML = 'SUNDAY SERVICE<small>LIVE STREAM</small>';
     $('tool-cams').hidden = false;
     window.KLD_SW = { state: SW, preview: swSetPvw, cut: swCut, auto: swAuto };
     $('tool-cams').addEventListener('click', () => swOpen(!SW.on));
     $('sw-cut').addEventListener('click', () => { swManual(); swCut(); });
     $('sw-auto').addEventListener('click', () => { swManual(); swAuto(); });
     $('sw-ftb').addEventListener('click', () => { SW.ftb = !SW.ftb; swRender(); fb(SW.ftb ? 'Fading the program to black' : 'Fading up from black'); });
-    $('sw-l3').addEventListener('click', () => { if (SW.l3 >= 0) swHideL3(); else if (SW.pgm <= 2) swShowL3(SW.pgm, 8000); else fb('Name straps are for CAM 1 to 3: the host, the guest and the band', true); });
+    $('sw-l3').addEventListener('click', () => { if (SW.l3 >= 0) swHideL3(); else if (SW.pgm <= 2) swShowL3(SW.pgm, 8000); else fb('Name straps are for CAM 1 to 3', true); });
     document.querySelectorAll('.sw-sel [data-tr]').forEach(b => b.addEventListener('click', () => { SW.type = b.dataset.tr; swRender(); }));
     $('sw-rate').addEventListener('change', e => { SW.rate = +e.target.value || 30; });
     $('sw-pgmview').addEventListener('change', e => { SW.view = e.target.checked; swApplyView(); });
@@ -5310,9 +5400,11 @@ function kldTrack(name) {
     sampleCards.forEach(n => { n.hidden = pf.length > 0; });
     pf.forEach(p => {
       const a = document.createElement('article'); a.className = 'proj custom';
+      a.dataset.show = 'p-' + String(p.title || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30);
       const img = safeImg(p.img);
       a.innerHTML = '<div class="proj-img">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(p.title || 'Project photo') + '" loading="lazy">' : '<canvas width="480" height="360" aria-hidden="true"></canvas>') + (p.tag ? '<span class="tag">' + esc(p.tag.toUpperCase()) + '</span>' : '') + '</div>' +
         '<h3>' + esc(p.title || 'Untitled project') + '</h3>' + (p.meta ? '<span class="venue">' + esc(p.meta) + '</span>' : '') + (p.text ? '<p>' + esc(p.text) + '</p>' : '');
+      a.insertAdjacentHTML('beforeend', '<button type="button" class="proj-photos"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/><path d=\"M8 6l1.5-2h5L16 6\"/></svg>See photos</button>');
       if (!img) { const c = a.querySelector('canvas'), x = c.getContext('2d'); const gr = x.createRadialGradient(240, 120, 10, 240, 200, 320); gr.addColorStop(0, '#F0A24A'); gr.addColorStop(0.35, '#3a1d4a'); gr.addColorStop(1, '#07080c'); x.fillStyle = gr; x.fillRect(0, 0, 480, 360); }
       projBox.appendChild(a);
     });
@@ -5325,6 +5417,113 @@ function kldTrack(name) {
     const em = emailOn();
     $('brief-send').textContent = em ? 'Send it over' : 'Write my email';
   }
+  // ---- Show photos: click a show in Recent shows to see its photos. Admins add them from the same window. ----
+  const gal = { show: null, items: [], i: -1, full: {} };
+  const galMsg = (t, err) => { const m = $('gal-msg'); m.textContent = t; m.style.color = err ? 'var(--accent)' : ''; };
+  function galOpen(show, title) {
+    gal.show = show; gal.items = []; gal.full = {};
+    $('gal-h').textContent = title || 'Photos'; $('gal-count').textContent = 'Loading…';
+    $('gal-grid').innerHTML = ''; $('gal-empty').hidden = true; $('gal').hidden = false; $('gal-view').hidden = true;
+    galMsg('Admins only: pick photos from your phone or computer. They are resized and published here for everyone.');
+    document.body.style.overflow = 'hidden'; $('gal-x').focus();
+    kldTrack('photos/' + show);
+    if (!window.KLD_PORTAL) { $('gal-count').textContent = ''; $('gal-empty').hidden = false; return; }
+    window.KLD_PORTAL.galleryList(show).then(list => { if (gal.show !== show) return; gal.items = list; galGrid(); }, err => {
+      if (gal.show !== show) return;
+      const rules = /permission/i.test((err && (err.code || err.message)) || '');
+      $('gal-count').textContent = ''; $('gal-empty').hidden = false;
+      $('gal-empty').textContent = rules ? 'Photos from this show are coming soon.' : 'The photos could not load. Check your internet and try again.';
+      if (rules && isAdmin) galMsg('Firebase is still on the old rules. Publish the new Firestore rules (they add the photo gallery), then add photos.', true);
+    });
+  }
+  function galClose() { $('gal').hidden = true; $('gal-view').hidden = true; gal.show = null; document.body.style.overflow = ''; }
+  function galGrid() {
+    const n = gal.items.length;
+    $('gal-count').textContent = n ? n + (n === 1 ? ' photo' : ' photos') : '';
+    $('gal-empty').hidden = n > 0; $('gal-empty').textContent = 'Photos from this show are coming soon.';
+    $('gal-grid').innerHTML = gal.items.map((it, i) => '<div class="gal-th"><button type="button" data-i="' + i + '" aria-label="Open photo ' + (i + 1) + (it.cap ? ': ' + esc(it.cap) : '') + '"><img src="' + esc(it.th) + '" alt="' + esc(it.cap || '') + '" loading="lazy"></button>' +
+      (it.cap ? '<span class="gal-c">' + esc(it.cap) + '</span>' : '') +
+      '<span class="gal-tools"><button type="button" data-cap="' + i + '">Caption</button><button type="button" data-del="' + i + '">Delete</button></span></div>').join('');
+  }
+  async function galShow(i) {
+    if (!gal.items.length) return;
+    gal.i = (i + gal.items.length) % gal.items.length;
+    const it = gal.items[gal.i], v = $('gal-view');
+    v.hidden = false; $('gal-pos').textContent = (gal.i + 1) + ' / ' + gal.items.length;
+    $('gal-cap').textContent = it.cap || ''; $('gal-img').alt = it.cap || 'Photo ' + (gal.i + 1);
+    $('gal-img').src = gal.full[it.id] || it.th;   // the thumbnail shows at once, the full photo replaces it
+    if (!gal.full[it.id]) {
+      $('gal-load').hidden = false;
+      try { const d = await window.KLD_PORTAL.galleryFull(it.id); if (d) { gal.full[it.id] = d; if (gal.items[gal.i] === it) $('gal-img').src = d; } } catch (e) {}
+      $('gal-load').hidden = true;
+    }
+    // Fetch the next one ahead so flicking through is quick.
+    const nx = gal.items[(gal.i + 1) % gal.items.length];
+    if (nx && !gal.full[nx.id]) window.KLD_PORTAL.galleryFull(nx.id).then(d => { if (d) gal.full[nx.id] = d; }, () => {});
+  }
+  // Photos are shrunk in the browser before upload: up to 1800 px for viewing, 480 px for the grid.
+  function galShrink(img, max, limit) {
+    const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    let q = 0.85, out = c.toDataURL('image/jpeg', q);
+    while (out.length > limit && q > 0.4) { q -= 0.08; out = c.toDataURL('image/jpeg', q); }
+    if (out.length > limit) { c.width = Math.round(c.width * 0.75); c.height = Math.round(c.height * 0.75); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', 0.7); }
+    return { d: out, w: c.width, h: c.height };
+  }
+  function galLoadImg(file) {
+    return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); res(im); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('img')); }; im.src = u; });
+  }
+  $('gal-file').addEventListener('change', async e => {
+    const files = [...e.target.files].filter(f => /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)); e.target.value = '';
+    if (!files.length || !gal.show) return;
+    if (!isAdmin) { galMsg('Sign in as admin to add photos', true); return; }
+    let done = 0, bad = 0; const show = gal.show;
+    for (const f of files) {
+      galMsg('Adding photo ' + (done + bad + 1) + ' of ' + files.length + '…');
+      try {
+        const im = await galLoadImg(f), full = galShrink(im, 1800, 980000), th = galShrink(im, 480, 190000);
+        const id = await window.KLD_PORTAL.galleryAdd(show, full.d, th.d, full.w, full.h, '', Date.now());
+        if (gal.show === show) { gal.items.push({ id, show, th: th.d, w: full.w, h: full.h, cap: '', n: Date.now() }); gal.full[id] = full.d; galGrid(); }
+        done++;
+      } catch (err) {
+        bad++;
+        if (/permission/i.test(err.code || err.message || '')) { galMsg('Firebase refused the upload. Publish the new Firestore rules (they add the photo gallery), then try again.', true); return; }
+      }
+    }
+    galMsg(done + (done === 1 ? ' photo' : ' photos') + ' added' + (bad ? '. ' + bad + ' could not be read: use JPEG or PNG (on iPhone, share them as "Most Compatible")' : '. Everyone can see them now'), bad > 0);
+  });
+  $('gal-grid').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.i != null) { galShow(+b.dataset.i); return; }
+    if (!isAdmin) return;
+    if (b.dataset.cap != null) {
+      const it = gal.items[+b.dataset.cap]; const c = prompt('Caption for this photo (optional):', it.cap || ''); if (c == null) return;
+      try { await window.KLD_PORTAL.galleryCaption(it.id, c); it.cap = c.slice(0, 140); galGrid(); } catch (err) { galMsg('Could not save the caption', true); }
+    } else if (b.dataset.del != null) {
+      if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Sure?'; return; }
+      const it = gal.items[+b.dataset.del];
+      try { await window.KLD_PORTAL.galleryRemove(it.id); gal.items = gal.items.filter(x => x !== it); galGrid(); galMsg('Photo deleted'); } catch (err) { galMsg('Could not delete it. Check your internet', true); }
+    }
+  });
+  projBox.addEventListener('click', e => {
+    const card = e.target.closest('.proj[data-show]'); if (!card) return;
+    if (!e.target.closest('.proj-photos, .proj-img')) return;
+    galOpen(card.dataset.show, (card.querySelector('h3') || {}).textContent);
+  });
+  $('gal-x').addEventListener('click', galClose);
+  $('gal').addEventListener('click', e => { if (e.target === $('gal')) galClose(); });
+  $('gal-vx').addEventListener('click', () => { $('gal-view').hidden = true; });
+  $('gal-prev').addEventListener('click', () => galShow(gal.i - 1));
+  $('gal-next').addEventListener('click', () => galShow(gal.i + 1));
+  { let sx = null; $('gal-view').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    $('gal-view').addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) galShow(gal.i + (dx < 0 ? 1 : -1)); }); }
+  document.addEventListener('keydown', e => {
+    if ($('gal').hidden) return;
+    if (e.key === 'Escape') { if (!$('gal-view').hidden) $('gal-view').hidden = true; else galClose(); }
+    else if (!$('gal-view').hidden && e.key === 'ArrowRight') galShow(gal.i + 1);
+    else if (!$('gal-view').hidden && e.key === 'ArrowLeft') galShow(gal.i - 1);
+  });
   function listEditor(boxId, key, fields, blank) {
     const box = $(boxId); box.innerHTML = '';
     (SETTINGS[key] || []).forEach((item, i) => {
@@ -5765,7 +5964,7 @@ function kldTrack(name) {
   setView();
 
   function loop(now) {
-    if (TV) swStep(now);
+    if (CAMV) swStep(now);
     if (fade) stepFade(now);
     if (lay) stepLayout(now);
     if (barAnim) stepBars(now);

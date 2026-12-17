@@ -33,6 +33,25 @@ service cloud.firestore {
       }
     }
 
+    // Show photos on the website: anyone can look; only admins can add, caption or remove them.
+    match /gallery/{id} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['show', 'th', 'w', 'h', 'cap', 'n', 'at', 'by'])
+        && request.resource.data.show is string && request.resource.data.show.size() <= 40
+        && request.resource.data.th is string && request.resource.data.th.size() <= 200000
+        && request.resource.data.cap is string && request.resource.data.cap.size() <= 140;
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cap', 'n'])
+        && request.resource.data.cap is string && request.resource.data.cap.size() <= 140;
+      allow delete: if isAdmin();
+      match /full/{doc} {
+        allow read: if true;
+        allow create: if isAdmin() && request.resource.data.keys().hasOnly(['d'])
+          && request.resource.data.d is string && request.resource.data.d.size() <= 1000000;
+        allow delete: if isAdmin();
+      }
+    }
+
     match /clients/{uid} {
       function me() { return signedIn() && request.auth.uid == uid; }
       function approvedMe() { return me() && get(/databases/$(database)/documents/clients/$(uid)).data.approved == true; }
