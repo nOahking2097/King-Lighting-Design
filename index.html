@@ -582,6 +582,16 @@ section.band + section.band { border-top: 1px dashed var(--line); }
 .svc .tags span + span::before { content: " · "; }
 .svc .tags::before { content: "Tools: "; }
 
+/* Venues we light: a grid of index cards */
+.venues { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; border-top: 2px solid var(--fg); padding-top: 22px; }
+.venue { background: var(--surface, transparent); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px; }
+.venue h3 { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.venue p { color: var(--muted); font-size: 15px; flex: 1; }
+.venue-tags { font: 12.5px var(--f-mono); color: var(--muted); }
+.venues-cta { margin-top: 26px; }
+@media (max-width: 1000px) { .venues { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .venues { grid-template-columns: 1fr; } }
+
 /* Productions: prints taped to the wall */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; padding-top: 14px; }
 .proj { display: flex; flex-direction: column; gap: 10px; position: relative; }
@@ -752,6 +762,7 @@ try { if (localStorage.getItem('kld-admin-v1')) document.documentElement.classLi
     <nav class="nav" aria-label="Sections">
       <a href="#home" class="nav-home">Home</a>
       <a href="#services">Services</a>
+      <a href="#venues">Venues</a>
       <a href="#work">Work</a>
       <a href="#quote" hidden>Estimate</a>
       <a href="#brief">Book us</a>
@@ -770,7 +781,7 @@ try { if (localStorage.getItem('kld-admin-v1')) document.documentElement.classLi
       </div>
       <a class="console-card" href="#console" aria-label="Open the 3D lighting console">
         <span class="cc-photo"><img src="og-image.png" alt="" width="1200" height="630" loading="lazy"><span class="cc-cap" aria-hidden="true">the console, mid-show</span></span>
-        <span class="cc-text"><b>Try the 3D lighting console</b><span>Run the cues of a real service in a live 3D mega church, theater or TV studio: moving lights, fog, confetti, screens and more.</span><span class="cc-go">Open the console →</span><span class="cc-note" aria-hidden="true">it runs right in your browser, go play with it</span></span>
+        <span class="cc-text"><b>Try the 3D lighting console</b><span>Run the cues of a real service in a live 3D mega church, theater, TV studio, wedding hall, school gym, concert club or corporate ballroom: moving lights, fog, confetti, screens and more.</span><span class="cc-go">Open the console →</span><span class="cc-note" aria-hidden="true">it runs right in your browser, go play with it</span></span>
       </a>
       <div class="console-head"><a href="#home" class="back-home">← Home</a><h2>3D lighting console</h2></div>
 
@@ -1189,7 +1200,7 @@ Walk-out</textarea>
           <button type="button" class="cbtn" id="s-rot">Rotate 45°</button>
           <button type="button" class="cbtn" id="s-fly">Fly in / out</button>
           <button type="button" class="cbtn warn" id="s-del">Remove piece</button>
-          <label for="s-venue">Venue</label><select id="s-venue"><option value="church">Mega church</option><option value="theater">Theater</option><option value="tv">TV studio</option></select>
+          <label for="s-venue">Venue</label><select id="s-venue"><option value="church">Mega church</option><option value="theater">Theater</option><option value="tv">TV studio</option><option value="wedding">Wedding &amp; banquet hall</option><option value="gym">School gym</option><option value="club">Concert club</option><option value="corporate">Corporate ballroom</option></select>
           <button type="button" class="cbtn" id="s-venue-go" hidden>Switch venue</button>
           <label for="s-crowd">Audience</label><select id="s-crowd"><option value="seated">Seated</option><option value="cheer">Cheering</option><option value="applause">Applause</option></select>
           <span class="patch-count" id="s-info"></span>
@@ -1261,7 +1272,7 @@ Walk-out</textarea>
             <section><h4>Program lights (admin)</h4><ul><li>Select lights by clicking their numbers on the stage, rows in the fixture sheet, or a group.</li><li>Turn the encoders (drag, scroll or arrow keys) for dimmer, pan, tilt, zoom and colour, or click a colour preset.</li><li><b>Aim</b>, then click the stage to point the selected lights there.</li><li><b>Store</b> saves the look as a new cue.</li><li>Command line: <kbd>Group 2 At 80</kbd>, <kbd>1 Thru 3 @ Full</kbd>, <kbd>Store Cue 6</kbd>.</li><li>The <b>Shutter</b> page sets a strobe rate. For safety it flashes no more than 3 times a second, and not at all if your device reduces motion.</li></ul></section>
             <section><h4>Rig (admin)</h4><ul><li><b>Patch</b> adds lights to any bar: moving spots, washes, beams, profiles, Fresnels, LED PARs, blinders, strobes and lasers.</li><li><b>Add bar</b> / <b>Remove bar</b> hang or strike electrics; <b>Fly bar in / out</b> flies the bar picked in Position.</li><li>The lit cross is light <b>Cross</b>: give it any colour or level, and each cue keeps it.</li></ul></section>
             <section><h4>Effects and atmosphere</h4><ul><li><b>Rave mode</b> moves every light over the crowd on a 128 BPM beat, with fog at 100.</li><li><b>Fog</b> fader runs the fog machines; <b>Haze</b> makes beams show.</li><li><b>Confetti</b> fires the cannons; a cue can fire them too.</li><li>Hold <b>Blinder hit</b> to flash every audience blinder.</li><li><b>Crowd sound</b> plays a live crowd; the <b>Audience</b> menu makes them sit, cheer or applaud.</li><li><b>House</b> fader sets the house lights; each cue stores its house level.</li></ul></section>
-            <section><h4>Set and stage</h4><ul><li>The <b>Set</b> bar adds scenery, furniture and actors; the <b>Set</b> tool drags them around.</li><li><b>Rotate 45°</b> turns a piece; <b>Fly in / out</b> flies scenery.</li><li><b>Curtain</b>, <b>Cyc in / out</b> and <b>Masking off</b> change the stage.</li><li>The <b>Venue</b> menu switches between the mega church, the theater and the TV studio.</li><li>Each cue remembers the set, flown pieces, cyc and curtain.</li></ul></section>
+            <section><h4>Set and stage</h4><ul><li>The <b>Set</b> bar adds scenery, furniture and actors; the <b>Set</b> tool drags them around.</li><li><b>Rotate 45°</b> turns a piece; <b>Fly in / out</b> flies scenery.</li><li><b>Curtain</b>, <b>Cyc in / out</b> and <b>Masking off</b> change the stage.</li><li>The <b>Venue</b> menu switches between the mega church, the theater, the TV studio, a wedding &amp; banquet hall, a school gym, a concert club and a corporate ballroom.</li><li>Each cue remembers the set, flown pieces, cyc and curtain.</li></ul></section>
             <section><h4>Cameras (TV studio and mega church)</h4><ul><li>Press <b>Cameras</b> on the stage toolbar. The main view becomes the program feed, and the switcher opens under the stage.</li><li>Pick the next shot on the <b>PVW</b> row (or keys 1–8), then press <b>CUT</b> or <b>AUTO</b>. The <b>PGM</b> row (or Shift+1–8) cuts straight to air.</li><li>Choose <b>MIX</b>, <b>DIP</b> or <b>WIPE</b> and a rate, or drag the <b>T-bar</b> to mix by hand. <b>FTB</b> fades to black; <b>NAME</b> puts up the name strap.</li><li><b>Auto director</b> picks the shots for each segment as you run the cues.</li></ul></section>
             <section><h4>Screens (mega church and TV studio)</h4><ul><li>The <b>Screens</b> panel edits the slides on the side screens: titles, lyrics, backgrounds and a countdown.</li><li><b>IMAG camera</b> shows a close-up of the worship leader; <b>Black</b> clears the screens.</li><li>Cues remember what is on the screens.</li></ul></section>
             <section><h4>Cue list</h4><ul><li>In the church the cue list runs like a Sunday service: walk-in, songs by section, prayer, message, response, walk-out.</li><li>Each cue has a label, time, auto-follow and an operator note; admins change them in <b>Edit cue</b>.</li><li><b>Insert cue after this</b> adds point cues like 4.5.</li></ul></section>
@@ -1313,6 +1324,58 @@ Walk-out</textarea>
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="venues">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-edit="v-head">Venues we light</h2>
+        <p data-edit="v-intro">Churches and theaters are where we started, but any room with people in it can look better. If you don't see your venue here, ask anyway.</p>
+      </div>
+      <div class="venues">
+        <article class="venue">
+          <h3 data-edit="v-church-h">Churches &amp; worship</h3>
+          <p data-edit="v-church-p">Sunday services, worship nights, Easter and Christmas. Front light that reads on camera, haze and colour for the band, and a cue list a volunteer can run.</p>
+          <span class="venue-tags" data-edit="v-church-t">Live stream · IMAG · Volunteer training</span>
+        </article>
+        <article class="venue">
+          <h3 data-edit="v-theater-h">Theaters &amp; auditoriums</h3>
+          <p data-edit="v-theater-p">Plays, musicals, dance recitals and concerts. A full plot and paperwork, focus and cues, from a black box to a big school auditorium.</p>
+          <span class="venue-tags" data-edit="v-theater-t">Plot · Focus · Cue stack</span>
+        </article>
+        <article class="venue">
+          <h3 data-edit="v-wedding-h">Weddings &amp; banquet halls</h3>
+          <p data-edit="v-wedding-p">Uplighting in your colours, pin spots on the centrepieces, a first dance in haze and a dance floor that feels like a club.</p>
+          <span class="venue-tags" data-edit="v-wedding-t">Uplights · Pin spots · Monogram gobo</span>
+        </article>
+        <article class="venue">
+          <h3 data-edit="v-school-h">Schools &amp; gyms</h3>
+          <p data-edit="v-school-p">Graduations, proms, pep rallies, assemblies and school shows. We turn a gym or cafeteria into a stage and teach your students to run it.</p>
+          <span class="venue-tags" data-edit="v-school-t">Graduation · Prom · Student crew</span>
+        </article>
+        <article class="venue">
+          <h3 data-edit="v-concert-h">Concerts &amp; clubs</h3>
+          <p data-edit="v-concert-p">Bands, DJs and showcases. Movers, strobes and haze programmed to the music, in a club, a bar or a rented hall.</p>
+          <span class="venue-tags" data-edit="v-concert-t">Movers · Haze · Busking pages</span>
+        </article>
+        <article class="venue">
+          <h3 data-edit="v-corporate-h">Corporate events &amp; conferences</h3>
+          <p data-edit="v-corporate-p">Keynotes, award nights, product launches and galas. Camera-ready key light, brand colours on the walls and a clean look for the stream.</p>
+          <span class="venue-tags" data-edit="v-corporate-t">Key light · Brand colour · Stream</span>
+        </article>
+        <article class="venue">
+          <h3 data-edit="v-outdoor-h">Outdoor stages &amp; festivals</h3>
+          <p data-edit="v-outdoor-p">Community festivals, outdoor services and summer concerts. Truss, weatherproof fixtures and power planning for a stage on a field or a parking lot.</p>
+          <span class="venue-tags" data-edit="v-outdoor-t">Ground support · IP-rated · Power</span>
+        </article>
+        <article class="venue">
+          <h3 data-edit="v-tv-h">TV &amp; livestream studios</h3>
+          <p data-edit="v-tv-p">Talk shows, podcasts and church media rooms. Soft key and back light, a lit set and a wall that looks good on any camera.</p>
+          <span class="venue-tags" data-edit="v-tv-t">Key &amp; back light · Video wall · Cameras</span>
+        </article>
+      </div>
+      <p class="venues-cta"><a class="btn" href="#brief" data-edit="v-cta">Tell us about your venue</a></p>
     </div>
   </section>
 
@@ -1390,7 +1453,7 @@ Walk-out</textarea>
       </div>
       <form class="quote-form" id="quote-form" novalidate>
         <div class="field"><label for="q-venue">Your venue</label>
-          <select id="q-venue"><option value="church">Church or worship space</option><option value="theater">Theater or school auditorium</option><option value="event">Event or concert venue</option></select></div>
+          <select id="q-venue"><option value="church">Church or worship space</option><option value="theater">Theater or auditorium</option><option value="school">School, gym or cafeteria</option><option value="wedding">Wedding or banquet hall</option><option value="concert">Concert venue, club or bar</option><option value="corporate">Corporate event or conference</option><option value="outdoor">Outdoor stage or festival</option><option value="event">Other event</option></select></div>
         <div class="field"><label for="q-size">Seats</label>
           <select id="q-size"><option value="s">Under 200</option><option value="m" selected>200 to 600</option><option value="l">600 to 1,500</option><option value="xl">Over 1,500</option></select></div>
         <div class="field full"><label for="q-goal">What you need</label>
@@ -1420,7 +1483,7 @@ Walk-out</textarea>
         <div class="field"><label for="f-name">Name</label><input type="text" id="f-name" placeholder="Alex Morgan" autocomplete="name"></div>
         <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" placeholder="alex@example.com" autocomplete="email"></div>
         <div class="field"><label for="f-type">Production type</label>
-          <select id="f-type"><option selected>Play</option><option>Musical</option><option>Opera</option><option>Dance</option><option>Concert</option><option>Touring production</option></select></div>
+          <select id="f-type"><option selected>Play</option><option>Musical</option><option>Opera</option><option>Dance</option><option>Concert</option><option>Touring production</option><option>Church service or worship night</option><option>Wedding or banquet</option><option>School event, prom or graduation</option><option>Club night or live band</option><option>Corporate event or conference</option><option>Festival or outdoor stage</option><option>Other</option></select></div>
         <div class="field"><label for="f-area">Venue size</label>
           <select id="f-area"><option>Under 200 seats</option><option selected>200–600 seats</option><option>600–1,500 seats</option><option>Over 1,500 seats</option></select></div>
         <div class="field full"><label for="f-tech">First tech date</label><input type="text" id="f-tech" placeholder="March 2027"></div>
@@ -1557,7 +1620,10 @@ function kldTrack(name) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const VENUE = (() => { try { return localStorage.getItem('kld-venue') || 'church'; } catch (e) { return 'church'; } })();
   const CHURCH = VENUE === 'church', TV = VENUE === 'tv', SCREENS = CHURCH || TV;
-  const VNAME = { church: 'Mega church', theater: 'Theater', tv: 'TV studio' }[VENUE] || 'Theater';
+  // Event rooms: built on the theater stage, with their own house (tables, bleachers or a standing floor), set and demo cue list.
+  const EVENT = ['wedding', 'gym', 'club', 'corporate'].includes(VENUE) ? VENUE : '';
+  const VNAMES = { church: 'Mega church', theater: 'Theater', tv: 'TV studio', wedding: 'Wedding & banquet hall', gym: 'School gym', club: 'Concert club', corporate: 'Corporate ballroom' };
+  const VNAME = VNAMES[VENUE] || 'Theater';
 
   function kelvinRGB(k) {
     const t = k / 100; let r, g, b;
@@ -1725,6 +1791,15 @@ function kldTrack(name) {
     sofa: { label: 'Guest sofa', group: 'TV studio' },
     tvcam: { label: 'Studio camera on pedestal', group: 'TV studio' },
     logo: { label: 'Show logo (lit)', group: 'TV studio' },
+    arch: { label: 'Wedding arch with flowers', group: 'Events' },
+    cake: { label: 'Cake table', group: 'Events' },
+    headtable: { label: 'Head table (draped)', group: 'Events' },
+    podium: { label: 'Lectern', group: 'Events' },
+    screen: { label: 'Projection screen (lit)', group: 'Events' },
+    banner: { label: 'Banner (lit)', group: 'Events' },
+    djbooth: { label: 'DJ booth (lit)', group: 'Events' },
+    speaker: { label: 'PA speaker stack', group: 'Events' },
+    hoop: { label: 'Basketball hoop', group: 'Events' },
     singer: { label: 'Worship leader with mic', group: 'People', actor: true },
     guitar: { label: 'Guitarist', group: 'People', actor: true },
     lead: { label: 'Actor · long coat', group: 'People', actor: true },
@@ -1761,7 +1836,53 @@ function kldTrack(name) {
     { id: 'p18', kind: 'tvcam', x: -4.8, z: 4.1, rot: -35 },
     { id: 'p19', kind: 'tvcam', x: 0, z: 4.3, rot: 0 },
     { id: 'p20', kind: 'tvcam', x: 4.8, z: 4.1, rot: 20 }
-  ] : [
+  ] : EVENT ? {
+    wedding: [
+      { id: 'p1', kind: 'arch', x: 0, z: -4.6, rot: 0 },
+      { id: 'p2', kind: 'cake', x: 6.2, z: -2.2, rot: -20 },
+      { id: 'p3', kind: 'djbooth', x: -6.4, z: -3.4, rot: 25 },
+      { id: 'p6', kind: 'chandelier', x: 0, z: 1.2, rot: 0 },
+      { id: 'p7', kind: 'banner', x: 0, z: -6.4, rot: 0 },
+      { id: 'a1', kind: 'suit', x: -0.8, z: -2.4, rot: 0 },
+      { id: 'a2', kind: 'dress', x: 0.8, z: -2.4, rot: 0 },
+      { id: 'a3', kind: 'elder', x: 0, z: -3.6, rot: 0 }
+    ],
+    gym: [
+      { id: 'p1', kind: 'choir', x: 0, z: -4.8, rot: 0 },
+      { id: 'p2', kind: 'podium', x: -5.2, z: 1.4, rot: 25 },
+      { id: 'p3', kind: 'banner', x: 0, z: -6.4, rot: 0 },
+      { id: 'p6', kind: 'mic', x: 0, z: 2.4, rot: 0 },
+      { id: 'p7', kind: 'speaker', x: -8, z: 3.2, rot: 15 },
+      { id: 'p8', kind: 'speaker', x: 8, z: 3.2, rot: -15 },
+      { id: 'a1', kind: 'suit', x: -5.2, z: 0.8, rot: 20 },
+      { id: 'a2', kind: 'child', x: 0, z: 1.8, rot: 0 },
+      { id: 'a3', kind: 'dancer', x: 2.6, z: 0.6, rot: 0 }
+    ],
+    club: [
+      { id: 'p1', kind: 'drums', x: 0, z: -4.4, rot: 0 },
+      { id: 'p2', kind: 'keys', x: -5, z: -3.2, rot: 20 },
+      { id: 'p3', kind: 'amp', x: 4.6, z: -3.4, rot: -15 },
+      { id: 'p6', kind: 'amp', x: -3, z: -2.4, rot: 10 },
+      { id: 'p7', kind: 'mic', x: 0, z: 2.2, rot: 0 },
+      { id: 'p8', kind: 'speaker', x: -8, z: 3.2, rot: 15 },
+      { id: 'p9', kind: 'speaker', x: 8, z: 3.2, rot: -15 },
+      { id: 'p10', kind: 'banner', x: 0, z: -6.6, rot: 0 },
+      { id: 'a1', kind: 'guitar', x: -3, z: 0.9, rot: 0 },
+      { id: 'a2', kind: 'singer', x: 0, z: 1.8, rot: 0 },
+      { id: 'a3', kind: 'guitar', x: 3, z: 0.9, rot: 0 }
+    ],
+    corporate: [
+      { id: 'p1', kind: 'screen', x: 0, z: -6.2, rot: 0 },
+      { id: 'p2', kind: 'podium', x: -5.4, z: 1.2, rot: 25 },
+      { id: 'p3', kind: 'chair', x: 2.4, z: -1.6, rot: -15 },
+      { id: 'p6', kind: 'chair', x: 4.0, z: -1.2, rot: -30 },
+      { id: 'p7', kind: 'chair', x: 5.6, z: -0.6, rot: -45 },
+      { id: 'p8', kind: 'tree', x: -7.6, z: -4.4, rot: 0 },
+      { id: 'a1', kind: 'suit', x: -5.4, z: 0.6, rot: 20 },
+      { id: 'a2', kind: 'dress', x: 0, z: 1.6, rot: 0 },
+      { id: 'a3', kind: 'suit', x: 3.2, z: 0.4, rot: -20 }
+    ]
+  }[EVENT] : [
     { id: 'p1', kind: 'platform', x: -4.4, z: -5.0, rot: 0 },
     { id: 'p2', kind: 'bench', x: 0.1, z: -2.4, rot: 0 },
     { id: 'p3', kind: 'lamp', x: 6.2, z: -3.8, rot: 0 },
@@ -1797,6 +1918,14 @@ function kldTrack(name) {
     Object.keys(ACT).forEach(k => { ACT[k] = [[-3.4, 1.2], [0, 2.2], [3.4, 1.2]]; });
     ACT.Rave = [[-4.2, 3.6], [0, 7.2], [4.2, 3.6]];
     ACT['Curtain call'] = [[-2.4, 6.4], [0, 7.4], [2.4, 6.4]];
+  }
+  if (EVENT) {
+    // Event rooms: the people stay near their marks, step down front for the party and the bow.
+    const HOME = { wedding: [[-0.8, -2.4], [0.8, -2.4], [0, -3.6]], gym: [[-5.2, 0.8], [0, 1.8], [2.6, 0.6]], club: [[-3, 0.9], [0, 1.8], [3, 0.9]], corporate: [[-5.4, 0.6], [0, 1.6], [3.2, 0.4]] }[EVENT];
+    Object.keys(ACT).forEach(k => { ACT[k] = HOME.map(p => p.slice()); });
+    ACT.Rave = [[-2.4, 2.6], [0, 3.2], [2.4, 2.6]];
+    ACT['Curtain call'] = [[-1.8, 3], [0, 3.3], [1.8, 3]];
+    if (EVENT === 'wedding') { ACT.Dream = [[-0.4, 2.6], [0.4, 2.6], [0, -3.6]]; ACT.Solo = [[-6.4, -2.6], [0, 2.2], [6.2, -1.4]]; }
   }
   if (TV) {
     // Song sets in the studio: the band plays on the centre mark.
@@ -2016,6 +2145,70 @@ function kldTrack(name) {
       return { num: i + 1, name, song: sec, fade: fadeT, follow, note, state: look(tvLook(o, act), act), cyc: true, curtain: true, bars: snapBars(), layout: layoutFor(act, name), fx: fxl,
         house: x.house != null ? x.house : 0, crowd: x.crowd || 'seated', rave: !!x.rave, fog: x.fog || 0, confetti: !!x.confetti,
         screen: x.screen === 'imag' ? { mode: 'imag', id: null } : { mode: 'slide', id: x.screen } };
+    });
+  }
+  if (EVENT) {
+    // Demo cue lists for the event rooms, built from the looks above: [cue, section, look, fade, follow, note, extras]
+    const L = Object.fromEntries(cues.map(c => [c.name, c]));
+    const EPLAN = {
+      wedding: [
+        ['Guests arrive', 'Ceremony', 'Preset', 0, 0, 'Room warm and bright, uplights amber. Soft music', { house: 100 }],
+        ['Processional', 'Ceremony', 'Morning', 4, 0, 'GO as the wedding party starts down the aisle', { house: 40 }],
+        ['Vows', 'Ceremony', 'Fireside', 5, 0, 'Warm and soft on the arch. Photographer friendly: no colour on faces', { house: 25 }],
+        ['The kiss', 'Ceremony', 'Curtain call', 1, 0, 'Bump on the kiss. Confetti and applause', { house: 40, crowd: 'applause', confetti: true }],
+        ['Cocktail hour', 'Reception', 'Sunset', 6, 0, 'Room turns over. Amber and rose uplight', { house: 60 }],
+        ['Grand entrance', 'Reception', 'Midday', 1, 0, 'DJ announces the couple. Spots pick them up at the door', { house: 20, crowd: 'cheer' }],
+        ['First dance', 'Reception', 'Dream', 5, 0, 'Couple on the dance floor. Haze, soft lavender, everything else down', { house: 0, fog: 60 }],
+        ['Dinner', 'Reception', 'Fireside', 4, 0, 'Pin spots on the centrepieces, warm room. House at 45% so people can see their plates', { house: 45 }],
+        ['Toasts', 'Reception', 'Solo', 3, 0, 'Spot on the speaker at the head table, room at half', { house: 30 }],
+        ['Cake cutting', 'Reception', 'Morning', 2, 0, 'Spot on the cake table for the photos', { house: 35 }],
+        ['Dance party', 'Party', 'Rave', 1, 0, 'Open dance floor: movers, haze and colour', { house: 0, crowd: 'cheer', fog: 80 }],
+        ['Slow song', 'Party', 'Moonlight', 4, 0, '', { house: 0, crowd: 'seated' }],
+        ['Last dance', 'Party', 'Dusk', 4, 0, 'Everyone on the floor. Slow colour fade', { house: 0, crowd: 'applause' }],
+        ['Send-off', 'Close', 'Preset', 4, 0, 'Lights up for the exit', { house: 100, crowd: 'seated' }]
+      ],
+      gym: [
+        ['Doors open', 'Pre-show', 'Preset', 0, 0, 'Bleachers and floor at full. School colours on the back wall', { house: 100 }],
+        ['Welcome', 'Opening', 'Morning', 3, 0, 'Principal at the lectern', { house: 40 }],
+        ['Anthem', 'Opening', 'Midday', 3, 0, 'Colour guard on the floor. Everyone stands', { house: 40 }],
+        ['Choir', 'Performances', 'Sunset', 4, 0, 'Choir on the risers, warm front light', { house: 10 }],
+        ['Solo', 'Performances', 'Solo', 3, 0, 'Spot on the soloist down centre', { house: 5 }],
+        ['Dance team', 'Performances', 'Dream', 2, 0, 'Colour and side light for the dance number', { house: 0, fog: 40 }],
+        ['Awards', 'Awards', 'Morning', 3, 0, 'Even light on the whole stage for photos', { house: 40 }],
+        ['Pep rally', 'Pep rally', 'Rave', 1, 0, 'Movers sweep the bleachers. Crowd on its feet', { house: 30, crowd: 'cheer', fog: 50 }],
+        ['Class photo', 'Close', 'Curtain call', 3, 0, 'Full stage, confetti', { house: 60, crowd: 'applause', confetti: true }],
+        ['Dismissal', 'Close', 'Preset', 4, 0, 'House to full', { house: 100, crowd: 'seated' }]
+      ],
+      club: [
+        ['Doors', 'Pre-show', 'Preset', 0, 0, 'House music, slow colour on the stage', { house: 40, crowd: 'cheer' }],
+        ['Band walk-on', 'Set', 'Dusk', 2, 0, 'Haze in, blue stage', { house: 0, crowd: 'cheer', fog: 60 }],
+        ['Opener', 'Set', 'Rave', 0, 0, 'Downbeat hit: everything on', { house: 0, crowd: 'cheer', fog: 80 }],
+        ['Verse', 'Set', 'Sunset', 2, 0, '', { house: 0, crowd: 'cheer', fog: 60 }],
+        ['Chorus', 'Set', 'Midday', 1, 0, 'GO on the chorus', { house: 0, crowd: 'cheer', fog: 60 }],
+        ['Ballad', 'Set', 'Moonlight', 4, 0, 'Lighters up. Cool and quiet', { house: 0, crowd: 'cheer', fog: 50 }],
+        ['Guitar solo', 'Set', 'Solo', 1, 0, 'Spot on the soloist', { house: 0, crowd: 'cheer', fog: 50 }],
+        ['Breakdown', 'Set', 'Storm', 1, 0, 'Strobes on the breakdown', { house: 0, crowd: 'cheer', fog: 70 }],
+        ['Drop', 'Set', 'Lightning', 0, 0, 'Blinders on the drop', { house: 0, crowd: 'cheer', fog: 80 }],
+        ['Encore', 'Encore', 'Rave', 1, 0, 'Confetti on the last chorus', { house: 0, crowd: 'cheer', fog: 90, confetti: true }],
+        ['Bows', 'Encore', 'Curtain call', 2, 0, 'Band at the lip, audience blinders', { house: 0, crowd: 'applause' }],
+        ['House up', 'Post-show', 'Preset', 4, 0, 'Walk-out music', { house: 100, crowd: 'cheer' }]
+      ],
+      corporate: [
+        ['Walk-in', 'Pre-show', 'Preset', 0, 0, 'Brand colours on the walls, logo on the screen', { house: 100 }],
+        ['Voice of God', 'Opening', 'Dusk', 3, 0, 'House to half for the announcement', { house: 40 }],
+        ['Opening video', 'Opening', 'Dream', 2, 0, 'Stage dark, screen only', { house: 0 }],
+        ['Keynote walk-on', 'Keynote', 'Midday', 1, 0, 'Walk-on music, beams sweep the room', { house: 0, crowd: 'applause' }],
+        ['Keynote', 'Keynote', 'Morning', 3, 0, 'Even camera-ready key light on the presenter. House at 20% for note taking', { house: 20 }],
+        ['Panel', 'Panel', 'Morning', 4, 0, 'Panel chairs lit as one area', { house: 20 }],
+        ['Q&A', 'Panel', 'After the storm', 3, 0, 'House up so the room mics can find people', { house: 50 }],
+        ['Awards', 'Awards', 'Curtain call', 2, 0, 'Winner walk-up: confetti on the big award', { house: 20, crowd: 'applause', confetti: true }],
+        ['Networking', 'Close', 'Sunset', 6, 0, 'Room warm, uplights on', { house: 70 }],
+        ['Lights up', 'Close', 'Preset', 4, 0, '', { house: 100 }]
+      ]
+    }[EVENT];
+    cues = EPLAN.map(([name, song, lk, t, follow, note, o], i) => {
+      const act = ACT[lk] || ACT.Preset;
+      return Object.assign(clone(L[lk] || L.Preset), { num: i + 1, name, song, fade: t, follow, note, layout: layoutFor(act, name) }, o);
     });
   }
   // ---- Screens: a slide deck for the side screens, plus an IMAG camera ----
@@ -3130,6 +3323,73 @@ function kldTrack(name) {
           put(B(0.22, 0.32, 0.22, M(0xffe2b0, { emissive: 0xffb35c, emissiveIntensity: 1.4 })), 0, 3.07, 0); put(B(0.3, 0.05, 0.3, m), 0, 3.25, 0);
           break;
         }
+        case 'arch': {
+          const wood = M(0xe8e0d0, { roughness: 0.7 }), leaf = M(0x2f5a34, { roughness: 0.95 }), fl = M(0xf3d6dc, { roughness: 0.8 }), fl2 = M(0xffffff, { roughness: 0.8 });
+          [-1.2, 1.2].forEach(x => put(C(0.06, 0.06, 2.6, wood, 8), x, 1.3, 0));
+          for (let i = 0; i <= 12; i++) { const a = Math.PI * i / 12, x = -1.2 * Math.cos(a), y = 2.6 + 0.9 * Math.sin(a); put(SP(0.11, wood, 8, 6), x, y, 0); }
+          [[-1.2, 2.5], [-1.05, 2.95], [-0.6, 3.35], [0, 3.5], [0.6, 3.35], [1.05, 2.95], [1.2, 2.5], [-1.2, 1.5], [1.2, 1.8]].forEach(([x, y], i) => { put(SP(0.24, leaf, 10, 8), x, y, 0.05); put(SP(0.12, i % 2 ? fl : fl2, 10, 8), x + 0.1, y + 0.05, 0.2); });
+          put(B(2.6, 0.05, 1.2, M(0xf4f0e6)), 0, 0.03, 0.6);
+          break;
+        }
+        case 'cake': {
+          const cloth = M(0xf4f0e6, { roughness: 0.9 }), icing = M(0xfffaf2, { roughness: 0.6 });
+          put(C(0.55, 0.6, 0.76, cloth, 24), 0, 0.38, 0);
+          [[0.32, 0.22], [0.24, 0.2], [0.16, 0.18]].reduce((y, [r, h]) => { put(C(r, r, h, icing, 24), 0, y + h / 2, 0); return y + h; }, 0.77);
+          put(SP(0.05, M(0xd86a8a), 8, 6), 0, 1.4, 0);
+          break;
+        }
+        case 'headtable': {
+          const cloth = M(0xf4f0e6, { roughness: 0.9 }), gold = M(0xc9a24a, { metalness: 0.6, roughness: 0.4 });
+          put(B(4.2, 0.76, 0.8, cloth), 0, 0.38, 0); put(B(4.22, 0.08, 0.82, gold), 0, 0.2, 0);
+          [-1.4, 0, 1.4].forEach(x => { put(C(0.06, 0.09, 0.3, M(0xe8e8e8, { transparent: true, opacity: 0.5 }), 10), x, 0.91, 0); put(SP(0.14, M(0xf3d6dc), 10, 8), x, 1.12, 0); });
+          break;
+        }
+        case 'podium': {
+          const wd = M(0x3a2a1c, { roughness: 0.6 });
+          put(B(0.7, 1.1, 0.5, wd), 0, 0.55, 0); const top = put(B(0.8, 0.06, 0.6, wd), 0, 1.15, 0.03); top.rotation.x = 0.25;
+          put(B(0.5, 0.3, 0.01, M(0xc9a24a, { metalness: 0.6, roughness: 0.35 })), 0, 0.75, 0.255);
+          const m = M(0x15161a, { metalness: 0.6, roughness: 0.4 }); const gn = put(C(0.008, 0.008, 0.4, m, 6), 0, 1.35, 0.15); gn.rotation.x = 0.5;
+          break;
+        }
+        case 'screen': case 'banner': {
+          const T = kind === 'screen'
+            ? { wedding: ['ALEX & JORDAN', 'CELEBRATING TOGETHER'], gym: ['WELCOME', 'SPRING ASSEMBLY'], club: ['LIVE TONIGHT', 'DOORS 8 PM'], corporate: ['ANNUAL SUMMIT 2027', 'BUILDING WHAT IS NEXT'] }[EVENT] || ['WELCOME', 'KINGS LIGHTING DESIGN']
+            : { wedding: ['ALEX & JORDAN', 'JUNE 12, 2027'], gym: ['CLASS OF 2027', 'GO EAGLES'], club: ['LIVE TONIGHT', 'THE MIDNIGHT HOUR'], corporate: ['ANNUAL SUMMIT', '2027'] }[EVENT] || ['TONIGHT', ''];
+          const cv = document.createElement('canvas'); cv.width = 1024; cv.height = kind === 'screen' ? 576 : 256; const x = cv.getContext('2d'), H = cv.height;
+          const bg = x.createLinearGradient(0, 0, 1024, H); bg.addColorStop(0, kind === 'screen' ? '#0d1b3a' : '#141018'); bg.addColorStop(1, kind === 'screen' ? '#3a1450' : '#24121c');
+          x.fillStyle = bg; x.fillRect(0, 0, 1024, H); x.strokeStyle = '#e9c46a'; x.lineWidth = 8; x.strokeRect(14, 14, 996, H - 28);
+          x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ffffff'; x.font = 'bold ' + (kind === 'screen' ? 92 : 100) + 'px "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif'; x.fillText(T[0], 512, H * (kind === 'screen' ? 0.44 : 0.42));
+          x.fillStyle = '#e9c46a'; x.font = '500 ' + (kind === 'screen' ? 40 : 38) + 'px "Instrument Sans", Arial, sans-serif'; x.fillText(T[1], 512, H * (kind === 'screen' ? 0.62 : 0.78));
+          const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+          if (kind === 'screen') {
+            put(new THREE.Mesh(new THREE.PlaneGeometry(8, 4.5), M(0xffffff, { map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.75, side: THREE.DoubleSide })), 0, 4.2, 0.06);
+            put(B(8.4, 4.9, 0.1, M(0x111214)), 0, 4.2, 0); [-3.9, 3.9].forEach(px => put(C(0.04, 0.04, 2.0, M(0x222222), 6), px, 1.0, -0.05));
+          } else {
+            put(new THREE.Mesh(new THREE.PlaneGeometry(6, 1.5), M(0xffffff, { map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.45, side: THREE.DoubleSide })), 0, 6.8, 0);
+            const ln = M(0x222222); put(C(0.008, 0.008, 1.9, ln, 4), -2.6, 8.5, 0); put(C(0.008, 0.008, 1.9, ln, 4), 2.6, 8.5, 0);
+          }
+          break;
+        }
+        case 'djbooth': {
+          put(B(1.8, 1.0, 0.8, M(0x111214)), 0, 0.5, 0);
+          put(B(1.7, 0.8, 0.02, M(0x6a2ab0, { emissive: 0x8a4cff, emissiveIntensity: 1.1 })), 0, 0.5, 0.41);
+          [-0.45, 0.45].forEach(x => put(C(0.18, 0.18, 0.04, M(0x2a2a2a, { metalness: 0.5 }), 20), x, 1.02, -0.05));
+          put(B(0.4, 0.05, 0.3, M(0x333333)), 0, 1.03, -0.05);
+          const cl = M(0x1f1f24), sk = M(0x8d5a3b); put(C(0.18, 0.2, 0.62, cl, 12), 0, 1.15, -0.65); put(SP(0.11, sk, 14, 10), 0, 1.58, -0.65); put(C(0.07, 0.06, 0.85, cl, 8), -0.1, 0.43, -0.65); put(C(0.07, 0.06, 0.85, cl, 8), 0.1, 0.43, -0.65);
+          break;
+        }
+        case 'speaker': {
+          const bx = M(0x121314, { roughness: 0.9 }), grill = M(0x1e1e20, { roughness: 1 });
+          [[0.45, 0.9], [1.35, 0.9], [2.1, 0.6]].forEach(([y, h]) => { put(B(0.9, h - 0.04, 0.7, bx), 0, y, 0); put(B(0.82, h - 0.14, 0.01, grill), 0, y, 0.356); });
+          break;
+        }
+        case 'hoop': {
+          const m = M(0x2a2c30, { metalness: 0.5, roughness: 0.5 });
+          put(B(0.4, 0.2, 1.4, m), 0, 0.1, -0.6); put(C(0.08, 0.08, 3.4, m, 10), 0, 1.7, -1.1);
+          put(B(1.8, 1.05, 0.05, M(0xf4f4f4, { transparent: true, opacity: 0.85 })), 0, 3.3, 0); put(B(0.6, 0.45, 0.055, M(0xc0392b)), 0, 3.1, 0.005);
+          const rim = put(new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 6, 24), M(0xe0601e, { metalness: 0.4 })), 0, 3.05, 0.3); rim.rotation.x = Math.PI / 2;
+          break;
+        }
         case 'fire': {
           const lg = M(0x3a2616);
           [0, 1.05, 2.1].forEach(a => { const l = put(C(0.05, 0.05, 0.7, lg, 8), 0, 0.06, 0); l.rotation.set(0, a, Math.PI / 2); });
@@ -3204,7 +3464,7 @@ function kldTrack(name) {
     const hemi = new THREE.HemisphereLight(0x6070a0, 0x050505, 0.07); scene.add(hemi);
 
     // ---- Audience: raked rows of seats with people, and house lights in the ceiling ----
-    const seatSpots = [], tvSign = {};
+    const seatSpots = [], tvSign = {}, roundTables = [];
     // TV studio: a short, steep bleacher close to the set
     const RISE = TV ? 0.42 : 0.24, ROWS = TV ? Math.min(RM.rows, 8) : RM.rows;
     if (CHURCH) {
@@ -3218,6 +3478,28 @@ function kldTrack(name) {
           const x = cx + R * Math.sin(a), z = cz + R * Math.cos(a);
           seatSpots.push([x, y, z, Math.atan2(x - cx, z - cz)]);
         }
+      }
+    } else if (EVENT === 'wedding' || EVENT === 'corporate') {
+      // Banquet rounds of eight. The wedding leaves a dance floor in front of the stage; chairs on the stage side stay empty for the corporate cabaret layout.
+      const rows = Math.max(2, Math.min(5, Math.round(RM.rows / 3))), z0 = EVENT === 'wedding' ? 11.6 : 8.2, span = Math.max(6.4, 9.6 * RM.width);
+      for (let r = 0; r < rows; r++) for (let x = -span; x <= span + 0.01; x += 3.2) {
+        const cx = x + (r % 2 ? 1.6 : 0), cz = z0 + r * 3.1; if (Math.abs(cx) > span + 0.5) continue;
+        roundTables.push([cx, cz]);
+        for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + Math.PI / 8; if (EVENT === 'corporate' && Math.cos(a) < -0.5) continue; seatSpots.push([cx + 1.05 * Math.sin(a), -1.1, cz + 1.05 * Math.cos(a), a]); }
+      }
+    } else if (EVENT === 'club') {
+      // Standing room: a packed floor in front of the stage
+      const half = 8.4 * RM.width;
+      for (let row = 0; row < RM.rows; row++) for (let x = -half; x <= half + 0.01; x += 0.62) {
+        const j = ((row * 7919 + Math.round(x * 10) * 104729) >>> 0) % 1000 / 1000, j2 = ((row * 15485863 + Math.round(x * 10) * 7919) >>> 0) % 1000 / 1000;
+        seatSpots.push([x + (j - 0.5) * 0.3, -0.72, 6.4 + row * 0.72 + (j2 - 0.5) * 0.3, 0]);
+      }
+    } else if (EVENT === 'gym') {
+      // Folding chairs on the gym floor, then pull-out bleachers behind them
+      const half = Math.round(8.4 * RM.width / 0.6) * 0.6, flat = Math.min(6, RM.rows);
+      for (let row = 0; row < RM.rows + 2; row++) {
+        const bl = row >= flat, z = 7 + row * (bl ? 0.9 : 1.0) + (bl ? 1.2 : 0), y = bl ? -1.1 + (row - flat + 1) * 0.42 : -1.1;
+        for (let x = -half; x <= half + 0.01; x += 0.6) { if (!bl && (Math.abs(x) < 0.5)) continue; seatSpots.push([x, y, z, 0]); }
       }
     } else {
       const half = Math.round((TV ? 7.2 : 8.4) * RM.width / 0.6) * 0.6, aisle = Math.round(4.8 * RM.width / 0.6) * 0.6;
@@ -3244,6 +3526,15 @@ function kldTrack(name) {
     });
     dummy.scale.set(1, 1, 1);
     seatB.receiveShadow = seatK.receiveShadow = riser.receiveShadow = true; scene.add(seatB, seatK, riser);
+    if (EVENT === 'club') seatB.visible = seatK.visible = riser.visible = false;
+    if (EVENT === 'gym' || EVENT === 'wedding' || EVENT === 'corporate') riser.visible = EVENT === 'gym';
+    if (roundTables.length) {
+      // Round tables with white cloths and a small lit centrepiece
+      const tbl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.78, 0.84, 0.76, 28), new THREE.MeshStandardMaterial({ color: EVENT === 'wedding' ? 0xf2eee6 : 0x1c2433, roughness: 0.9 }), roundTables.length);
+      const cp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffe2b0, emissive: 0xffb35c, emissiveIntensity: 1.1 }), roundTables.length);
+      roundTables.forEach(([x, z], i) => { m4.makeTranslation(x, -0.72, z); tbl.setMatrixAt(i, m4); m4.makeTranslation(x, -0.22, z); cp.setMatrixAt(i, m4); });
+      tbl.receiveShadow = true; scene.add(tbl, cp);
+    }
     const people = seatSpots.filter((_, i) => ((i * 2654435761) >>> 0) % 100 < 86);
     const bodyM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.17, 0.22, 0.62, 10), new THREE.MeshLambertMaterial({ emissive: 0x3a2c1e, emissiveIntensity: 0 }), people.length);
     const headM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 12, 8), new THREE.MeshLambertMaterial({ emissive: 0x4a3626, emissiveIntensity: 0 }), people.length);
@@ -3261,6 +3552,12 @@ function kldTrack(name) {
     people.forEach((p, i) => { const c = col.setHex(CLOTH[(i * 5) % CLOTH.length]); armM.setColorAt(i * 2, c); armM.setColorAt(i * 2 + 1, c); });
     armM.frustumCulled = bodyM.frustumCulled = headM.frustumCulled = false;
     scene.add(armM);
+    if (EVENT === 'club') {
+      // A standing crowd needs legs
+      const legM = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.11, 0.84, 8), new THREE.MeshLambertMaterial({ color: 0x1c1d24 }), people.length);
+      people.forEach(([x, y, z], i) => { m4.makeTranslation(x, -0.68, z - 0.02); legM.setMatrixAt(i, m4); });
+      legM.frustumCulled = false; scene.add(legM);
+    }
     let stand = 0, crowdT = 0, lastCrowd = -1, raveK = 0, raveT = 0;
     const hash2 = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
     const hsv3 = hh => { const i = Math.floor(hh * 6), fr = hh * 6 - i; return [[1, fr, 0], [1 - fr, 1, 0], [0, 1, fr], [0, 1 - fr, 1], [fr, 0, 1], [1, 0, 1 - fr]][((i % 6) + 6) % 6]; };
@@ -3277,7 +3574,7 @@ function kldTrack(name) {
       people.forEach(([x, y, z, th], i) => {
         const h = 0.92 + ((i * 7919) % 13) / 100, ph = ((i * 2654435761) >>> 0) % 628 / 100, cs = Math.cos(th), sn = Math.sin(th);
         const bounce = crowdMode === 'cheer' ? Math.abs(Math.sin(t * 5.2 + ph)) * 0.22 * stand : 0;
-        const lift = 0.38 * stand + bounce;
+        const lift = (EVENT === 'club' ? 0.06 : 0.38) * stand + bounce;
         const by = y + 0.42 + 0.31 * h + lift;
         m4.makeTranslation(x, by, z - 0.02); bodyM.setMatrixAt(i, m4);
         m4.makeTranslation(x, y + 0.42 + 0.62 * h + 0.13 + lift, z - 0.04); headM.setMatrixAt(i, m4);
@@ -3623,6 +3920,28 @@ function kldTrack(name) {
       if (screenLive.mode === 'imag') return true;
       const sl = screenLive.mode === 'slide' && DECK.find(x => x.id === screenLive.id);
       return !!(sl && sl.kind === 'countdown' && cdEnd > Date.now() - 1000);
+    }
+    if (EVENT) {
+      // Event rooms: a dance floor, a gym floor with hoops, uplights on the side walls
+      if (EVENT === 'wedding' || EVENT === 'club') {
+        const df = new THREE.Mesh(new THREE.PlaneGeometry(EVENT === 'club' ? 18 : 9, EVENT === 'club' ? 4 : 5.6), new THREE.MeshStandardMaterial({ color: EVENT === 'club' ? 0x0c0c10 : 0xcfc6b8, roughness: EVENT === 'club' ? 0.2 : 0.35, metalness: EVENT === 'club' ? 0.35 : 0.05 }));
+        df.rotation.x = -Math.PI / 2; df.position.set(0, -1.095, EVENT === 'club' ? 6.9 : 8.3); df.receiveShadow = true; scene.add(df);
+      }
+      if (EVENT === 'gym') {
+        const gc = document.createElement('canvas'); gc.width = 1024; gc.height = 1024; const g2 = gc.getContext('2d');
+        g2.fillStyle = '#b07a42'; g2.fillRect(0, 0, 1024, 1024);
+        for (let i = 0; i < 64; i++) { g2.fillStyle = i % 2 ? 'rgba(90,50,20,.10)' : 'rgba(255,230,180,.06)'; g2.fillRect(i * 16, 0, 16, 1024); }
+        g2.strokeStyle = 'rgba(255,255,255,.75)'; g2.lineWidth = 6; g2.strokeRect(80, 120, 864, 800); g2.beginPath(); g2.moveTo(512, 120); g2.lineTo(512, 920); g2.stroke();
+        g2.beginPath(); g2.arc(512, 520, 90, 0, Math.PI * 2); g2.stroke();
+        const ft = new THREE.CanvasTexture(gc); ft.encoding = THREE.sRGBEncoding;
+        house.material.map = ft; house.material.color.setHex(0x7a6a5a); house.material.roughness = 0.45; house.material.needsUpdate = true;
+        [-1, 1].forEach(sd => { const hp = buildPiece('hoop'); hp.g.position.set(sd * 14.2, -1.1, 15); hp.g.rotation.y = -sd * Math.PI / 2; scene.add(hp.g); });
+      }
+      const upc = { wedding: 0xffa060, gym: 0x3a6bd8, club: 0xa040ff, corporate: 0x3aa0ff }[EVENT];
+      for (let z = 7; z <= 25; z += 3) [-1, 1].forEach(sd => {
+        const u = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 6), new THREE.MeshBasicMaterial({ color: upc, transparent: true, opacity: 0.16, depthWrite: false, blending: THREE.AdditiveBlending }));
+        u.position.set(sd * 14.6, 1.9, z); u.rotation.y = -sd * Math.PI / 2; scene.add(u);
+      });
     }
     if (CHURCH) {
       theaterOnly.forEach(m => { m.visible = false; });
@@ -4381,7 +4700,7 @@ function kldTrack(name) {
       let d; try { d = JSON.parse(rd.result); } catch (err) { fb('That file is not a show file (it is not valid JSON)', true); return; }
       if (!d || !Array.isArray(d.fix) || !Array.isArray(d.cues) || !d.cues.length || !Array.isArray(d.set) || !d.truss) { fb('That file is not a Kings Lighting show file', true); return; }
       remember('import'); const keepTeam = SETTINGS.team; applyShow(d); SETTINGS = Object.assign({}, SETTINGS, { team: keepTeam || [] });
-      fb('Loaded ' + file.name + ': ' + cues.length + ' cues, ' + FIX.length + ' lights' + (d.venue && d.venue !== VENUE ? '. It was made for the ' + ({ church: 'mega church', tv: 'TV studio' }[d.venue] || 'theater') + ' venue' : '') + '. Ctrl+Z undoes it');
+      fb('Loaded ' + file.name + ': ' + cues.length + ' cues, ' + FIX.length + ' lights' + (d.venue && d.venue !== VENUE ? '. It was made for the ' + ({ church: 'mega church', tv: 'TV studio', wedding: 'wedding & banquet hall', gym: 'school gym', club: 'concert club', corporate: 'corporate ballroom' }[d.venue] || 'theater') + ' venue' : '') + '. Ctrl+Z undoes it');
     };
     rd.readAsText(file);
   });
@@ -5353,7 +5672,7 @@ function kldTrack(name) {
   $('fm-to').addEventListener('change', () => setSetting('formEmail', $('fm-to').value.trim(), 'Enquiries go to ' + $('fm-to').value.trim()));
 
   // ---- 8. Estimate (quote builder) ----
-  const QT_LIGHTS = { s: 12, m: 24, l: 40, xl: 64 }, QT_MULT = { church: 1, theater: 1.1, event: 1.2 };
+  const QT_LIGHTS = { s: 12, m: 24, l: 40, xl: 64 }, QT_MULT = { church: 1, theater: 1.1, school: 1, wedding: 1.15, concert: 1.25, corporate: 1.2, outdoor: 1.3, event: 1.2 };
   const QT_PKG = {
     design: ['Design package', ['Site visit and venue survey', 'Light plot, fixture list and focus notes', 'Cue list programmed in the 3D previs']],
     upgrade: ['Upgrade package', ['Design and light plot', 'New LED fixtures for key, wash and stage colour', 'Console programming and a volunteer training session']],
@@ -5640,7 +5959,7 @@ function kldTrack(name) {
   });
 
   // ---- Bookings (private to this browser) ----
-  const BK_STATUS = ['Inquiry', 'Quoted', 'Booked', 'Done', 'Paid'], BK_KIND = ['Church', 'Theater', 'School', 'Concert', 'Event', 'Other'];
+  const BK_STATUS = ['Inquiry', 'Quoted', 'Booked', 'Done', 'Paid'], BK_KIND = ['Church', 'Theater', 'School', 'Concert', 'Wedding', 'Corporate', 'Festival', 'Event', 'Other'];
   const bkAll = () => lsGet('kld-bookings', []);
   const usd = n => '$' + Math.round(+n || 0).toLocaleString('en-US');
   function bkSummary() {
