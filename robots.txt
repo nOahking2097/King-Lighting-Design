@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://noahking2097.github.io/sitemap.xml
+Sitemap: https://noahking2097.github.io/King-Lighting-Design/sitemap.xml

@@ -140,7 +140,7 @@
   box.innerHTML = '<div class="ka-top"><span class="ka-dot">' + BULB + '</span><div><b>Kings Lighting assistant</b><small>Answers right away · messages go to our inbox</small></div><button type="button" class="ka-x" aria-label="Close">×</button></div>' +
     '<div class="ka-log" aria-live="polite"></div>' +
     '<form class="ka-in"><input type="text" maxlength="400" placeholder="Ask a question…" aria-label="Your question" autocomplete="off"><button type="submit" class="ka-send">Send</button></form>' +
-    '<div class="ka-foot">Automatic answers from this site. Messages go to our inbox: see our <a href="/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</div>';
+    '<div class="ka-foot">Automatic answers from this site. Messages go to our inbox: see our <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</div>';
   document.body.appendChild(btn); document.body.appendChild(box);
   const log = box.querySelector('.ka-log'), inp = box.querySelector('.ka-in input');
 
